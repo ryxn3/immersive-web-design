@@ -96,13 +96,13 @@ async function init() {
   }
   let held = null;
   const MOVES = { Car: 'Car_Drive', Rocket: 'Rocket_Thrust', Duck: 'Duck_Waddle' }, up = new THREE.Vector3(), turn = new THREE.Vector3(), Q = new THREE.Quaternion();
-  function wind(o, name) { o.name = name; o.busy = 0; if (!MOVES[name]) return; o.mixer = new THREE.AnimationMixer(o.mesh); o.clip = o.mixer.clipAction(THREE.AnimationClip.findByName(CLIPS, MOVES[name])); if (name === 'Car') { o.clip.play(); o.clip.timeScale = 0; } }
-  function start(o) { o.body.wakeUp(); if (o.name === 'Rocket') { o.busy = 1.5; o.clip.reset().play(); } else if (o.name === 'Car') o.busy = 1.6; else { o.body.applyImpulse({ x: 0, y: 7 * o.body.mass(), z: 0 }, true); if (o.clip) { o.busy = 1.8; o.clip.reset().play(); } } }
+  function wind(o, name) { o.name = name; o.busy = 0; const found = MOVES[name] && THREE.AnimationClip.findByName(CLIPS, MOVES[name]); if (!found) return; o.mixer = new THREE.AnimationMixer(o.mesh); o.clip = o.mixer.clipAction(found); if (name === 'Car') { o.clip.play(); o.clip.timeScale = 0; } }
+  function start(o) { o.body.wakeUp(); if (o.name === 'Rocket') { o.busy = 1.5; o.clip?.reset().play(); } else if (o.name === 'Car') o.busy = 1.6; else { o.body.applyImpulse({ x: 0, y: 7 * o.body.mass(), z: 0 }, true); if (o.clip) { o.busy = 1.8; o.clip.reset().play(); } } }
   function drive(o, dt) { // one physics step of a toy that has been set off
     o.busy -= dt; Q.copy(o.body.rotation()); const m = o.body.mass();
     if (o.name === 'Rocket') { up.set(0, 1, 0).applyQuaternion(Q); turn.set(-up.z, 0, up.x).multiplyScalar(-1); const w = o.body.angvel(); o.body.applyImpulse({ x: up.x * 34 * m * dt, y: (up.y * 26 + 14) * m * dt, z: 0 }, true); o.body.setAngvel({ x: w.x * 0.9 - up.z * 0.9, y: w.y * 0.95, z: w.z * 0.9 + up.x * 0.9 }, true); if (up.y < -0.9) o.body.setAngvel({ x: 0, y: 0, z: 5 }, true); } // the nose swings upwards
     if (o.name === 'Car') { turn.set(1, 0, 0).applyQuaternion(Q); up.set(0, 1, 0).applyQuaternion(Q); if (up.y > 0.6) o.body.applyImpulse({ x: turn.x * 30 * m * dt, y: 0, z: turn.z * 30 * m * dt }, true); else o.body.applyImpulse({ x: 0, y: 24 * m * dt, z: 0 }, true), o.body.setAngvel({ x: up.z * -4, y: 0, z: up.x * 4 + 0.6 }, true); } // on its side? hop back onto the wheels
-    if (o.busy <= 0 && o.name !== 'Car') o.clip.stop();
+    if (o.busy <= 0 && o.name !== 'Car') o.clip?.stop();
   }
   function toy(y = 10 + Math.random() * 6, want) {
     const m = Math.random() * COLORS.length | 0, x = (Math.random() - 0.5) * (halfW * 2 - 2), k = Math.random();
