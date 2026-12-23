@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D model viewer</title>
+<!--
+  TEMPLATE: product page with a real 3D model (.glb / .gltf)
+  Change: CONFIG in the script, the copy, the colours in :root.
+  Local .glb files need a web server (node scripts/serve.mjs), because browsers block file:// fetches.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#e9e4da; --ink:#1d2420; --muted:#59605a; --accent:#c8401f; --line:#1d242026; }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--paper); color:var(--ink); font:400 1rem/1.55 "Bricolage Grotesque",system-ui,sans-serif }
+  .stage { display:grid; grid-template-columns:minmax(18rem,5fr) 8fr; min-height:100svh }
+  .copy { padding:clamp(1.5rem,5vw,5rem); align-self:center }
+  h1 { font-size:clamp(2.6rem,6vw,5.5rem); line-height:.95; letter-spacing:-.035em; font-weight:700; text-wrap:balance }
+  .copy p { margin:1.5rem 0 2rem; max-width:36ch; color:var(--muted); font-size:1.125rem }
+  .clips { display:flex; flex-wrap:wrap; gap:.5rem }
+  button { font:inherit; color:inherit; cursor:pointer }
+  .clips button { min-height:44px; padding:0 1rem; border:1px solid var(--line); border-radius:4px; background:none; transition:background .15s }
+  .clips button:hover { background:#fff6 }
+  .clips button[aria-pressed=true] { background:var(--ink); color:var(--paper); border-color:var(--ink) }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+  .viewer { position:relative; min-height:60svh; overflow:hidden; background:radial-gradient(ellipse at 50% 60%,#f8f5ee,var(--paper) 70%) }
+  .viewer canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; opacity:0; transition:opacity .6s }
+  .viewer.ready canvas { opacity:1 }
+  .viewer canvas:active { cursor:grabbing }
+  .status { position:absolute; inset:auto 0 50%; text-align:center; color:var(--muted); padding:0 1rem }
+  .viewer.ready .status { display:none }
+  .bar { width:10rem; height:3px; margin:.75rem auto 0; background:var(--line) }
+  .bar i { display:block; height:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 0; transition:transform .2s }
+  .spot { position:absolute; left:0; top:0; width:44px; height:44px; margin:-22px; border:0; background:none; transition:opacity .2s }
+  .spot::before { content:""; position:absolute; inset:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px #c8401f38 }
+  .spot span { position:absolute; left:36px; top:8px; white-space:nowrap; background:var(--ink); color:var(--paper); padding:.2rem .6rem; border-radius:4px; font-size:.875rem; opacity:0; transition:opacity .15s; pointer-events:none }
+  .spot:hover span, .spot:focus-visible span, .spot[aria-expanded=true] span { opacity:1 }
+  @media (max-width:800px) { .stage { grid-template-columns:1fr } .viewer { order:-1 } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<main class="stage">
+  <section class="copy">
+    <h1>Meet the robot</h1>
+    <p>Drag to turn it around. Pick a move and it will blend from one into the next.</p>
+    <div class="clips" role="group" aria-label="Animations"></div>
+  </section>
+  <section class="viewer" aria-label="3D model of a small yellow robot">
+    <div class="status" role="status"><span>Loading model</span><div class="bar"><i></i></div></div>
+  </section>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const CONFIG = {
+  // "RobotExpressive" by Tomás Laulhé, CC0. Swap for './your-model.glb'.
+  model: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/RobotExpressive/RobotExpressive.glb',
+  clips: ['Idle', 'Walking', 'Dance', 'Wave', 'ThumbsUp'], // [] = show every clip in the file
+  autoRotate: true,
+  // position is in the normalised model space: the model is about 2 units tall and stands on y = 0
+  hotspots: [
+    { label: 'Expressive face', position: [0, 1.55, 0.45], normal: [0, 0, 1] },
+    { label: 'Gripper hands',  position: [0.62, 0.72, 0.1], normal: [1, 0, 0.3] },
+  ],
+};
+
+const viewer = document.querySelector('.viewer');
+const status = viewer.querySelector('.status');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const fail = msg => { status.replaceChildren(msg); viewer.classList.remove('ready'); };
+
+try { init(); } catch (e) { console.error(e); fail('3D needs WebGL, which is turned off in this browser.'); }
+
+function init() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  viewer.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+
+  // Image-based light: PBR materials look black or flat without an environment.
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.7;
+  const sun = new THREE.DirectionalLight(0xfff1dd, 2.4);
+  sun.position.set(2.5, 5, 3);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.radius = 6;
+  sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -2.5, right: 2.5, top: 2.5, bottom: -2.5, near: 0.5, far: 12 });
+  scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  Object.assign(controls, { enableDamping: true, enablePan: false, enableZoom: false, // zoom off: the wheel keeps scrolling the page
+    minPolarAngle: Math.PI * 0.2, maxPolarAngle: Math.PI * 0.52, autoRotateSpeed: 0.8 });
+  controls.autoRotate = CONFIG.autoRotate && !reduced.matches;
+  controls.addEventListener('start', () => { controls.autoRotate = false; });
+  // OrbitControls sets touch-action:none, which traps phone users on the canvas. pan-y lets them scroll past.
+  renderer.domElement.style.touchAction = 'pan-y';
+
+  const loader = new GLTFLoader();
+  loader.setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/'));
+  loader.setMeshoptDecoder(MeshoptDecoder);
+
+  const size = new THREE.Vector3(2, 2, 2);
+  let mixer, current, spots = [];
+
+  loader.load(CONFIG.model, gltf => {
+    const model = gltf.scene;
+    normalise(model);
+    model.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = !o.isSkinnedMesh; } });
+    scene.add(model);
+    setupClips(model, gltf.animations);
+    spots = CONFIG.hotspots.map(makeSpot);
+    frame();
+    viewer.classList.add('ready');
+  }, e => {
+    if (e.total) status.querySelector('.bar i').style.transform = `scaleX(${Math.min(e.loaded / e.total, 1)})`;
+  }, err => { console.error(err); fail('The model could not be loaded. Check the path in CONFIG.model.'); });
+
+  // Downloaded models come at any scale and origin. Make every one 2 units on its longest side, standing on the floor.
+  function normalise(model) {
+    model.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model, true);
+    const s = 2 / Math.max(...box.getSize(size).toArray());
+    const c = box.getCenter(new THREE.Vector3());
+    model.scale.multiplyScalar(s);
+    model.position.set(model.position.x * s - c.x * s, model.position.y * s - box.min.y * s, model.position.z * s - c.z * s);
+    size.multiplyScalar(s);
+  }
+
+  function frame() { // fit the model at any aspect ratio
+    const r = size.length() / 2 * 1.02;
+    const v = THREE.MathUtils.degToRad(camera.fov) / 2;
+    const fit = r / Math.sin(Math.min(v, Math.atan(Math.tan(v) * camera.aspect)));
+    controls.target.set(0, size.y / 2, 0);
+    const dir = camera.position.lengthSq() ? camera.position.clone().sub(controls.target) : new THREE.Vector3(0.45, 0.22, 1);
+    camera.position.copy(controls.target).addScaledVector(dir.normalize(), fit);
+    controls.update();
+  }
+
+  function setupClips(model, animations) {
+    if (!animations.length) return;
+    mixer = new THREE.AnimationMixer(model);
+    const wrap = document.querySelector('.clips');
+    const list = CONFIG.clips.length ? animations.filter(a => CONFIG.clips.includes(a.name)) : animations;
+    list.sort((a, b) => CONFIG.clips.indexOf(a.name) - CONFIG.clips.indexOf(b.name));
+    for (const clip of list) {
+      const b = document.createElement('button');
+      b.textContent = clip.name.replace(/([a-z])([A-Z])/g, '$1 $2');
+      b.onclick = () => {
+        const next = mixer.clipAction(clip);
+        if (next === current) return;
+        next.reset().play();
+        if (current) current.crossFadeTo(next, 0.35, true);
+        current = next;
+        for (const x of wrap.children) x.setAttribute('aria-pressed', x === b);
+      };
+      wrap.append(b);
+    }
+    wrap.firstElementChild?.click();
+    if (reduced.matches) mixer.timeScale = 0;
+    wrap.addEventListener('click', () => { mixer.timeScale = 1; }); // an explicit click is consent to motion
+  }
+
+  function makeSpot({ label, position, normal }) {
+    const el = document.createElement('button');
+    el.className = 'spot';
+    el.setAttribute('aria-expanded', 'false');
+    el.innerHTML = '<span></span>';
+    el.firstChild.textContent = label;
+    el.onclick = () => el.setAttribute('aria-expanded', el.getAttribute('aria-expanded') !== 'true');
+    viewer.append(el);
+    return { el, p: new THREE.Vector3(...position), n: new THREE.Vector3(...normal).normalize() };
+  }
+  const v = new THREE.Vector3();
+  function placeSpots(w, h) {
+    for (const s of spots) {
+      const facing = v.copy(camera.position).sub(s.p).normalize().dot(s.n) > 0.1;
+      v.copy(s.p).project(camera);
+      s.el.style.transform = `translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px)`;
+      s.el.style.opacity = facing ? 1 : 0;
+      s.el.style.visibility = facing ? 'visible' : 'hidden';
+    }
+  }
+
+  let w = 1, h = 1;
+  new ResizeObserver(() => {
+    w = viewer.clientWidth; h = viewer.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    frame();
+  }).observe(viewer);
+
+  const timer = new THREE.Timer();
+  timer.connect(document); // no huge delta after switching tabs
+  function tick(t) {
+    timer.update(t);
+    const dt = Math.min(timer.getDelta(), 0.05);
+    mixer?.update(dt);
+    controls.update(dt);
+    placeSpots(w, h);
+    renderer.render(scene, camera);
+  }
+  // Only render while the canvas is on screen.
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? tick : null)).observe(viewer);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Particle morph</title>
+<!--
+  TEMPLATE: tens of thousands of GPU particles that morph between shapes as you scroll and scatter from the cursor.
+  Change: SHAPES and SETTINGS in the script. One <section> per shape.
+  Shapes can come from any geometry, a word, or a .glb (fromModel).
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..800&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b1a1c; --ink:#eef3ea; --muted:#a3b5b0; --accent:#ff8a5c }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font:400 1.125rem/1.6 Figtree,system-ui,sans-serif }
+  #field { position:fixed; inset:0; width:100%; height:100%; pointer-events:none }
+  main { position:relative }
+  section { min-height:100svh; padding:clamp(1.5rem,6vw,6rem); display:grid; align-content:end }
+  section:nth-child(even) { justify-items:end }
+  section > div { max-width:30rem }
+  h1,h2 { font-family:Unbounded,system-ui,sans-serif; font-weight:500; line-height:1.05; letter-spacing:-.03em; text-wrap:balance }
+  h1 { font-size:clamp(2rem,5vw,4.25rem) } h2 { font-size:clamp(1.6rem,3.4vw,2.75rem) }
+  p { color:var(--muted); margin-top:1rem }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<main>
+  <section><div><h1>Dust with a memory</h1><p>Move your cursor through it, then scroll.</p></div></section>
+  <section><div><h2>It can hold a shape</h2><p>Every point knows where it belongs in each form.</p></div></section>
+  <section><div><h2>It can spell a word</h2><p>Drawn on a hidden canvas, then sampled into points.</p></div></section>
+  <section><div><h2>Then it lets go</h2><p>All of the movement runs on the graphics card.</p></div></section>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const small = matchMedia('(max-width: 800px)').matches;
+const SETTINGS = {
+  count: small ? 22000 : 60000,
+  size: 20,            // point size in px at distance 1
+  colors: ['#ff8a5c', '#f6e7c1', '#4fb3a5'],
+  radius: 0.45,        // cursor reach in world units
+  push: 0.55,          // cursor strength
+  scatter: 0.9,        // how far points fly mid-morph
+};
+// Each entry returns a Float32Array of count * 3, roughly inside a radius of 1.6
+const SHAPES = [
+  () => fromGalaxy(),
+  () => fromGeometry(new THREE.TorusKnotGeometry(0.95, 0.3, 220, 32)),
+  () => fromText('hello', '700 220px Unbounded, system-ui, sans-serif'),
+  () => fromGeometry(new THREE.IcosahedronGeometry(1.5, 12)),
+  // () => fromModel('./statue.glb'),
+];
+
+const N = SETTINGS.count;
+const canvas = document.getElementById('field');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+init().catch(e => { console.error(e); canvas.remove(); }); // the page still reads fine without it
+
+async function init() {
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+  const dpr = Math.min(devicePixelRatio, small ? 1.5 : 2);
+  renderer.setPixelRatio(dpr);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+  const group = new THREE.Group();
+  scene.add(group);
+
+  await document.fonts.load('700 220px Unbounded').catch(() => {});
+  const shapes = (await Promise.all(SHAPES.map(f => f()))).map(a => new THREE.BufferAttribute(a, 3));
+
+  const seeds = new Float32Array(N * 3).map(Math.random);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', shapes[0]);
+  geo.setAttribute('aTo', shapes[1] ?? shapes[0]);
+  geo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 3));
+
+  const uniforms = {
+    uTime: { value: 0 }, uMix: { value: 0 }, uScatter: { value: reduced.matches ? 0 : SETTINGS.scatter },
+    uPointer: { value: new THREE.Vector3(99, 99, 0) }, uRay: { value: new THREE.Vector3(0, 0, 1) }, uPush: { value: 0 },
+    uRadius: { value: SETTINGS.radius }, uSize: { value: SETTINGS.size * dpr },
+    uA: { value: new THREE.Color(SETTINGS.colors[0]) }, uB: { value: new THREE.Color(SETTINGS.colors[1]) }, uC: { value: new THREE.Color(SETTINGS.colors[2]) },
+  };
+  const mat = new THREE.ShaderMaterial({
+    uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`
+      attribute vec3 aTo; attribute vec3 aSeed;
+      uniform float uTime, uMix, uScatter, uPush, uRadius, uSize;
+      uniform vec3 uPointer, uRay;
+      varying float vTone; varying float vAlpha;
+      // cheap divergence-free-looking flow; far cheaper than simplex noise at this count
+      vec3 flow(vec3 p) {
+        return vec3(sin(p.y*2.1+p.z*1.3), sin(p.z*1.9+p.x*1.5), sin(p.x*2.3+p.y*1.1))
+             + .5*vec3(cos(p.z*4.1), cos(p.x*3.7), cos(p.y*4.3));
+      }
+      void main() {
+        // each point leaves at its own moment, so the shape dissolves instead of sliding
+        float t = smoothstep(0., 1., clamp(uMix*1.5 - aSeed.x*.5, 0., 1.));
+        vec3 p = mix(position, aTo, t);
+        p += flow(p*1.2 + uTime*.15) * (sin(t*3.14159)*uScatter*(.35+aSeed.y) + .012);
+        // push away from the cursor's line of sight, not only from one depth
+        vec3 d = p - uPointer; d -= uRay*dot(d, uRay);
+        float f = exp(-dot(d,d)/(uRadius*uRadius)) * uPush;
+        p += (normalize(d + 1e-4) + flow(p*3.)*.35) * f * (.4+aSeed.z);
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = max(uSize * (.35 + aSeed.z*aSeed.z) / -mv.z, 1.);
+        vTone = clamp(aSeed.y*.45 + (p.y+1.4)/2.8*.55 + f, 0., 1.);
+        vAlpha = .32 + aSeed.x*.4;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform vec3 uA, uB, uC; varying float vTone; varying float vAlpha;
+      void main() {
+        float a = smoothstep(.5, .1, length(gl_PointCoord - .5));
+        if (a < .01) discard;
+        vec3 c = vTone < .5 ? mix(uC, uB, vTone*2.) : mix(uB, uA, vTone*2.-1.);
+        gl_FragColor = vec4(c, a*vAlpha);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const points = new THREE.Points(geo, mat);
+  points.frustumCulled = false; // positions change in the shader, so the CPU bounds are wrong
+  group.add(points);
+
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.position.z = Math.max(6, 5 / camera.aspect);
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  // cursor -> world -> the group's local space, because the group rotates
+  const ndc = new THREE.Vector2(9, 9), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(), inv = new THREE.Matrix4();
+  let active = 0;
+  if (!reduced.matches) {
+    addEventListener('pointermove', e => { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); active = 1; });
+    document.documentElement.addEventListener('pointerleave', () => { active = 0; });
+  }
+
+  let shown = -1, progress = 0;
+  function setMorph(p) {
+    const last = shapes.length - 1, i = Math.min(Math.floor(p), last - 1);
+    if (i !== shown) { geo.setAttribute('position', shapes[i]); geo.setAttribute('aTo', shapes[i + 1]); shown = i; }
+    uniforms.uMix.value = p - i;
+  }
+  const timer = new THREE.Timer(); timer.connect(document);
+  renderer.setAnimationLoop(now => {
+    timer.update(now);
+    const dt = Math.min(timer.getDelta(), 0.05), ease = k => 1 - Math.exp(-k * dt); // same feel at 60 and 144 Hz
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const goal = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) * (shapes.length - 1) : 0;
+    progress = reduced.matches ? Math.round(goal) : progress + (goal - progress) * ease(6);
+    setMorph(progress);
+    if (!reduced.matches) uniforms.uTime.value += dt;
+    group.rotation.y += ((ndc.x > 1 ? 0 : ndc.x * 0.35) - group.rotation.y) * ease(3);
+    group.updateMatrixWorld();
+    ray.setFromCamera(ndc, camera);
+    if (ray.ray.intersectPlane(plane, hit)) uniforms.uPointer.value.copy(group.worldToLocal(hit));
+    uniforms.uRay.value.copy(ray.ray.direction).transformDirection(inv.copy(group.matrixWorld).invert());
+    active *= Math.exp(-1.1 * dt); // a still cursor lets the shape heal
+    uniforms.uPush.value += (active * SETTINGS.push - uniforms.uPush.value) * ease(5);
+    renderer.render(scene, camera);
+  });
+}
+
+function fromGeometry(geometry) {
+  const s = new MeshSurfaceSampler(new THREE.Mesh(geometry)).build(), p = new THREE.Vector3(), out = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { s.sample(p); p.toArray(out, i * 3); }
+  return out;
+}
+function fromGalaxy(arms = 3) {
+  const out = new Float32Array(N * 3), g = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+  for (let i = 0; i < N; i++) {
+    const r = Math.pow(Math.random(), 0.7) * 2.1, a = (i % arms) / arms * Math.PI * 2 + r * 2.2 + g() * 0.55;
+    const x = Math.cos(a) * r, z = Math.sin(a) * r, y = g() * 0.3 * Math.exp(-r);
+    out.set([x, y * 0.6 + z * 0.62 + 0.25, z * 0.7], i * 3); // tilted towards the camera
+  }
+  return out;
+}
+function fromText(text, font, width = 3.6) {
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+  x.font = font; c.width = Math.ceil(x.measureText(text).width) + 40; c.height = 340;
+  x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, c.width / 2, c.height / 2);
+  const d = x.getImageData(0, 0, c.width, c.height).data, hits = [];
+  for (let i = 3; i < d.length; i += 4) if (d[i] > 128) hits.push((i - 3) / 4);
+  const out = new Float32Array(N * 3), k = width / c.width;
+  for (let i = 0; i < N; i++) {
+    const h = hits[Math.random() * hits.length | 0] ?? 0;
+    out.set([(h % c.width + Math.random() - c.width / 2) * k, -(Math.floor(h / c.width) + Math.random() - c.height / 2) * k, (Math.random() - 0.5) * 0.22], i * 3);
+  }
+  return out;
+}
+async function fromModel(url) {
+  const { scene } = await new GLTFLoader().loadAsync(url);
+  scene.updateMatrixWorld(true);
+  const meshes = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), tri = new THREE.Triangle();
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld), pos = g.attributes.position, idx = g.index;
+    let area = 0;
+    for (let i = 0, n = (idx ?? pos).count; i < n; i += 3) {
+      const at = j => idx ? idx.getX(j) : j;
+      area += tri.set(a.fromBufferAttribute(pos, at(i)), b.fromBufferAttribute(pos, at(i + 1)), c.fromBufferAttribute(pos, at(i + 2))).getArea();
+    }
+    meshes.push({ s: new MeshSurfaceSampler(new THREE.Mesh(g)).build(), area });
+  });
+  const total = meshes.reduce((n, m) => n + m.area, 0), out = new Float32Array(N * 3), p = new THREE.Vector3(), box = new THREE.Box3();
+  for (let i = 0; i < N; i++) {
+    let r = Math.random() * total, m = meshes[0];
+    for (m of meshes) if ((r -= m.area) <= 0) break;
+    m.s.sample(p); box.expandByPoint(p); p.toArray(out, i * 3);
+  }
+  const mid = box.getCenter(new THREE.Vector3()), k = 3 / Math.max(...box.getSize(new THREE.Vector3()).toArray());
+  for (let i = 0; i < N; i++) p.fromArray(out, i * 3).sub(mid).multiplyScalar(k).toArray(out, i * 3);
+  return out;
+}
+</script>
+</body>
+</html>

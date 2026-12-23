@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text effects</title>
+<!-- TEMPLATE: all 18 effects from ../text-effects.js. Copy that file next to your page and add data-fx="name". -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@200..900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0 }
+  body { font:400 1rem/1.5 "Roboto Flex",system-ui,sans-serif; background:#f4f1ea; color:#1c1b18; padding:clamp(1rem,4vw,4rem) }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem; flex-wrap:wrap }
+  h1 { font-size:1.75rem; letter-spacing:-.02em }
+  button { font:inherit; min-height:44px; padding:0 1rem; border:1px solid #1c1b1840; border-radius:4px; background:none; cursor:pointer }
+  button:focus-visible { outline:3px solid #ff5c39; outline-offset:2px }
+  article { border-top:1px solid #1c1b1826; padding:1.25rem 0 2.5rem; display:grid; grid-template-columns:11rem 1fr auto; gap:1rem; align-items:center }
+  article > div { font-size:clamp(1.9rem,5.2vw,4rem); font-weight:750; line-height:1.15; letter-spacing:-.02em; min-width:0 }
+  article.dark > div { background:#14161a; color:#fff; padding:1.5rem; border-radius:4px } 
+  @media (max-width:700px) { article { grid-template-columns:1fr auto } article > div { grid-row:2; grid-column:1/-1 } }
+</style>
+</head>
+<body>
+<div class="top"><h1>18 text effects</h1><button id="pause" aria-pressed="false">Pause motion</button></div>
+<main></main>
+<script>
+  const demos = [
+    ['split-flap','Gate 42 Oslo'],['typewriter','Hello, is anyone there?'],['scramble','Access granted'],['mask-rise','Rise and shine'],
+    ['gradient-flow','Colour in motion'],['word-stagger','Words drop into place'],['variable-weight','Heavy wave'],['marker','Highlighted'],
+    ['odometer','$48,295'],['rotating-word','faster',{words:'better|today'},'Ship it '],['scroll-reveal','Each of these words lights up in turn while you scroll further down the page.'],['outline-fill','Pour'],
+    ['glitch','No signal',{},'','dark'],['text-path','available for work'],['squiggle','Underlined'],['extrude','Chunky'],
+    ['text-mask','INSIDE',{},'','',1],['strike-replace','Cheap',{to:'Premium'}],
+  ];
+  const main = document.querySelector('main');
+  for (const [fx, text, data = {}, before = '', cls = '', dive] of demos) {
+    const a = document.createElement('article'), box = document.createElement('div'), t = document.createElement('span'), b = document.createElement('button');
+    a.className = cls; Object.assign(t.dataset, { fx, ...data }); t.textContent = text; if (dive) box.dataset.fxDive = '';
+    box.append(before, t); b.textContent = 'Replay'; b.setAttribute('aria-label', 'Replay ' + fx); b.onclick = () => TextFX.play(t);
+    const n = document.createElement('p'); n.textContent = fx; a.append(n, box, b); main.append(a);
+  }
+  const p = document.getElementById('pause'); p.onclick = () => { const on = p.getAttribute('aria-pressed') !== 'true'; p.setAttribute('aria-pressed', on); TextFX.pause(on); };
+</script>
+<script src="../text-effects.js"></script>
+</body>
+</html>

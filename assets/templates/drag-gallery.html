@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endless gallery</title>
+<!--
+  TEMPLATE: endless wall of project cards you drag in any direction. Cards bend like cloth with speed.
+  Change: PROJECTS (set `image` to use a real picture). Every project is also a normal link for keyboard and screen readers.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f1efe9; --ink:#17150f; --accent:#1f4fd8 }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font:400 1rem/1.5 "Familjen Grotesk",system-ui,sans-serif }
+  .wall { position:relative; height:100svh; overflow:hidden }
+  .wall canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none }
+  .wall canvas.dragging { cursor:grabbing }
+  header { position:absolute; z-index:2; left:clamp(1rem,3vw,2.5rem); top:clamp(1rem,3vw,2.5rem); pointer-events:none; background:var(--bg); padding:.9rem 1.1rem; border-radius:4px }
+  h1 { font-size:1.375rem; line-height:1.1; letter-spacing:-.02em }
+  nav ul { position:absolute; z-index:3; left:50%; bottom:1.5rem; list-style:none; padding:0 }
+  nav a { position:absolute; transform:translateX(-50%); bottom:0; white-space:nowrap; background:var(--ink); color:var(--bg); padding:.8rem 1.2rem; border-radius:4px; opacity:0; pointer-events:none }
+  nav a:focus { opacity:1; outline:3px solid var(--accent); outline-offset:3px }
+  .plain nav ul { position:static; display:grid; gap:.75rem; padding:8rem 1.5rem 2rem } .plain nav a { position:static; transform:none; opacity:1; pointer-events:auto; display:block } .plain.wall { height:auto }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<main class="wall">
+  <header><h1>Selected work</h1><p>Drag anywhere. Click one to open it.</p></header>
+  <nav aria-label="Projects"><ul></ul></nav>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+
+const PROJECTS = [
+  { title: 'Harbour Radio', href: '#harbour', color: '#1f4fd8', ink: '#f6e9c9' },
+  { title: 'Fold Chair', href: '#fold', color: '#e8b130', ink: '#17150f' },
+  { title: 'Night Bakery', href: '#bakery', color: '#17150f', ink: '#ff9d76' },
+  { title: 'Slow Maps', href: '#maps', color: '#2f7a55', ink: '#f1efe9' },
+  { title: 'Tin Theatre', href: '#tin', color: '#d8432b', ink: '#f8dfd0' },
+  { title: 'Paper Weather', href: '#weather', color: '#b9cfe6', ink: '#17150f' },
+  { title: 'Loud Library', href: '#library', color: '#6b2f4a', ink: '#f3c6d3' },
+  { title: 'Salt Works', href: '#salt', color: '#dcd3c1', ink: '#2c4a3f' },
+];
+const COLS = 4, ROWS = 4, CARD = [1.5, 1.9], GAP = 0.22;  // COLS * ROWS cards repeat forever
+
+const wall = document.querySelector('.wall');
+const list = wall.querySelector('ul');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+PROJECTS.forEach((p, i) => {
+  const li = document.createElement('li'), a = document.createElement('a');
+  a.href = p.href; a.textContent = p.title; a.dataset.i = i; li.append(a); list.append(li);
+});
+try {
+  await document.fonts.load('700 58px "Familjen Grotesk"').catch(() => {}); // the posters are drawn once, so the font has to be there first
+  init();
+} catch (e) { console.error(e); wall.classList.add('plain'); }
+
+function poster(p) { // placeholder art, drawn so the template needs no image files
+  const c = document.createElement('canvas'); c.width = 480; c.height = 608; const x = c.getContext('2d');
+  x.fillStyle = p.color; x.fillRect(0, 0, 480, 608); x.strokeStyle = x.fillStyle = p.ink;
+  const seed = p.title.length; x.lineWidth = 10;
+  for (let i = 0; i < 9; i++) { x.beginPath(); if (seed % 3 === 0) x.arc(240, 350, 22 + i * 21, i * .5, i * .5 + 4.2); else if (seed % 3 === 1) { x.moveTo(40, 170 + i * 44); x.bezierCurveTo(170, 60 + i * 60, 310, 300 + i * 20, 440, 170 + i * 44); } else x.rect(50 + i * 20, 170 + i * 20, 380 - i * 40, 380 - i * 40); x.stroke(); }
+  x.font = '700 58px "Familjen Grotesk", system-ui, sans-serif'; x.fillText(p.title, 36, 92, 410);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function init() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const el = renderer.domElement; el.setAttribute('aria-hidden', 'true'); wall.prepend(el);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+  const cell = [CARD[0] + GAP, CARD[1] + GAP], span = [cell[0] * COLS, cell[1] * ROWS];
+
+  const geo = new THREE.PlaneGeometry(...CARD, 24, 24), texLoader = new THREE.TextureLoader();
+  const shared = { uVel: { value: new THREE.Vector2() }, uTime: { value: 0 } };
+  const textures = PROJECTS.map(p => { if (!p.image) return poster(p); const t = texLoader.load(p.image); t.colorSpace = THREE.SRGBColorSpace; return t; });
+  textures.forEach(t => { t.anisotropy = 8; });
+  const cards = [];
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const i = (r * COLS + c + (r >> 1) * 2) % PROJECTS.length; // offset so repeats don't line up
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { ...shared, uMap: { value: textures[i] }, uHover: { value: 0 } },
+      vertexShader: /* glsl */`
+        uniform vec2 uVel; uniform float uTime, uHover; varying vec2 vUv; varying float vShade;
+        void main() {
+          vUv = uv; vec3 p = position; float s = min(length(uVel), 1.);
+          vec2 dir = s > 1e-4 ? uVel / length(uVel) : vec2(1., 0.);
+          float along = dot(uv - .5, dir), wave = sin(along*7. + uTime*7.);
+          p.xy *= 1. + uHover*.04;
+          p.z += wave*.13*s - dot(uv-.5, uv-.5)*.7*s;
+          p.xy -= dir * along*along * .5 * s;
+          vShade = cos(along*7. + uTime*7.) * .16 * s;
+          vec4 w = modelMatrix * vec4(p, 1.);
+          gl_Position = projectionMatrix * viewMatrix * w;
+        }`,
+      fragmentShader: /* glsl */`
+        uniform sampler2D uMap; varying vec2 vUv; varying float vShade;
+        void main() { gl_FragColor = vec4(texture2D(uMap, vUv).rgb * (1. + vShade), 1.); 
+          #include <colorspace_fragment>
+        }`,
+    });
+    const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; // the vertex shader moves it
+    mesh.userData = { i, bx: c * cell[0], by: -r * cell[1], hover: 0 };
+    scene.add(mesh); cards.push(mesh);
+  }
+
+  let perPx = 0.01;
+  new ResizeObserver(() => {
+    const w = wall.clientWidth, h = wall.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    // keep the visible area smaller than the repeating block, or the edges would show
+    const t = Math.tan(THREE.MathUtils.degToRad(35 / 2)), viewH = Math.min(4.6, (span[1] - cell[1]) , (span[0] - cell[0]) / camera.aspect);
+    camera.position.z = viewH / 2 / t; camera.updateProjectionMatrix(); perPx = viewH / h;
+  }).observe(wall);
+
+  const pos = new THREE.Vector2(), vel = new THREE.Vector2(), smooth = new THREE.Vector2();
+  let drag = null, target = null, hovered = null;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const pick = e => { const b = el.getBoundingClientRect(); ndc.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ray.setFromCamera(ndc, camera); return ray.intersectObjects(cards)[0]?.object ?? null; };
+  el.addEventListener('pointerdown', e => { if (e.button) return; el.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, moved: 0, t: e.timeStamp }; vel.set(0, 0); target = null; el.classList.add('dragging'); });
+  el.addEventListener('pointermove', e => {
+    if (!drag) { hovered = pick(e); el.style.cursor = hovered ? 'pointer' : ''; return; }
+    const dx = (e.clientX - drag.x) * perPx, dy = -(e.clientY - drag.y) * perPx, dt = Math.max(e.timeStamp - drag.t, 1) / 1000;
+    pos.x += dx; pos.y += dy; // 1:1 with the finger, no smoothing while held
+    drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
+    vel.lerp(ndc.set(dx / dt, dy / dt), 0.35); Object.assign(drag, { x: e.clientX, y: e.clientY, t: e.timeStamp });
+  });
+  const end = e => {
+    if (!drag) return; el.classList.remove('dragging');
+    if (e.type === 'pointerup' && drag.moved < 6) { const m = pick(e); if (m) list.querySelector(`[data-i="${m.userData.i}"]`).click(); vel.set(0, 0); }
+    else if (e.timeStamp - drag.t > 80 || reduced) vel.set(0, 0); // paused before letting go: no throw
+    drag = null;
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('pointerleave', () => { hovered = null; });
+  // keyboard: tabbing through the links glides the wall to that project
+  list.addEventListener('focusin', e => { const m = cards.find(c => c.userData.i === +e.target.dataset.i); target = new THREE.Vector2(pos.x - m.position.x, pos.y - m.position.y); vel.set(0, 0); });
+
+  const wrap = (v, s) => ((v % s) + s * 1.5) % s - s / 2;
+  const timer = new THREE.Timer(); timer.connect(document);
+  function tick(now) {
+    timer.update(now); const dt = Math.min(timer.getDelta(), 0.05);
+    if (drag && now - drag.t > 60) vel.multiplyScalar(Math.exp(-12 * dt));
+    if (!drag) {
+      if (target) pos.lerp(target, reduced ? 1 : 1 - Math.exp(-6 * dt));
+      else { pos.addScaledVector(vel, dt); vel.multiplyScalar(Math.exp(-2.6 * dt)); }
+    }
+    smooth.lerp(vel, 1 - Math.exp(-9 * dt));
+    shared.uVel.value.copy(smooth).multiplyScalar(reduced ? 0 : 0.13);
+    shared.uTime.value += dt;
+    for (const m of cards) {
+      const u = m.userData;
+      m.position.set(wrap(u.bx + pos.x, span[0]), wrap(u.by + pos.y, span[1]), 0);
+      u.hover += ((m === hovered && !drag ? 1 : 0) - u.hover) * (1 - Math.exp(-12 * dt));
+      m.material.uniforms.uHover.value = u.hover;
+    }
+    renderer.render(scene, camera);
+  }
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? tick : null)).observe(wall);
+}
+</script>
+</body>
+</html>
