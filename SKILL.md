@@ -1,6 +1,6 @@
 ---
 name: immersive-web-design
-description: Design and build striking websites, including working 3D models (GLB/GLTF), three.js and React Three Fiber scenes, particle effects, shaders, scroll-driven stories, draggable galleries, animated text, charts and UI sound. Use this whenever someone wants to make, redesign or polish a website, landing page, portfolio, product page or hero section, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
+description: Design and build striking websites, including working 3D models (GLB/GLTF), three.js and React Three Fiber scenes, particle effects, shaders, scroll-driven stories, draggable galleries, physics toys, music visualisers, animated text and charts, and getting the site online. Use this whenever someone wants to make, redesign or polish a website, landing page, portfolio, product page or hero section, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
 ---
 
 # Immersive web design
@@ -28,6 +28,14 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | Endless wall of projects, cloth-like images | three.js planes with a bend shader | `assets/templates/drag-gallery.html` |
 | An animated headline, counter or badge | `assets/text-effects.js`, no dependencies | `assets/templates/text-effects.html` |
 | 3D in React or Next.js | React Three Fiber + drei | `assets/react/ModelStage.jsx`, `ParticleField.jsx` |
+| Things that fall, stack and can be thrown | three.js + Rapier physics | `assets/templates/physics-playground.html` |
+| Visuals that follow a song or the microphone | Web Audio analyser + instanced bars | `assets/templates/music-visualiser.html` |
+| Photos that ripple, melt or shatter into the next | One shader, two textures | `assets/templates/image-effects.html` |
+| Flying through a world as you scroll, day to night | Camera path + generated terrain | `assets/templates/fly-through.html` |
+| Magnetic buttons, trail, spotlight, tilting cards | Plain JS and CSS, no libraries | `assets/templates/cursor-effects.html` |
+| A working web page on a 3D screen | `THREE.HTMLTexture` + polyfill | `assets/templates/html-in-3d.html` |
+| Hundreds of thousands of particles with physics | WebGPU compute, falls back to WebGL 2 | `assets/templates/webgpu-particles.html` |
+| A real place or object, scanned | Gaussian splats with Spark | `references/gaussian-splats.md` |
 | Moving colour background | One full-screen shader | `references/particles-and-shaders.md` |
 | Ordinary UI motion | CSS first, then Motion (React) or anime.js | `references/scroll-and-motion.md` |
 | Charts, globes, 3D bars | ECharts | `references/toolbox.md` |
@@ -47,6 +55,9 @@ Read only what the task needs.
 - `references/design-direction.md`: palettes, type, layout, avoiding the generic look, and 17 sites worth studying.
 - `references/copywriting.md`: writing page copy that doesn't sound machine-made.
 - `references/performance-accessibility.md`: budgets, phones, reduced motion, fallbacks. Read before finishing anything with a canvas.
+- `references/webgpu.md`: when WebGPU is worth it, TSL shaders, compute particles, glow. Read before touching `three/webgpu`.
+- `references/gaussian-splats.md`: capturing, shrinking and showing 3D scans.
+- `references/publishing.md`: page head, link previews, icons, hosting, forms, search. Read when a site is about to go online.
 - `references/toolbox.md`: component collections, charts, fonts, sounds, inspiration, and outside tools.
 
 ## Scripts
@@ -62,6 +73,9 @@ Read only what the task needs.
 - **The canvas traps phone users.** OrbitControls sets `touch-action: none`, so a full-width viewer blocks scrolling. Set it to `pan-y` afterwards and turn zoom off.
 - **Particles vanish at some angles.** If a shader moves the vertices, set `frustumCulled = false`.
 - **Colours look washed out in custom shaders.** End the fragment shader with `#include <colorspace_fragment>`.
+- **A web page on a 3D screen looks pale.** three 0.188 skips a colour step for `HTMLTexture`. Set `material.defines = { DECODE_VIDEO_TEXTURE: '' }`, as `html-in-3d.html` does.
+- **Physics runs faster on fast screens.** Step the world in fixed 1/60 s slices, and move held objects by setting their velocity, never their position.
+- **No sound.** Browsers block audio until a click. Create or resume the `AudioContext` inside the click handler.
 - **`sampler.sample(p)` returns the sampler**, not the point. Read `p` on the next line.
 
 ## Before you call it done

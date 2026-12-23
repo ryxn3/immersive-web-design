@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image effects</title>
+<!--
+  TEMPLATE: pictures that ripple, melt or shatter into the next one, starting where you click.
+  Change: SLIDES. Give a slide `image: 'photo.jpg'` to use a photo. Images from another site need CORS headers.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1b1f1d; --paper:#f7f7f2; --accent:#0b6e5b }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--paper); color:var(--ink); font:400 1.0625rem/1.5 Karla,system-ui,sans-serif }
+  main { height:100svh; min-height:30rem; display:grid; grid-template-rows:1fr auto }
+  .frame { position:relative; overflow:hidden; background:#cfd8d2 }
+  .frame canvas { position:absolute; inset:0; width:100%; height:100%; cursor:pointer }
+  .bar { display:flex; flex-wrap:wrap; gap:1rem 2.5rem; align-items:center; justify-content:space-between; padding:1.25rem clamp(1.25rem,4vw,3rem) 1.5rem }
+  h1 { font:400 clamp(1.75rem,3.6vw,3rem)/1.05 "Young Serif",Georgia,serif } .bar p { color:#525c57 }
+  fieldset { border:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+  legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  fieldset label { min-height:44px; display:inline-flex; align-items:center; padding:0 .9rem; border-bottom:3px solid #1b1f1d22; cursor:pointer } fieldset label:has(:checked) { border-color:var(--accent); font-weight:600 }
+  input { position:absolute; opacity:0 } label:focus-within, button:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+  button { font:600 1rem Karla,system-ui,sans-serif; min-height:46px; padding:0 1.3rem; border:0; border-radius:4px; background:var(--accent); color:#fff; cursor:pointer; margin-left:.5rem }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }</script>
+</head>
+<body>
+<main>
+  <div class="frame"></div>
+  <div class="bar">
+    <div aria-live="polite"><h1></h1><p></p></div>
+    <fieldset><legend>Effect</legend>
+      <label><input type="radio" name="fx" value="0" checked>Ripple</label><label><input type="radio" name="fx" value="1">Melt</label><label><input type="radio" name="fx" value="2">Shatter</label>
+      <button id="next">Next picture</button>
+    </fieldset>
+  </div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+const SLIDES = [
+  { title: 'First light', text: 'Before anyone else is up', sky: ['#f7c9a0', '#f2e3c6'], sun: ['#fff4d6', .68, .56], hills: ['#d99a86', '#a86a74', '#5f4561', '#2d2a45'] },
+  { title: 'High noon', text: 'Every shadow hides under its owner', sky: ['#4fa8c9', '#cfe9e4'], sun: ['#fffbe6', .3, .24], hills: ['#9cc7a4', '#5fa07a', '#2f7560', '#174a47'] },
+  { title: 'Red evening', text: 'The rocks keep the heat for hours', sky: ['#7a2540', '#f08a4b'], sun: ['#ffe08a', .5, .62], hills: ['#c4513f', '#8f2f3b', '#561f35', '#260f22'] },
+  { title: 'Moonrise', text: 'Bright enough to walk home by', sky: ['#0e1a3a', '#3f5f8f'], sun: ['#eef3ff', .74, .3], hills: ['#34507d', '#233a63', '#152648', '#0a142b'] },
+];
+const frame = document.querySelector('.frame'), h = document.querySelector('h1'), p = document.querySelector('.bar p'), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let index = 0; const say = () => { h.textContent = SLIDES[index].title; p.textContent = SLIDES[index].text; }; say();
+
+function paint(s, seed) { // placeholder landscape, so the template needs no image files
+  const c = document.createElement('canvas'), W = c.width = 1600, H = c.height = 1000, x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, H * .75); g.addColorStop(0, s.sky[0]); g.addColorStop(1, s.sky[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const [col, sx, sy] = s.sun, glow = x.createRadialGradient(sx * W, sy * H, 0, sx * W, sy * H, 420); glow.addColorStop(0, col); glow.addColorStop(1, col + '00'); x.globalAlpha = .55; x.fillStyle = glow; x.fillRect(0, 0, W, H); x.globalAlpha = 1; x.fillStyle = col; x.beginPath(); x.arc(sx * W, sy * H, 74, 0, 7); x.fill();
+  s.hills.forEach((col, i) => { x.fillStyle = col; x.beginPath(); x.moveTo(0, H); for (let u = 0; u <= W; u += 4) { const a = u / W * 6.28 + seed * 2.3 + i * 1.9; x.lineTo(u, H * (.56 + i * .11) - (Math.sin(a * (.8 + i * .3)) * 62 + Math.sin(a * 2.7 + i) * 26 + Math.abs(Math.sin(a * 6.1)) * 15) * (1.25 - i * .18)); } x.lineTo(W, H); x.fill(); });
+  const d = x.getImageData(0, 0, W, H); for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - .5) * 13; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; } x.putImageData(d, 0, 0); return c;
+}
+try { await init(); } catch (e) { console.error(e); plain(); }
+function plain() { // no WebGL: ordinary pictures
+  const show = () => { const s = SLIDES[index], n = s.image ? Object.assign(new Image(), { src: s.image, alt: s.title }) : paint(s, index); n.style.cssText = 'object-fit:cover'; frame.replaceChildren(n); }; show();
+  document.getElementById('next').onclick = () => { index = (index + 1) % SLIDES.length; say(); show(); };
+}
+async function init() {
+  const renderer = new THREE.WebGLRenderer({ antialias: false }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const el = renderer.domElement; el.setAttribute('aria-hidden', 'true');
+  const loader = new THREE.TextureLoader(), tex = await Promise.all(SLIDES.map((s, i) => s.image ? loader.loadAsync(s.image) : new THREE.CanvasTexture(paint(s, i))));
+  tex.forEach(t => { t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; }); frame.prepend(el);
+  const ratio = t => t.image.width / t.image.height;
+  const u = { uA: { value: tex[0] }, uB: { value: tex[0] }, uRA: { value: ratio(tex[0]) }, uRB: { value: ratio(tex[0]) }, uT: { value: 0 }, uFx: { value: 0 }, uView: { value: 1 }, uAt: { value: new THREE.Vector2(.5, .5) } };
+  const mat = new THREE.ShaderMaterial({ uniforms: u, depthTest: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: /* glsl */`
+      uniform sampler2D uA, uB; uniform float uT, uView, uRA, uRB; uniform int uFx; uniform vec2 uAt; varying vec2 vUv;
+      vec2 cover(vec2 uv, float r) { vec2 s = uView > r ? vec2(1., r/uView) : vec2(uView/r, 1.); return (uv - .5)*s + .5; } // like object-fit: cover
+      vec3 A(vec2 uv) { return texture2D(uA, cover(uv, uRA)).rgb; } vec3 B(vec2 uv) { return texture2D(uB, cover(uv, uRB)).rgb; }
+      vec2 h2(vec2 p) { p = vec2(dot(p, vec2(127.1,311.7)), dot(p, vec2(269.5,183.3))); return fract(sin(p)*43758.5453); }
+      float n1(float x) { float i = floor(x), f = fract(x); f = f*f*(3.-2.*f); return mix(h2(vec2(i)).x, h2(vec2(i+1.)).x, f); }
+      vec4 cell(vec2 p) { vec2 g = floor(p), best = vec2(0.), id = vec2(0.); float d = 9., d2 = 9.; // nearest point, its id
+        for (int y=-1;y<=1;y++) for (int x=-1;x<=1;x++) { vec2 c = g + vec2(x,y), q = c + .15 + .7*h2(c); float e = distance(p,q); if (e < d) { d = e; best = q; id = c; } }
+        return vec4(best, id); }
+      void main() {
+        vec2 asp = vec2(uView, 1.); vec3 c;
+        if (uT <= 0.) c = A(vUv); else if (uT >= 1.) c = B(vUv);
+        else if (uFx == 0) {
+          vec2 d = (vUv - uAt)*asp; float r = length(d), front = uT*(1.35*max(uView,1.)), k = r - front;
+          float wave = sin(k*34.)*exp(-abs(k)*7.)*(1.-uT*.6); vec2 o = d/max(r,1e-3)/asp*wave*.045;
+          c = mix(B(vUv + o), A(vUv + o), smoothstep(-.03, .03, k)) + wave*.11;
+        } else if (uFx == 1) {
+          float col = n1(vUv.x*uView*9.)*.6 + n1(vUv.x*uView*31.)*.25 + n1(vUv.x*uView*3.)*.5;
+          float drop = pow(uT, 1.7)*2.6*(.35 + col) , y = vUv.y + drop; float edge = 1. - y;
+          float wob = sin(vUv.y*14. + uT*9.)*.006*uT; vec3 a = A(vec2(vUv.x + wob, 1. - (1.-vUv.y)/(1.+drop*1.4)));
+          float lit = smoothstep(.05, .0, edge)*step(0., edge); c = edge > 0. ? a*(1. - lit*.25) + lit*.12 : B(vUv);
+          if (edge <= 0.) c *= 1. - .35*exp(edge*26.);
+        } else {
+          vec2 q = vUv*asp*7.; vec4 v = cell(q); vec2 rnd = h2(v.zw + 3.7);
+          float t = clamp(uT*2.1 - distance(v.xy/7., uAt*asp)*.75 - rnd.x*.22, 0., 1.); t *= t;
+          float a = (rnd.y - .5)*2.6*t, s = max(1. - t, 1e-3); vec2 w = q - v.xy; w = mat2(cos(a), -sin(a), sin(a), cos(a))*w/s; vec2 o = v.xy + w;
+          c = cell(o).zw == v.zw && s > .002 ? A(o/7./asp)*(1. - t*.35) + t*(1.-t)*.35*(rnd.x-.3) : B(vUv)*(1. - .3*(1.-t)*step(.001,t));
+        }
+        gl_FragColor = vec4(c, 1.);
+        #include <colorspace_fragment>
+      }` });
+  const scene = new THREE.Scene(), cam = new THREE.Camera(); scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat)); const draw = () => renderer.render(scene, cam);
+  new ResizeObserver(() => { const w = frame.clientWidth, hh = frame.clientHeight; if (!w || !hh) return; renderer.setSize(w, hh, false); u.uView.value = w / hh; draw(); }).observe(frame);
+  let running = 0;
+  function go(at = [.5, .5]) {
+    cancelAnimationFrame(running); const from = index; index = (index + 1) % SLIDES.length; say();
+    u.uA.value = tex[from]; u.uB.value = tex[index]; u.uRA.value = ratio(tex[from]); u.uRB.value = ratio(tex[index]); u.uAt.value.set(...at); u.uFx.value = +document.querySelector('[name=fx]:checked').value;
+    if (reduced) { u.uT.value = 1; return draw(); }
+    const t0 = performance.now(), ms = [1500, 1700, 1500][u.uFx.value]; const step = t => { const k = Math.min(Math.max((t - t0) / ms, 0), 1); u.uT.value = u.uFx.value === 0 ? 1 - (1 - k) ** 1.6 : k; draw(); if (k < 1) running = requestAnimationFrame(step); }; running = requestAnimationFrame(step); // draws only while something moves
+  }
+  el.addEventListener('click', e => { const b = el.getBoundingClientRect(); go([(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]); }); document.getElementById('next').onclick = () => go();
+}
+</script>
+</body>
+</html>

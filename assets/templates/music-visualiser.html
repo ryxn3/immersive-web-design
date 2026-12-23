@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music visualiser</title>
+<!--
+  TEMPLATE: a disc that shows music. Angle = pitch, and the sound travels outwards, so the outer rings are a moment ago.
+  Sources: a built-in loop made in code, a file the visitor picks (it never leaves their computer), or the microphone.
+  Change: RINGS, BARS, the colours, or point `useElement` at your own <audio> file.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#35123b; --ink:#ffeccc; --hot:#ff7a3d }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font:400 1rem/1.5 Anybody,system-ui,sans-serif }
+  main { position:relative; height:100svh; min-height:32rem; overflow:hidden }
+  canvas { position:absolute; inset:0; width:100%; height:100% }
+  .ui { position:absolute; inset:auto 0 0; padding:clamp(1.25rem,4vw,3rem); display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:end; justify-content:space-between }
+  h1 { font-size:clamp(2.25rem,6vw,5rem); line-height:.92; font-weight:850; font-stretch:135%; letter-spacing:-.03em }
+  .ctl { display:flex; flex-wrap:wrap; gap:.5rem }
+  button, label { font:inherit; font-weight:600; min-height:46px; padding:0 1.1rem; display:inline-flex; align-items:center; border:2px solid var(--ink); border-radius:999px; background:var(--bg); color:inherit; cursor:pointer }
+  button[aria-pressed=true] { background:var(--ink); color:var(--bg) }
+  button:focus-visible, label:focus-within { outline:3px solid var(--hot); outline-offset:3px }
+  input { position:absolute; width:1px; height:1px; opacity:0 }
+  .note { flex-basis:100%; min-height:1.5em; color:#e9c7ae }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }</script>
+</head>
+<body>
+<main>
+  <canvas aria-hidden="true"></canvas>
+  <div class="ui">
+    <h1>See the<br>sound</h1>
+    <div class="ctl"><button id="demo" aria-pressed="false">Play the demo</button><label>Pick a song<input type="file" accept="audio/*"></label><button id="mic" aria-pressed="false">Use microphone</button></div>
+    <p class="note" role="status"></p>
+  </div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+const RINGS = 30, BARS = 96; // BARS must be even: the spectrum is mirrored, so the circle has no seam
+const note = document.querySelector('.note'), demoB = document.getElementById('demo'), micB = document.getElementById('mic'), file = document.querySelector('input'), canvas = document.querySelector('canvas');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sound ---------- */
+let ctx, analyser, bins, stopCurrent = () => {}, live = false, turn = 0;
+function audio() { // browsers only allow sound after a click, so this is first called from one
+  if (!ctx) { ctx = new AudioContext(); analyser = ctx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.72; bins = new Uint8Array(analyser.frequencyBinCount); }
+  ctx.resume(); return ctx;
+}
+function swap(stop, msg) { stopCurrent = stop; live = true; note.textContent = msg; }
+function stop(msg = '') { turn++; stopCurrent(); stopCurrent = () => {}; live = false; demoB.setAttribute('aria-pressed', false); micB.setAttribute('aria-pressed', false); demoB.textContent = 'Play the demo'; note.textContent = msg; return turn; }
+demoB.onclick = async () => {
+  const was = demoB.getAttribute('aria-pressed') === 'true', id = stop(); if (was) return;
+  audio(); demoB.setAttribute('aria-pressed', true); demoB.textContent = 'Stop';
+  const buffer = await loop(); if (id !== turn) return; // something else was picked meanwhile
+  const s = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = 0.55; s.buffer = buffer; s.loop = true; s.connect(analyser); s.connect(g).connect(ctx.destination); s.start();
+  swap(() => { s.stop(); s.disconnect(); g.disconnect(); }, 'A short loop, made in code');
+};
+file.onchange = () => { const f = file.files[0]; if (!f) return; stop(); useElement(URL.createObjectURL(f), f.name); file.value = ''; };
+async function useElement(url, name) {
+  audio(); const id = turn, a = new Audio(url); a.loop = true; const s = ctx.createMediaElementSource(a); s.connect(analyser); s.connect(ctx.destination);
+  swap(() => { a.pause(); s.disconnect(); if (url.startsWith('blob:')) URL.revokeObjectURL(url); }, name);
+  try { await a.play(); } catch (e) { if (id === turn) stop('That file could not be played. Try an MP3, WAV or OGG.'); }
+}
+micB.onclick = async () => {
+  const was = micB.getAttribute('aria-pressed') === 'true', id = stop(); if (was) return; audio();
+  try {
+    const m = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    if (id !== turn) return m.getTracks().forEach(t => t.stop());
+    const s = ctx.createMediaStreamSource(m); s.connect(analyser); // not connected to the speakers, or it would howl
+    micB.setAttribute('aria-pressed', true); swap(() => { m.getTracks().forEach(t => t.stop()); s.disconnect(); }, 'Listening. Nothing is recorded or sent.');
+  } catch { if (id === turn) note.textContent = 'The microphone is blocked or missing. You can allow it in the address bar.'; }
+};
+async function loop() { // four bars at 112 bpm, rendered once
+  if (loop.buffer) return loop.buffer;
+  const beat = 60 / 112, len = beat * 16, o = new OfflineAudioContext(2, Math.ceil(44100 * len), 44100), out = o.createDynamicsCompressor(); out.connect(o.destination);
+  const env = (t, peak, d) => { const g = o.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d); g.connect(out); return g; };
+  const osc = (type, f, t, d, to) => { const n = o.createOscillator(); n.type = type; n.frequency.setValueAtTime(f, t); n.connect(to); n.start(t); n.stop(t + d); return n; };
+  const noise = o.createBuffer(1, 44100, 44100); noise.getChannelData(0).forEach((_, i, a) => { a[i] = Math.random() * 2 - 1; });
+  const hiss = (t, f, peak, d) => { const n = o.createBufferSource(), h = o.createBiquadFilter(); n.buffer = noise; h.type = 'highpass'; h.frequency.value = f; n.connect(h).connect(env(t, peak, d)); n.start(t); n.stop(t + d); };
+  const chords = [[220, 261.6, 329.6, 440], [174.6, 220, 261.6, 349.2], [261.6, 329.6, 392, 523.3], [196, 246.9, 293.7, 392]];
+  for (let b = 0; b < 16; b++) {
+    const t = b * beat, c = chords[b >> 2]; osc('sine', 150, t, 0.35, env(t, 0.9, 0.32)).frequency.exponentialRampToValueAtTime(42, t + 0.16);
+    if (b % 2) hiss(t, 1500, 0.4, 0.2);
+    for (let k = 0; k < 4; k++) hiss(t + k * beat / 4, 8000, k === 2 ? 0.22 : 0.08, 0.05);
+    for (const k of [0.5, 0.75]) osc('sawtooth', c[0] / 4, t + k * beat, 0.25, env(t + k * beat, 0.3, 0.22));
+    for (let k = 0; k < 4; k++) { const at = t + k * beat / 4; osc('triangle', c[(b * 3 + k) % 4] * (k % 2 ? 4 : 2), at, 0.4, env(at, 0.17, 0.36)); osc('square', c[(b + k * 2) % 4] * 8, at, 0.12, env(at, 0.025, 0.1)); }
+  }
+  return loop.buffer = await o.startRendering();
+}
+
+/* ---------- picture ---------- */
+try { init(); } catch (e) { console.error(e); canvas.remove(); note.textContent = 'The picture needs WebGL, but the sound still works.'; }
+function init() {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100), disc = new THREE.Group(); scene.add(disc);
+  const N = RINGS * BARS, geo = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), height = new THREE.InstancedBufferAttribute(new Float32Array(N), 1).setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aH', height);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uLow: { value: new THREE.Color('#5d2465') }, uMid: { value: new THREE.Color('#e8386d') }, uHigh: { value: new THREE.Color('#ffc247') } },
+    vertexShader: `attribute float aH; varying float vH, vL; void main() { vec3 p = position; p.y *= .04 + aH*2.1; vH = aH*(.45 + position.y*.55);
+      vec3 n = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal); vL = .62 + .38*max(dot(n, normalize(vec3(.4,.8,.5))), 0.); gl_Position = projectionMatrix*modelViewMatrix*instanceMatrix*vec4(p,1.); }`,
+    fragmentShader: `uniform vec3 uLow,uMid,uHigh; varying float vH, vL; void main() { vec3 c = vH < .45 ? mix(uLow,uMid,vH/.45) : mix(uMid,uHigh,(vH-.45)/.55); gl_FragColor = vec4(c*vL,1.);
+      #include <colorspace_fragment>
+    }`,
+  });
+  const bars = new THREE.InstancedMesh(geo, mat, N), d = new THREE.Object3D(); bars.frustumCulled = false; disc.add(bars);
+  for (let r = 0; r < RINGS; r++) for (let b = 0; b < BARS; b++) {
+    const R = 0.9 + r * 0.125, a = b / BARS * Math.PI * 2; d.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); d.rotation.y = a; d.scale.set(R * Math.PI * 2 / BARS * 0.72, 1, 0.085); d.updateMatrix(); bars.setMatrixAt(r * BARS + b, d.matrix);
+  }
+  new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; const z = Math.max(1, 1.25 / camera.aspect); camera.position.set(0, 8.2 * z, 10.5 * z); camera.lookAt(0, camera.aspect < 1 ? -1.2 : -0.35, 0); camera.updateProjectionMatrix(); }).observe(canvas);
+
+  const history = Array.from({ length: RINGS }, () => new Float32Array(BARS / 2)); let clock = 0;
+  function listen() {
+    const row = history.pop(); history.unshift(row);
+    if (live) analyser.getByteFrequencyData(bins);
+    for (let i = 0; i < row.length; i++) { // equal steps in pitch, not in hertz. Plain bins squash all the music into one corner
+      const at = f => f / (ctx?.sampleRate ?? 44100) * 2048, lo = at(55 * 2 ** (i / row.length * 8)), hi = Math.max(lo + 1, at(55 * 2 ** ((i + 1) / row.length * 8)));
+      let m = 0; if (live) for (let k = Math.floor(lo); k < hi && k < bins.length; k++) m = Math.max(m, bins[k]);
+      row[i] = (m / 255) ** 2.2 * (0.8 + i / row.length * 0.7);
+    }
+  }
+  const timer = new THREE.Timer(); timer.connect(document);
+  const tick = now => {
+    timer.update(now); const dt = Math.min(timer.getDelta(), 0.05); clock += dt;
+    while (clock > 1 / 45) { listen(); clock -= 1 / 45; } // the wave travels at one speed on every screen
+    for (let r = 0; r < RINGS; r++) { const row = history[reduced ? 0 : r], fade = 1 - r / RINGS * 0.55; for (let b = 0; b < BARS; b++) { const k = b < BARS / 2 ? b : BARS - 1 - b, i = r * BARS + b; height.array[i] += (row[k] * fade - height.array[i]) * (1 - Math.exp(-(reduced ? 4 : 26) * dt)); } }
+    height.needsUpdate = true; if (!reduced && live) disc.rotation.y += dt * 0.12;
+    renderer.render(scene, camera);
+  };
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? tick : null)).observe(canvas);
+}
+</script>
+</body>
+</html>

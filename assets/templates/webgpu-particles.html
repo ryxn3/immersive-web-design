@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebGPU particles</title>
+<!--
+  TEMPLATE: 400,000 particles that remember their speed, simulated on the graphics card (three.js WebGPURenderer + TSL).
+  Without WebGPU, three.js switches to WebGL 2 by itself and this page uses fewer particles.
+  Change: COUNT, the home shape in `home`, the forces in `update`, the colours.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0 } body { background:#f3efe6; color:#211c18; font:400 1.0625rem/1.5 Figtree,system-ui,sans-serif }
+  main { position:relative; height:100svh; min-height:30rem; overflow:hidden } canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y }
+  .copy { position:absolute; left:clamp(1.25rem,4vw,3.5rem); bottom:clamp(1.25rem,4vw,3rem); max-width:24rem; pointer-events:none } h1 { font:500 clamp(2.4rem,6vw,5rem)/.95 "Bodoni Moda",Georgia,serif; letter-spacing:-.02em } p { margin-top:.75rem }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js", "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js", "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js" } }
+</script>
+</head>
+<body>
+<main><div class="copy"><h1>Stir the ink</h1><p id="info" role="status">Drag your cursor through it.</p></div></main>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { Fn, uniform, float, vec3, color, mix, hash, sin, cos, sqrt, shapeCircle, instancedArray, instanceIndex, mx_noise_vec3 } from 'three/tsl';
+
+const box = document.querySelector('main'), info = document.getElementById('info'), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 800px)').matches;
+init().catch(e => { console.error(e); info.textContent = 'This picture needs WebGPU or WebGL 2.'; });
+
+async function init() {
+  const renderer = new THREE.WebGPURenderer({ antialias: false, alpha: true, forceWebGL: new URLSearchParams(location.search).has('webgl') });
+  await renderer.init(); // required: the graphics device is requested asynchronously
+  const gpu = renderer.backend.isWebGPUBackend === true, COUNT = gpu ? (small ? 150000 : 400000) : (small ? 30000 : 90000);
+  document.documentElement.dataset.backend = gpu ? 'webgpu' : 'webgl2';
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x000000, 0); renderer.domElement.setAttribute('aria-hidden', 'true'); box.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+
+  const pos = instancedArray(COUNT, 'vec3'), vel = instancedArray(COUNT, 'vec3');
+  const uTime = uniform(0), uDt = uniform(0.016), uAt = uniform(new THREE.Vector3(99, 0, 0)), uMove = uniform(new THREE.Vector3());
+
+  // where each particle belongs: evenly spread over a sphere, worked out from its number, so nothing extra is stored
+  const home = Fn(() => { const i = float(instanceIndex), y = i.add(0.5).div(COUNT).mul(2).oneMinus(), r = sqrt(y.mul(y).oneMinus()), a = i.mul(2.399963).mod(6.2831853); return vec3(cos(a).mul(r), y, sin(a).mul(r)).mul(hash(instanceIndex).mul(0.12).add(1.45)); });
+  const start = Fn(() => { pos.element(instanceIndex).assign(home()); vel.element(instanceIndex).assign(vec3(0)); })().compute(COUNT);
+  const update = Fn(() => {
+    const p = pos.element(instanceIndex), v = vel.element(instanceIndex), h = home().toVar();
+    const swirl = mx_noise_vec3(h.mul(1.1).add(vec3(0, uTime.mul(0.12), 0))).mul(0.55);
+    const force = h.add(swirl).sub(p).mul(5).toVar();                                   // spring back home
+    const d = p.sub(uAt), near = d.xy.dot(d.xy).mul(-5).exp();
+    force.addAssign(uMove.mul(near).mul(hash(instanceIndex.add(7)).add(0.5)).mul(26));  // the cursor drags ink along with it
+    force.addAssign(mx_noise_vec3(p.mul(3.2).add(uTime)).mul(near).mul(uMove.length()).mul(16));
+    v.addAssign(force.mul(uDt)); v.mulAssign(uDt.mul(-2.1).exp()); p.addAssign(v.mul(uDt));
+  })().compute(COUNT);
+
+  const mat = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false }); // normal blending: additive would vanish on paper
+  const speed = vel.element(instanceIndex).length();
+  mat.positionNode = pos.toAttribute(); mat.scaleNode = hash(instanceIndex.add(3)).mul(0.009).add(gpu ? 0.006 : 0.011);
+  mat.colorNode = mix(color('#1f2a4a'), color('#d8402a'), speed.mul(0.55).clamp(0, 1)); mat.opacityNode = shapeCircle().mul(gpu ? 0.42 : 0.6);
+  const ink = new THREE.Sprite(mat); ink.count = COUNT; ink.frustumCulled = false; scene.add(ink);
+  await renderer.computeAsync(start);
+
+  const ndc = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(), last = new THREE.Vector3(), push = new THREE.Vector3(); let seen = false;
+  box.addEventListener('pointermove', e => { const b = box.getBoundingClientRect(); ndc.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ray.setFromCamera(ndc, camera); if (!ray.ray.intersectPlane(plane, hit)) return; if (seen) push.add(hit).sub(last); last.copy(hit); seen = true; uAt.value.copy(hit); });
+  box.addEventListener('pointerleave', () => { seen = false; });
+  new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.set(camera.aspect > 1.2 ? -0.75 : 0, 0, Math.max(6.4, 6 / camera.aspect)); /* off-centre leaves room for the words */ camera.updateProjectionMatrix(); }).observe(box);
+  const timer = new THREE.Timer(); timer.connect(document);
+  const tick = now => { timer.update(now); const dt = Math.min(timer.getDelta(), 0.033); uDt.value = Math.max(dt, 0.001); if (!reduced) uTime.value += dt; uMove.value.lerp(push.divideScalar(Math.max(dt, 0.008)).clampLength(0, 7), 0.4); push.set(0, 0, 0); renderer.compute(update); renderer.render(scene, camera); };
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? tick : null)).observe(box);
+  info.textContent = `${COUNT.toLocaleString('en')} particles. Drag your cursor through them.`;
+}
+</script>
+</body>
+</html>

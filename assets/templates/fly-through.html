@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fly-through world</title>
+<!--
+  TEMPLATE: scrolling flies the camera up a river valley while the day goes from dawn to night. Everything is built in code.
+  Change: TIMES (light and colour), river(), ground(), buildCabin(), and the text. One <section> per stop.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0 }
+  body { background:#e9b9a0; color:#fff; font:400 1.125rem/1.55 "Hanken Grotesk",system-ui,sans-serif }
+  #world { position:fixed; inset:0; width:100%; height:100%; pointer-events:none }
+  main { position:relative }
+  section { min-height:170svh; padding:clamp(1.25rem,5vw,5rem) } section:last-child { min-height:100svh; display:grid; align-items:end }
+  section > div { position:sticky; top:12svh; max-width:25rem; background:#14241fd9; padding:1.4rem 1.6rem 1.6rem; border-radius:3px }
+  h1,h2 { font-family:Fraunces,Georgia,serif; font-weight:560; line-height:1.04; letter-spacing:-.02em; text-wrap:balance }
+  h1 { font-size:clamp(2.2rem,4.6vw,3.6rem) } h2 { font-size:clamp(1.7rem,3vw,2.4rem) } p { margin-top:.6rem; color:#dfe9e2 }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<main>
+  <section><div><h1>One day up the valley</h1><p>Scroll to follow the river. You start at dawn.</p></div></section>
+  <section><div><h2>Noon</h2><p>The mist has burned off and you can see the ridge.</p></div></section>
+  <section><div><h2>Last sun</h2><p>The pines go dark first, and the water holds the colour longest.</p></div></section>
+  <section><div><h2>The light is on</h2><p>Someone at the cabin heard you coming.</p></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { SimplexNoise } from 'three/addons/math/SimplexNoise.js';
+
+// One entry per stop. Colours in between are blended.
+const TIMES = [
+  { top: '#7d8fb8', low: '#f6c3a3', fog: '#eebfa6', sun: '#ffd0a0', power: 2.0, amb: 1.0, angle: 8, stars: 0, near: 6, far: 75 },
+  { top: '#3f8fc4', low: '#cfe8ea', fog: '#c4e0e2', sun: '#fff6e0', power: 3.2, amb: 1.4, angle: 58, stars: 0, near: 20, far: 130 },
+  { top: '#51356f', low: '#ff8f52', fog: '#d9785a', sun: '#ff9a4d', power: 2.6, amb: 0.8, angle: 9, stars: 0.05, near: 12, far: 105 },
+  { top: '#070d22', low: '#22345c', fog: '#16233f', sun: '#9db8ff', power: 0.75, amb: 0.5, angle: 38, stars: 1, near: 8, far: 85 },
+];
+const LEN = 190, small = matchMedia('(max-width: 800px)').matches, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('world');
+try { init(); } catch (e) { console.error(e); canvas.remove(); }
+
+function init() {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(48, 1, 0.1, 400); scene.fog = new THREE.Fog(0xffffff, 10, 100);
+  let s = 7; const rand = () => (s = (s * 16807) % 2147483647) / 2147483647; // seeded: the same valley on every visit
+  const noise = new SimplexNoise({ random: rand });
+  const river = z => Math.sin(z * 0.045) * 7 + Math.sin(z * 0.017 + 1) * 5;
+  const END = -LEN + 16, cabin = new THREE.Vector3(river(END) + 6.2, 0, END);
+  const ground = (x, z) => THREE.MathUtils.lerp(0.75, land(x, z), THREE.MathUtils.smoothstep(Math.hypot(x - cabin.x, z - cabin.z), 4, 11) ); // level ground for the cabin
+  const land = (x, z) => { const d = Math.abs(x - river(z)), bank = THREE.MathUtils.smoothstep(d, 2.6, 26); return -0.7 + THREE.MathUtils.smoothstep(d, 2.2, 5) * 1.0 + bank * (11 + noise.noise(x * 0.035, z * 0.035) * 9 + noise.noise(x * 0.1, z * 0.1) * 2.4) + noise.noise(x * 0.3, z * 0.3) * 0.28 * Math.min(1, d / 4); };
+
+  // land: colour by height and slope
+  const g = new THREE.PlaneGeometry(130, LEN + 90, small ? 90 : 130, small ? 180 : 260).rotateX(-Math.PI / 2).translate(0, 0, -LEN / 2 - 10).toNonIndexed(), pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, ground(pos.getX(i), pos.getZ(i))); g.computeVertexNormals();
+  const col = new Float32Array(pos.count * 3), c = new THREE.Color(), sand = new THREE.Color('#c9b48a'), grass = new THREE.Color('#6d9a57'), moss = new THREE.Color('#47744c'), rock = new THREE.Color('#857d78'), snow = new THREE.Color('#f1f2ee');
+  for (let i = 0; i < pos.count; i += 3) { const y = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3, up = g.attributes.normal.getY(i), v = noise.noise(pos.getX(i) * 0.2, pos.getZ(i) * 0.2);
+    c.copy(y < 0.35 ? sand : y < 6 ? grass : moss).lerp(moss, y < 0.35 ? 0 : Math.max(0, v) * 0.5); if (up < 0.72) c.lerp(rock, Math.min(1, (0.72 - up) * 5)); c.lerp(snow, THREE.MathUtils.clamp((y - 15 - v * 2) / 3, 0, 1) * up);
+    for (let k = 0; k < 3; k++) c.toArray(col, (i + k) * 3); }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 })));
+
+  // water: a strip along the river with moving glints
+  const wu = { uTime: { value: 0 }, uTop: { value: new THREE.Color() }, uLow: { value: new THREE.Color() }, uSun: { value: new THREE.Color() }, uFog: { value: new THREE.Color() }, uNF: { value: new THREE.Vector2() } };
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(60, LEN + 90).rotateX(-Math.PI / 2).translate(0, 0, -LEN / 2 - 10), new THREE.ShaderMaterial({ uniforms: wu,
+    vertexShader: 'varying vec3 vW; varying float vD; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vec4 v = viewMatrix*w; vD = -v.z; gl_Position = projectionMatrix*v; }',
+    fragmentShader: `uniform float uTime; uniform vec3 uTop,uLow,uSun,uFog; uniform vec2 uNF; varying vec3 vW; varying float vD;
+      void main(){ vec3 e = normalize(cameraPosition - vW); float w = sin(vW.x*3.1 + vW.z*1.3 + uTime*1.1) + sin(vW.x*-1.7 + vW.z*2.9 - uTime*.9) + sin(vW.z*5.3 + vW.x + uTime*1.7)*.6;
+        float f = pow(1. - max(e.y, 0.), 3.); vec3 c = mix(uTop*.55, mix(uLow, uTop, .35), clamp(f + w*.05, 0., 1.)); c += uSun*smoothstep(1.7, 2.4, w)*.35*exp(-vD*.03);
+        gl_FragColor = vec4(mix(c, uFog, smoothstep(uNF.x, uNF.y, vD)), 1.);
+        #include <colorspace_fragment>
+      }` })); scene.add(water);
+
+  // pines: two instanced meshes, so 1500 trees cost two draw calls
+  const T = small ? 700 : 1500, leaf = new THREE.InstancedMesh(pine(), new THREE.MeshStandardMaterial({ color: '#2f5b45', flatShading: true, roughness: 1 }), T), trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.1, 0.6, 5).translate(0, 0.3, 0), new THREE.MeshStandardMaterial({ color: '#5b4334' }), T), o = new THREE.Object3D();
+  let n = 0;
+  for (let tries = 0; n < T && tries < T * 30; tries++) { const x = (rand() - 0.5) * 90, z = 25 - rand() * (LEN + 60), y = ground(x, z), d = Math.abs(x - river(z)); if (d < 4.6 || y < 0.3 || y > 14 || noise.noise(x * 0.06, z * 0.06 + 40) < -0.25 || Math.hypot(x - cabin.x, z - cabin.z) < 5 || (z < END + 22 && z > END && x > river(z) && x < cabin.x + 3)) continue;
+    const k = 0.75 + rand() * 1.1; o.position.set(x, y - 0.1, z); o.rotation.y = rand() * 6; o.scale.set(k, k * (0.9 + rand() * 0.5), k); o.updateMatrix(); leaf.setMatrixAt(n, o.matrix); trunk.setMatrixAt(n, o.matrix); leaf.setColorAt(n++, c.setHSL(0.38 + rand() * 0.05, 0.28, 0.7 + rand() * 0.3)); }
+  leaf.count = trunk.count = n; scene.add(leaf, trunk);
+  function pine() { const parts = [[0.95, 1.3, 1.0], [0.75, 1.15, 1.7], [0.5, 1.0, 2.35]].map(([r, h, y]) => new THREE.ConeGeometry(r, h, 7).toNonIndexed().translate(0, y, 0)), a = new Float32Array(parts.reduce((m, p) => m + p.attributes.position.array.length, 0)); let at = 0; for (const p of parts) { a.set(p.attributes.position.array, at); at += p.attributes.position.array.length; } const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.BufferAttribute(a, 3)); m.computeVertexNormals(); return m; }
+
+  const lamp = new THREE.PointLight('#ffb454', 0, 26, 1.6), glow = new THREE.MeshBasicMaterial({ color: '#ffd07a' }), house = buildCabin(); house.position.set(cabin.x, Math.max(ground(cabin.x, cabin.z), 0.4) - 0.1, cabin.z); scene.add(house);
+  function buildCabin() { const h = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: '#7a4a32', roughness: 1 }), roofM = new THREE.MeshStandardMaterial({ color: '#33383d', roughness: 1, flatShading: true }), add = (geo, m, x, y, z) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); h.add(q); return q; };
+    add(new THREE.BoxGeometry(3.4, 3, 3), wood, 0, 0.5, 0); const r = new THREE.Shape([new THREE.Vector2(-2.1, 0), new THREE.Vector2(2.1, 0), new THREE.Vector2(0, 1.7)]); add(new THREE.ExtrudeGeometry(r, { depth: 3.6, bevelEnabled: false }), roofM, 0, 1.95, -1.8); add(new THREE.BoxGeometry(0.4, 1.4, 0.4), roofM, 0.9, 3.2, -0.5);
+    add(new THREE.PlaneGeometry(0.7, 0.7), glow, -0.9, 1.1, 1.52); add(new THREE.PlaneGeometry(0.7, 0.7), glow, 0.9, 1.1, 1.52); add(new THREE.PlaneGeometry(0.7, 1.4), new THREE.MeshStandardMaterial({ color: '#3b2419' }), 0, 0.72, 1.52); lamp.position.set(0, 1.6, 3); h.add(lamp); h.rotation.y = -0.45; return h; }
+
+  // sky and stars follow the camera
+  const su = { uTop: wu.uTop, uLow: wu.uLow, uSun: wu.uSun, uDir: { value: new THREE.Vector3() } };
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: su, vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: `uniform vec3 uTop,uLow,uSun,uDir; varying vec3 vP; void main(){ vec3 d = normalize(vP); vec3 c = mix(uLow,uTop,pow(clamp(d.y*1.7,0.,1.),.7)); float s = max(dot(d,uDir),0.); c += uSun*(pow(s,900.)*2. + pow(s,14.)*.22); gl_FragColor = vec4(c,1.);
+      #include <colorspace_fragment>
+    }` })); sky.renderOrder = -1; scene.add(sky);
+  const sp = new Float32Array(1500 * 3); for (let i = 0; i < 1500; i++) new THREE.Vector3(rand() - 0.5, rand() * 0.5 + 0.03, rand() - 0.5).normalize().multiplyScalar(280).toArray(sp, i * 3);
+  const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(sp, 3)), new THREE.PointsMaterial({ color: 0xffffff, size: 1.7, sizeAttenuation: false, transparent: true, fog: false, depthWrite: false })); scene.add(stars);
+  const sun = new THREE.DirectionalLight(), hemi = new THREE.HemisphereLight(); scene.add(sun, hemi);
+
+  const A = new THREE.Color(), B = new THREE.Color(), mix = (out, k, i, f) => out.copy(A.set(TIMES[i][k])).lerp(B.set(TIMES[i + 1][k]), f), num = (k, i, f) => THREE.MathUtils.lerp(TIMES[i][k], TIMES[i + 1][k], f);
+  function setTime(p) { const x = p * (TIMES.length - 1), i = Math.min(Math.floor(x), TIMES.length - 2), f = THREE.MathUtils.smoothstep(x - i, 0.1, 0.9);
+    mix(wu.uTop.value, 'top', i, f); mix(wu.uLow.value, 'low', i, f); mix(wu.uSun.value, 'sun', i, f); mix(scene.fog.color, 'fog', i, f); wu.uFog.value.copy(scene.fog.color); scene.fog.near = num('near', i, f); scene.fog.far = num('far', i, f); wu.uNF.value.set(scene.fog.near, scene.fog.far);
+    const a = THREE.MathUtils.degToRad(num('angle', i, f)), side = THREE.MathUtils.lerp(-0.45, 0.5, p); su.uDir.value.set(Math.sin(side) * Math.cos(a), Math.sin(a), -Math.cos(side) * Math.cos(a)).normalize();
+    sun.color.copy(wu.uSun.value); sun.intensity = num('power', i, f); sun.position.copy(su.uDir.value).multiplyScalar(50).add(new THREE.Vector3(0, 12, 45)); hemi.color.copy(wu.uTop.value).lerp(A.set('#ffffff'), 0.35); hemi.groundColor.copy(scene.fog.color); hemi.intensity = num('amb', i, f) * 1.5; stars.material.opacity = num('stars', i, f); const on = THREE.MathUtils.smoothstep(p, 0.7, 0.95); lamp.intensity = on * 45; glow.color.set('#3a4a55').lerp(A.set('#ffd98f'), on); }
+  const look = new THREE.Vector3(); 
+  function setCamera(p, sway) { const z = 12 - p * (LEN - 16 - 2), h = 2.6 + Math.sin(p * Math.PI) * 2.6; camera.position.set(river(z), h, z); const near = THREE.MathUtils.smoothstep(p, 0.82, 1); look.set(river(z - 14), h * 0.8 + 0.6, z - 14).lerp(new THREE.Vector3(cabin.x - 2.4, 1.9, cabin.z), near); camera.lookAt(look); if (sway) camera.rotateZ((river(z - 6) - river(z)) * -0.012); sky.position.copy(camera.position); stars.position.copy(camera.position); }
+
+  function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 62 : 48; camera.updateProjectionMatrix(); } addEventListener('resize', resize); resize();
+  const goal = () => { const m = document.documentElement.scrollHeight - innerHeight; return m > 0 ? Math.min(Math.max(scrollY / m, 0), 1) : 0; }; let at = goal(); const timer = new THREE.Timer(); timer.connect(document);
+  renderer.setAnimationLoop(now => { timer.update(now); const dt = Math.min(timer.getDelta(), 0.05); if (reduced) at = Math.round(goal() * 3) / 3; else { at += (goal() - at) * (1 - Math.exp(-5 * dt)); wu.uTime.value += dt; } setTime(at); setCamera(at, !reduced); renderer.render(scene, camera); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A real page inside 3D</title>
+<!--
+  TEMPLATE: a 3D laptop whose screen is live HTML. You can click, type and select on it.
+  Chrome 157+ does this natively (HTML-in-canvas). Other browsers get the polyfill used by three.js' own example.
+  Change: the contents of #page. It is ordinary HTML. The canvas draws it, so keep it to one fixed size.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#e4a63a; --ink:#2a1a08 }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font:400 1.0625rem/1.5 Onest,system-ui,sans-serif }
+  main { position:relative; height:100svh; min-height:34rem; overflow:hidden }
+  .copy { position:absolute; z-index:1; left:clamp(1.25rem,4vw,3.5rem); top:clamp(1.25rem,4vw,3rem); max-width:20rem; pointer-events:none }
+  h1 { font-size:clamp(2rem,4.4vw,3.6rem); line-height:1; font-weight:800; letter-spacing:-.035em } .copy p { margin-top:.75rem }
+  main > canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y }
+  #page { width:960px; height:600px; padding:44px 52px; background:#fffaf0; color:#23180a; font:400 22px/1.4 Onest,system-ui,sans-serif; display:grid; grid-template-rows:auto 1fr auto; gap:22px }
+  #page h2 { font-size:46px; line-height:1; letter-spacing:-.03em } #page ul { list-style:none; padding:0; display:grid; gap:10px; align-content:start; overflow:hidden }
+  #page li label { display:flex; gap:16px; align-items:center; font-size:25px; padding:9px 14px; background:#f4e8d0; border-radius:8px } #page li input { width:26px; height:26px; accent-color:#b5451f } #page li:has(:checked) label { opacity:.5; text-decoration:line-through }
+  #page form { display:flex; gap:12px } #page form input { flex:1; font:inherit; font-size:24px; padding:14px 18px; border:3px solid #23180a; border-radius:8px; background:#fff } #page button { font:inherit; font-weight:600; font-size:24px; padding:0 30px; border:0; border-radius:8px; background:#b5451f; color:#fff } #page :focus-visible { outline:5px solid #2f62c9; outline-offset:2px }
+  @media (max-width:700px) { #page { width:560px; height:350px; padding:20px 24px; gap:12px } #page h2 { font-size:34px } #page ul { gap:6px } #page li label { padding:6px 12px } #page form input { min-width:0; padding:9px 14px } }
+  .flat #page { position:absolute; inset:auto 0 0; margin:auto; max-width:100%; height:auto }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/", "three-html-render/polyfill": "https://cdn.jsdelivr.net/npm/three-html-render@0.2.1/dist/polyfill.mjs" } }
+</script>
+</head>
+<body>
+<main>
+  <div class="copy"><h1>That screen is a real page</h1><p>Tick something off, or type a new one.</p></div>
+  <div id="page"><h2>Saturday</h2>
+    <ul><li><label><input type="checkbox" checked>Water the tomatoes</label></li><li><label><input type="checkbox">Fix the back wheel</label></li><li><label><input type="checkbox">Ring grandma</label></li></ul>
+    <form><input aria-label="New task" placeholder="Something else..." maxlength="40" autocomplete="off"><button>Add</button></form></div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { InteractionManager } from 'three/addons/interaction/InteractionManager.js';
+
+const main = document.querySelector('main'), page = document.getElementById('page'), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+page.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const i = e.target.querySelector('input'), t = i.value.trim(); if (!t) return; const li = document.createElement('li'), l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; l.append(c, t); li.append(l); const ul = page.querySelector('ul'); ul.prepend(li); while (ul.children.length > 5) ul.lastElementChild.remove(); i.value = ''; });
+init().catch(e => { console.error(e); main.querySelector(':scope > canvas')?.remove(); main.append(page); main.classList.add('flat'); }); // no WebGL: the page is still there and still works
+
+async function init() {
+  const native = 'requestPaint' in HTMLCanvasElement.prototype; if (!native) (await import('three-html-render/polyfill')).installHtmlInCanvasPolyfill();
+  document.documentElement.dataset.htmlInCanvas = native ? 'native' : 'polyfill';
+  await document.fonts.ready;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; main.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.8;
+  const sun = new THREE.DirectionalLight(0xfff0d8, 2.2); sun.position.set(-3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); scene.add(sun);
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.28 })); table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table);
+
+  const laptop = new THREE.Group(), body = new THREE.MeshStandardMaterial({ color: '#c9ccd0', metalness: 0.75, roughness: 0.36 }), dark = new THREE.MeshStandardMaterial({ color: '#1d1f22', roughness: 0.6 }); scene.add(laptop);
+  const add = (geo, m, x, y, z, parent = laptop) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; parent.add(q); return q; };
+  add(new RoundedBoxGeometry(3.5, 0.12, 2.35, 4, 0.05), body, 0, 0.06, 0); add(new THREE.BoxGeometry(1.1, 0.01, 0.62), new THREE.MeshStandardMaterial({ color: '#b6babf', metalness: 0.7, roughness: 0.3 }), 0, 0.123, 0.77);
+  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(0.195, 0.03, 0.185, 2, 0.02), dark, 70), k = new THREE.Matrix4(); for (let i = 0; i < 70; i++) keys.setMatrixAt(i, k.makeTranslation((i % 14 - 6.5) * 0.225, 0.13, Math.floor(i / 14) * 0.215 - 0.78)); laptop.add(keys);
+  const lid = new THREE.Group(); lid.position.set(0, 0.12, -1.14); laptop.add(lid); add(new RoundedBoxGeometry(3.5, 2.3, 0.07, 4, 0.035), body, 0, 1.15, -0.035, lid); add(new THREE.PlaneGeometry(3.4, 2.2), dark, 0, 1.15, 0.002, lid);
+
+  const map = new THREE.HTMLTexture(page); map.colorSpace = THREE.SRGBColorSpace; map.minFilter = THREE.LinearFilter;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.0), new THREE.MeshBasicMaterial({ map, toneMapped: false })); screen.material.defines = { DECODE_VIDEO_TEXTURE: '' }; // three 0.188 skips the sRGB step for HTML textures, and colours come out washed. Compare with the real CSS colour when you upgrade
+  screen.position.set(0, 1.16, 0.006); lid.add(screen); // unlit: a screen makes its own light
+  const hands = new InteractionManager(); hands.connect(renderer, camera); hands.add(screen); // sends clicks and typing to the right spot on the page
+
+  let tx = 0, ty = 0, x = 0, y = 0, open = reduced ? 1 : 0; const shut = Math.PI / 2, wide = -0.3;
+  if (!reduced) main.addEventListener('pointermove', e => { const b = main.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width - 0.5; ty = (e.clientY - b.top) / b.height - 0.5; });
+  new ResizeObserver(() => { const w = main.clientWidth, h = main.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; const tall = camera.aspect < 1.1; laptop.position.x = tall ? 0 : Math.min(1.1, camera.aspect * 0.5); camera.userData.z = tall ? Math.max(8.4, 8.8 / camera.aspect) : 8.4; camera.updateProjectionMatrix(); }).observe(main);
+  const timer = new THREE.Timer(); timer.connect(document);
+  const tick = now => { timer.update(now); const dt = Math.min(timer.getDelta(), 0.05), e = 1 - Math.exp(-4 * dt); x += (tx - x) * e; y += (ty - y) * e; open = Math.min(1, open + dt / 1.4); const q = 1 - (1 - open) ** 3; lid.rotation.x = shut + (wide - shut) * q;
+    laptop.rotation.y = (camera.aspect < 1.1 ? -0.08 : -0.2) + x * 0.16; camera.position.set(0, 2.5 + y * 0.5, camera.userData.z ?? 8); camera.lookAt(0, camera.aspect < 1.1 ? 1.6 : 1.25, 0); hands.update(); renderer.render(scene, camera); };
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? tick : null)).observe(main);
+}
+</script>
+</body>
+</html>

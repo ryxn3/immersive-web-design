@@ -68,7 +68,14 @@ Each of these is a default that appears when nobody made a decision. Any one can
 | Confident, creative | Endless wall of work | `drag-gallery.html` |
 | Friendly | A character that answers clicks | `model-viewer.html` |
 | Tactile | Cloth, paper or plaster that bends and catches light | Bend shader from the gallery, or a normal map with a light at the cursor |
-| Cinematic | Camera moves through one scene | ScrollTrigger on camera position and target |
+| Cinematic | Camera moves through one scene while the light changes | `fly-through.html` |
+| Playful | A pile of things to grab and throw | `physics-playground.html` |
+| Musical | The page moves with the sound | `music-visualiser.html` |
+| Photographic | Pictures that melt or shatter into each other | `image-effects.html` |
+| Curious | The cursor uncovers something | Spotlight in `cursor-effects.html` |
+| Technical, surprising | A device whose screen really works | `html-in-3d.html` |
+| Fluid, scientific | A cloud you can stir | `webgpu-particles.html` |
+| Real, on location | Walk around a scan of the actual place | `gaussian-splats.md` |
 | Editorial | Very large type and pictures, almost no motion | CSS only |
 
 ## 7. Sites worth studying

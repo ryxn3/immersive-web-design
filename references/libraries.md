@@ -27,6 +27,7 @@ Use one animation library per page. GSAP and Motion both writing to the same ele
 | three-mesh-bvh | 0.10.1 | MIT | Fast raycasting on heavy models |
 | troika-three-text | 0.54.0 | MIT | Sharp text inside a 3D scene |
 | @sparkjsdev/spark | 2.4.0 | MIT | Gaussian splats (scanned real places) in three.js |
+| three-html-render | 0.2.1 | MIT | Lets `THREE.HTMLTexture` work in browsers without HTML-in-canvas |
 | globe.gl | 2.46.2 | MIT | Data on a globe |
 | cobe | 2.2.1 | MIT | Tiny decorative globe |
 | maath | 0.10.8 | MIT | Damping, easing and random-point helpers |
@@ -39,6 +40,7 @@ Use one animation library per page. GSAP and Motion both writing to the same ele
 | Package | Version | Licence | Use it for |
 |---|---|---|---|
 | three `Points` + shader | with three | MIT | Large counts, morphs, cursor forces. See the template |
+| three `WebGPURenderer` + TSL | with three | MIT | Compute particles and node shaders. See `webgpu.md` |
 | three.quarks | 0.18.0 | MIT | Fire, smoke, sparks, trails inside a three.js scene |
 | @tsparticles/slim | 4.6.0 | MIT | Configurable 2D particles: snow, confetti, links |
 | @paper-design/shaders | 0.0.84 | Apache-2.0 | Ready backgrounds. Still 0.0.x, so pin the exact version |
@@ -80,7 +82,7 @@ motion and animejs had major releases recently. Read their current docs instead 
 
 ## 8. Physics
 
-`@dimforge/rapier3d-compat` 0.21.0 (Apache-2.0, 3D, the default), `@react-three/rapier` 2.2.0 (React), `matter-js` 0.20.0 (MIT, 2D, good for falling tags and stickers). `cannon-es` has had no release since 2022.
+`@dimforge/rapier3d-compat` 0.21.0 (Apache-2.0, 3D, the default, see `physics-playground.html`), `@react-three/rapier` 2.2.0 (React), `matter-js` 0.20.0 (MIT, 2D, good for falling tags and stickers). `cannon-es` has had no release since 2022.
 
 ## 9. Frameworks
 

@@ -1,6 +1,6 @@
 # Toolbox
 
-Things outside this skill, collected from kenisbuilding.com/resources (read 2026-12-23) with notes on use. Before installing or running anything here, tell the user what it is and ask. These are other people's projects and they change.
+Things outside this skill, mostly collected from kenisbuilding.com/resources (read 2026-12-23), with notes on use. Before installing or running anything here, tell the user what it is and ask. These are other people's projects and they change.
 
 ## Components to copy
 
@@ -10,6 +10,9 @@ Things outside this skill, collected from kenisbuilding.com/resources (read 2026
 | Motion Primitives, motion-primitives.com | Clean motion components for React | MIT |
 | KokonutUI, kokonutui.com | Cards, buttons, AI-style inputs | MIT |
 | Watermelon UI, ui.watermelon.sh | Landing page sections | Check on the site |
+| Shaders, github.com/shader-effects-inc/shaders | 200+ WebGPU effects for React, Vue, Svelte and others (npm `shaders` 5.2.0) | MIT |
+| ThreeUI, github.com/MengTo/threeui | 50 three.js pieces made by its community | MIT |
+| Canvas UI, github.com/DavidHDev/canvas-ui | 38 canvas components, by the maker of React Bits | MIT plus Commons Clause: fine in a site, not for reselling the components |
 | Bklit UI, ui.bklit.com | Interactive charts | Check on the site |
 
 Restyle whatever you copy to the page's own type, colour and radius. Collections look like collections when several are used unchanged.
@@ -52,6 +55,8 @@ Off by default with a visible switch, quiet (volume around 0.2 to 0.3), under 15
 | Chrome DevTools MCP, github.com/ChromeDevTools/chrome-devtools-mcp | Lets an agent measure load speed and trace performance | `claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest` |
 | img2threejs, github.com/img2threejs/img2threejs | Rebuilds an object from a photo as three.js code | `npx --yes img2threejs@latest install` |
 | AI website cloner, github.com/JCodesMore/ai-website-cloner-template | Rebuilds a page from its address. For your own sites or practice | See its README |
+| Shader Skills, github.com/gokayfem/shader-skills | Teaches an agent to write shaders (MIT) | `npx skills add gokayfem/shader-skills` |
+| World Taste, github.com/StarKnightt/world-taste | Taste rules for 3D worlds (MIT) | `npx skills add StarKnightt/world-taste` |
 | SkillOpt, github.com/microsoft/SkillOpt | Improves skills by testing edits to them | See its README |
 
 A DESIGN.md taken from a famous brand is for learning proportions and spacing. A finished site shouldn't pass for that brand.

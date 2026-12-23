@@ -9,7 +9,7 @@
 |---|---|
 | Up to a few hundred, simple drift | 2D canvas (section 5) or tsParticles |
 | Up to about 100,000, position is a formula of time, scroll and cursor | `Points` + vertex shader. `particle-hero.html` |
-| Particles that remember speed, collide or flock | Simulation on the GPU: `GPUComputationRenderer` in three's addons, or compute shaders with `three/webgpu` |
+| Particles that remember speed, collide or flock | Simulation on the GPU: compute shaders, `webgpu-particles.html` and `webgpu.md`. On WebGL only: `GPUComputationRenderer` in three's addons |
 | Solid pieces (petals, bricks, coins) | `InstancedMesh` |
 | Fire, smoke, sparks | three.quarks |
 
@@ -82,6 +82,8 @@ col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) - .5
 It's soft, so render it at half resolution and nobody will notice. Keep it slow, and check the contrast of text over the lightest and darkest parts.
 
 ## 7. Image transitions
+
+`assets/templates/image-effects.html` has three finished ones: ripple, melt and shatter, each starting where the visitor clicks.
 
 Give both images to one shader and let a noise value decide which pixels change first:
 

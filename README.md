@@ -2,7 +2,7 @@
 
 # immersive-web-design
 
-A skill for [Claude Code](https://claude.com/claude-code) that helps it design and build websites with working 3D models, particles, scroll animation and animated text. It contains templates you can open and use, plus guides Claude reads when it needs them.
+A skill for [Claude Code](https://claude.com/claude-code) that helps it design and build websites with working 3D models, particles, scroll animation, physics, music visuals and animated text. It contains templates you can open and use, plus guides Claude reads when it needs them.
 
 ## What it can build
 
@@ -30,6 +30,41 @@ A wall of projects you drag in any direction. The cards bend like cloth.
 Split-flap, typewriter, scramble, odometer, glitch, marker, liquid fill and more, in one file without dependencies.
 
 ![Several headline animations playing in a list](previews/text-effects.webp)
+
+### Physics playground
+Letter blocks and toys that fall, pile up and can be grabbed and thrown.
+
+![Colourful letter blocks being shaken and thrown](previews/physics-playground.webp)
+
+### Music visualiser
+A disc that moves with a song you pick, the microphone, or a built-in demo tune.
+
+![Rings of bars rising and falling with music](previews/music-visualiser.webp)
+
+### Image effects
+Pictures that ripple, melt or shatter into the next one, from the spot you click.
+
+![Landscape pictures rippling, melting and shattering](previews/image-effects.webp)
+
+### Fly-through world
+Scroll to fly up a river valley while the day goes from dawn to night.
+
+![A low-poly river valley changing from morning to night](previews/fly-through.webp)
+
+### Cursor effects
+An ink trail, a button that leans towards you, a spotlight and tilting cards.
+
+![A cursor drawing ink, lighting up hidden text and tilting cards](previews/cursor-effects.webp)
+
+### A real page inside 3D
+A 3D laptop with a working web page on its screen. You can click and type on it.
+
+![A task being typed on the screen of a 3D laptop](previews/html-in-3d.webp)
+
+### 400,000 particles with WebGPU
+A cloud of ink you can stir. Browsers without WebGPU get a smaller version.
+
+![A cloud of dark particles swirling red where the cursor moves](previews/webgpu-particles.webp)
 
 There are also React versions of the model viewer and the particle cloud in [assets/react](assets/react).
 
@@ -83,8 +118,15 @@ Then open one of these:
 - http://localhost:5173/templates/scroll-story.html
 - http://localhost:5173/templates/drag-gallery.html
 - http://localhost:5173/templates/text-effects.html
+- http://localhost:5173/templates/physics-playground.html
+- http://localhost:5173/templates/music-visualiser.html
+- http://localhost:5173/templates/image-effects.html
+- http://localhost:5173/templates/fly-through.html
+- http://localhost:5173/templates/cursor-effects.html
+- http://localhost:5173/templates/html-in-3d.html
+- http://localhost:5173/templates/webgpu-particles.html
 
-They load three.js, GSAP, Lenis and their fonts from the internet, so you need a connection.
+They load their libraries and fonts from the internet, so you need a connection.
 
 ## What's inside
 
@@ -100,6 +142,9 @@ They load three.js, GSAP, Lenis and their fonts from the internet, so you need a
 | [references/design-direction.md](references/design-direction.md) | Colour, type, layout and 17 sites worth studying |
 | [references/copywriting.md](references/copywriting.md) | Page copy that sounds like a person wrote it |
 | [references/performance-accessibility.md](references/performance-accessibility.md) | Speed, phones, reduced motion, fallbacks |
+| [references/webgpu.md](references/webgpu.md) | Very large particle counts and shaders written in JavaScript |
+| [references/gaussian-splats.md](references/gaussian-splats.md) | Showing 3D scans of real places |
+| [references/publishing.md](references/publishing.md) | Hosting, link previews, icons, forms and search |
 | [references/toolbox.md](references/toolbox.md) | Components, charts, fonts, sounds and other tools |
 | [scripts](scripts) | A small local server and a library version checker |
 
@@ -107,7 +152,7 @@ They load three.js, GSAP, Lenis and their fonts from the internet, so you need a
 
 - The topics, the text effects, the UX rules and many of the links come from the resources page at [kenisbuilding.com](https://kenisbuilding.com/resources). The guides are written in new words and the code is original.
 - The robot is "RobotExpressive" by Tomás Laulhé (CC0), loaded from the three.js examples.
-- Built with [three.js](https://threejs.org), [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering).
+- Built with [three.js](https://threejs.org), [GSAP](https://gsap.com), [Lenis](https://lenis.darkroom.engineering), [Rapier](https://rapier.rs) and [three-html-render](https://github.com/repalash/three-html-render).
 
 ## Licence
 

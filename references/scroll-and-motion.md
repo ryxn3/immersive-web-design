@@ -33,7 +33,7 @@ Linear only suits spinners, marquees and movement tied to scroll.
 }
 ```
 
-It runs off the main thread, so it stays smooth while three.js is busy. Keep the `@supports` check: browsers without it simply show the content.
+It runs off the main thread, so it stays smooth while three.js is busy. Since Firefox 159 (October 2026) the current versions of Chrome, Edge, Safari and Firefox all support it, so use it first for reveals, progress bars, parallax and sticky headers, and keep GSAP for pinning and long sequences. Keep the `@supports` check: people on older browsers simply see the content.
 
 `@starting-style` animates elements as they appear, and `interpolate-size: allow-keywords` lets height animate to `auto` where supported.
 
