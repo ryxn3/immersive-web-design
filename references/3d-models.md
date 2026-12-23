@@ -56,6 +56,19 @@ mixer.update(delta);                     // every frame
 
 Skinned meshes can disappear because their bounds are computed from the rest pose: set `frustumCulled = false` on them. To scrub a clip with scroll, call `mixer.setTime(progress * clip.duration)`.
 
+Several copies of a rigged model need `SkeletonUtils.clone`, and each copy needs its own mixer. A plain `.clone()` leaves them all sharing one skeleton.
+
+Ready to use from `assets/models/`:
+
+| File | Clip | Used for |
+|---|---|---|
+| `cabin.glb`, `cabin-small.glb` | `Door_Open` | Scrubbed, so the door can stop halfway and close again. `Doorway` is a picture of the lit room behind it |
+| `eagle.glb` | `Fly` | Loops: three wing beats and a glide. Faces +Z |
+| `toys.glb` | `Car_Drive` | Wheels only. Set `timeScale` from the real speed, or they slide |
+| `toys.glb` | `Rocket_Thrust`, `Duck_Waddle` | Flame flicker, and a rocking walk on the spot |
+
+Keep travel out of the clip when physics or a path moves the object. The clip moves the parts, the page moves the whole.
+
 ## 6. Hotspots and clicks
 
 Make hotspots real `<button>` elements placed over the canvas by projecting a 3D point to the screen. They get focus, labels and hover styles for free. Hide them when their normal points away from the camera.
@@ -130,5 +143,7 @@ npx @gltf-transform/cli optimize house.glb house.web.glb --compress meshopt --te
 - `optimize` merges identical materials. The toys have a second material called "Paint" that the page recolours, so they were packed with the `meshopt` command instead.
 - Paint you want to tint on the page has to be baked nearly white, then multiplied with `material.color`.
 - Keep moving parts (lid, focus ring, boat) as separate objects with sensible names and the pivot at the hinge.
+- Animations: push each action to an NLA track and give tracks that belong together the same name. Export with `export_animation_mode='NLA_TRACKS'` and they become one clip. Set the strips to extrapolation "Nothing", and move to a frame outside them before exporting, or the resting pose will be wrong.
+- Smoke and fire simulations can't be saved in a .glb. Make those on the page with sprites and noise (see the chimney in `fly-through.html`).
 - Model or bake the text and keys on devices. People notice when they are missing.
 - A 4096px bake can take half an hour without a supported graphics card. Try 1024px first.

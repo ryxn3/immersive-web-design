@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Image effects</title>
 <!--
-  TEMPLATE: pictures that ripple, melt or shatter into the next one, starting where you click.
-  Change: SLIDES. Give a slide `image: 'photo.jpg'` to use a photo. Images from another site need CORS headers.
+  TEMPLATE: eight ways to get from one picture to the next, each starting where you click:
+  water, breaking glass, fire, wet paint, dust, a page turn, a dive through the picture, and ink.
+  Change: SLIDES. `image` is any picture. `depth` is optional (red = near) and adds depth when the pointer moves.
+  Pictures from another site need CORS headers.
 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;600&display=swap" rel="stylesheet">
@@ -14,16 +16,19 @@
   :root { --ink:#1b1f1d; --paper:#f7f7f2; --accent:#0b6e5b }
   * { box-sizing:border-box; margin:0 }
   body { background:var(--paper); color:var(--ink); font:400 1.0625rem/1.5 Karla,system-ui,sans-serif }
-  main { height:100svh; min-height:30rem; display:grid; grid-template-rows:1fr auto }
+  main { height:100svh; min-height:32rem; display:grid; grid-template-rows:1fr auto }
   .frame { position:relative; overflow:hidden; background:#cfd8d2 }
-  .frame canvas { position:absolute; inset:0; width:100%; height:100%; cursor:pointer }
-  .bar { display:flex; flex-wrap:wrap; gap:1rem 2.5rem; align-items:center; justify-content:space-between; padding:1.25rem clamp(1.25rem,4vw,3rem) 1.5rem }
-  h1 { font:400 clamp(1.75rem,3.6vw,3rem)/1.05 "Young Serif",Georgia,serif } .bar p { color:#525c57 }
-  fieldset { border:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+  .frame canvas, .frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover } .frame canvas { cursor:pointer; touch-action:pan-y }
+  .bar { display:flex; flex-wrap:wrap; gap:1rem 2.5rem; align-items:center; justify-content:space-between; padding:1.1rem clamp(1.25rem,4vw,3rem) 1.3rem }
+  h1 { font:400 clamp(1.6rem,3vw,2.5rem)/1.05 "Young Serif",Georgia,serif } .bar p { color:#525c57 }
+  .pick { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center }
+  fieldset { border:0; padding:0; display:flex; flex-wrap:wrap; min-width:0 }
   legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-  fieldset label { min-height:44px; display:inline-flex; align-items:center; padding:0 .9rem; border-bottom:3px solid #1b1f1d22; cursor:pointer } fieldset label:has(:checked) { border-color:var(--accent); font-weight:600 }
+  fieldset label { min-height:44px; display:inline-flex; align-items:center; padding:0 .8rem; border-bottom:3px solid #1b1f1d22; cursor:pointer } fieldset label:has(:checked) { border-color:var(--accent); font-weight:600 }
   input { position:absolute; opacity:0 } label:focus-within, button:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
-  button { font:600 1rem Karla,system-ui,sans-serif; min-height:46px; padding:0 1.3rem; border:0; border-radius:4px; background:var(--accent); color:#fff; cursor:pointer; margin-left:.5rem }
+  button { font:600 1rem Karla,system-ui,sans-serif; min-height:46px; padding:0 1.3rem; border:0; border-radius:4px; background:var(--accent); color:#fff; cursor:pointer }
+  @media (max-width:1240px) { .bar { flex-direction:column; align-items:flex-start } }
+  @media (max-width:700px) { fieldset { display:grid; grid-template-columns:repeat(4,1fr); width:100% } fieldset label { padding:0 .2rem; justify-content:center; font-size:.95rem } .pick, button { width:100% } .bar { gap:.7rem } }
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }</script>
 </head>
@@ -32,83 +37,175 @@
   <div class="frame"></div>
   <div class="bar">
     <div aria-live="polite"><h1></h1><p></p></div>
-    <fieldset><legend>Effect</legend>
-      <label><input type="radio" name="fx" value="0" checked>Ripple</label><label><input type="radio" name="fx" value="1">Melt</label><label><input type="radio" name="fx" value="2">Shatter</label>
-      <button id="next">Next picture</button>
-    </fieldset>
+    <div class="pick"><fieldset><legend>Effect</legend>
+      <label><input type="radio" name="fx" value="0" checked>Water</label><label><input type="radio" name="fx" value="1">Glass</label><label><input type="radio" name="fx" value="2">Fire</label><label><input type="radio" name="fx" value="3">Paint</label><label><input type="radio" name="fx" value="4">Dust</label><label><input type="radio" name="fx" value="5">Page</label><label><input type="radio" name="fx" value="6">Dive</label><label><input type="radio" name="fx" value="7">Ink</label>
+    </fieldset><button id="next">Next picture</button></div>
   </div>
 </main>
 <script type="module">
 import * as THREE from 'three';
+const BASE = location.protocol === 'file:' ? 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/landscapes/' : '../landscapes/'; // a page opened by double-click may not read local pictures into WebGL
 const SLIDES = [
-  { title: 'First light', text: 'Before anyone else is up', sky: ['#f7c9a0', '#f2e3c6'], sun: ['#fff4d6', .68, .56], hills: ['#d99a86', '#a86a74', '#5f4561', '#2d2a45'] },
-  { title: 'High noon', text: 'Every shadow hides under its owner', sky: ['#4fa8c9', '#cfe9e4'], sun: ['#fffbe6', .3, .24], hills: ['#9cc7a4', '#5fa07a', '#2f7560', '#174a47'] },
-  { title: 'Red evening', text: 'The rocks keep the heat for hours', sky: ['#7a2540', '#f08a4b'], sun: ['#ffe08a', .5, .62], hills: ['#c4513f', '#8f2f3b', '#561f35', '#260f22'] },
-  { title: 'Moonrise', text: 'Bright enough to walk home by', sky: ['#0e1a3a', '#3f5f8f'], sun: ['#eef3ff', .74, .3], hills: ['#34507d', '#233a63', '#152648', '#0a142b'] },
+  { title: 'Follow the footprints', text: 'Dunes in low sun', image: BASE + 'dunes.webp', depth: BASE + 'dunes-data.webp' },
+  { title: 'The fire is still lit', text: 'Minus eighteen outside', image: BASE + 'winter.webp', depth: BASE + 'winter-data.webp' },
+  { title: 'Early at the lake', text: 'Mist on the water', image: BASE + 'forest.webp', depth: BASE + 'forest-data.webp' },
+  { title: 'Last light on the stacks', text: 'An hour before the tide', image: BASE + 'coast.webp', depth: BASE + 'coast-data.webp' },
 ];
-const frame = document.querySelector('.frame'), h = document.querySelector('h1'), p = document.querySelector('.bar p'), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WATER = 0, GLASS = 1, FIRE = 2, DUST = 4, SECONDS = [2.8, 2.6, 3.4, 3.0, 3.0, 1.7, 1.9, 3.0];
+const frame = document.querySelector('.frame'), h = document.querySelector('h1'), p = document.querySelector('.bar p'), next = document.getElementById('next');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 800px)').matches;
 let index = 0; const say = () => { h.textContent = SLIDES[index].title; p.textContent = SLIDES[index].text; }; say();
+init().catch(e => { console.error(e); plain(); });
 
-function paint(s, seed) { // placeholder landscape, so the template needs no image files
-  const c = document.createElement('canvas'), W = c.width = 1600, H = c.height = 1000, x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, H * .75); g.addColorStop(0, s.sky[0]); g.addColorStop(1, s.sky[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  const [col, sx, sy] = s.sun, glow = x.createRadialGradient(sx * W, sy * H, 0, sx * W, sy * H, 420); glow.addColorStop(0, col); glow.addColorStop(1, col + '00'); x.globalAlpha = .55; x.fillStyle = glow; x.fillRect(0, 0, W, H); x.globalAlpha = 1; x.fillStyle = col; x.beginPath(); x.arc(sx * W, sy * H, 74, 0, 7); x.fill();
-  s.hills.forEach((col, i) => { x.fillStyle = col; x.beginPath(); x.moveTo(0, H); for (let u = 0; u <= W; u += 4) { const a = u / W * 6.28 + seed * 2.3 + i * 1.9; x.lineTo(u, H * (.56 + i * .11) - (Math.sin(a * (.8 + i * .3)) * 62 + Math.sin(a * 2.7 + i) * 26 + Math.abs(Math.sin(a * 6.1)) * 15) * (1.25 - i * .18)); } x.lineTo(W, H); x.fill(); });
-  const d = x.getImageData(0, 0, W, H); for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - .5) * 13; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; } x.putImageData(d, 0, 0); return c;
-}
-try { await init(); } catch (e) { console.error(e); plain(); }
 function plain() { // no WebGL: ordinary pictures
-  const show = () => { const s = SLIDES[index], n = s.image ? Object.assign(new Image(), { src: s.image, alt: s.title }) : paint(s, index); n.style.cssText = 'object-fit:cover'; frame.replaceChildren(n); }; show();
-  document.getElementById('next').onclick = () => { index = (index + 1) % SLIDES.length; say(); show(); };
+  document.querySelector('fieldset').remove();
+  const show = () => frame.replaceChildren(Object.assign(new Image(), { src: SLIDES[index].image, alt: SLIDES[index].title })); show();
+  next.onclick = () => { index = (index + 1) % SLIDES.length; say(); show(); };
 }
-async function init() {
-  const renderer = new THREE.WebGLRenderer({ antialias: false }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const el = renderer.domElement; el.setAttribute('aria-hidden', 'true');
-  const loader = new THREE.TextureLoader(), tex = await Promise.all(SLIDES.map((s, i) => s.image ? loader.loadAsync(s.image) : new THREE.CanvasTexture(paint(s, i))));
-  tex.forEach(t => { t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; }); frame.prepend(el);
-  const ratio = t => t.image.width / t.image.height;
-  const u = { uA: { value: tex[0] }, uB: { value: tex[0] }, uRA: { value: ratio(tex[0]) }, uRB: { value: ratio(tex[0]) }, uT: { value: 0 }, uFx: { value: 0 }, uView: { value: 1 }, uAt: { value: new THREE.Vector2(.5, .5) } };
-  const mat = new THREE.ShaderMaterial({ uniforms: u, depthTest: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-    fragmentShader: /* glsl */`
-      uniform sampler2D uA, uB; uniform float uT, uView, uRA, uRB; uniform int uFx; uniform vec2 uAt; varying vec2 vUv;
-      vec2 cover(vec2 uv, float r) { vec2 s = uView > r ? vec2(1., r/uView) : vec2(uView/r, 1.); return (uv - .5)*s + .5; } // like object-fit: cover
-      vec3 A(vec2 uv) { return texture2D(uA, cover(uv, uRA)).rgb; } vec3 B(vec2 uv) { return texture2D(uB, cover(uv, uRB)).rgb; }
-      vec2 h2(vec2 p) { p = vec2(dot(p, vec2(127.1,311.7)), dot(p, vec2(269.5,183.3))); return fract(sin(p)*43758.5453); }
-      float n1(float x) { float i = floor(x), f = fract(x); f = f*f*(3.-2.*f); return mix(h2(vec2(i)).x, h2(vec2(i+1.)).x, f); }
-      vec4 cell(vec2 p) { vec2 g = floor(p), best = vec2(0.), id = vec2(0.); float d = 9., d2 = 9.; // nearest point, its id
-        for (int y=-1;y<=1;y++) for (int x=-1;x<=1;x++) { vec2 c = g + vec2(x,y), q = c + .15 + .7*h2(c); float e = distance(p,q); if (e < d) { d = e; best = q; id = c; } }
-        return vec4(best, id); }
-      void main() {
-        vec2 asp = vec2(uView, 1.); vec3 c;
-        if (uT <= 0.) c = A(vUv); else if (uT >= 1.) c = B(vUv);
-        else if (uFx == 0) {
-          vec2 d = (vUv - uAt)*asp; float r = length(d), front = uT*(1.35*max(uView,1.)), k = r - front;
-          float wave = sin(k*34.)*exp(-abs(k)*7.)*(1.-uT*.6); vec2 o = d/max(r,1e-3)/asp*wave*.045;
-          c = mix(B(vUv + o), A(vUv + o), smoothstep(-.03, .03, k)) + wave*.11;
-        } else if (uFx == 1) {
-          float col = n1(vUv.x*uView*9.)*.6 + n1(vUv.x*uView*31.)*.25 + n1(vUv.x*uView*3.)*.5;
-          float drop = pow(uT, 1.7)*2.6*(.35 + col) , y = vUv.y + drop; float edge = 1. - y;
-          float wob = sin(vUv.y*14. + uT*9.)*.006*uT; vec3 a = A(vec2(vUv.x + wob, 1. - (1.-vUv.y)/(1.+drop*1.4)));
-          float lit = smoothstep(.05, .0, edge)*step(0., edge); c = edge > 0. ? a*(1. - lit*.25) + lit*.12 : B(vUv);
-          if (edge <= 0.) c *= 1. - .35*exp(edge*26.);
-        } else {
-          vec2 q = vUv*asp*7.; vec4 v = cell(q); vec2 rnd = h2(v.zw + 3.7);
-          float t = clamp(uT*2.1 - distance(v.xy/7., uAt*asp)*.75 - rnd.x*.22, 0., 1.); t *= t;
-          float a = (rnd.y - .5)*2.6*t, s = max(1. - t, 1e-3); vec2 w = q - v.xy; w = mat2(cos(a), -sin(a), sin(a), cos(a))*w/s; vec2 o = v.xy + w;
-          c = cell(o).zw == v.zw && s > .002 ? A(o/7./asp)*(1. - t*.35) + t*(1.-t)*.35*(rnd.x-.3) : B(vUv)*(1. - .3*(1.-t)*step(.001,t));
-        }
-        gl_FragColor = vec4(c, 1.);
-        #include <colorspace_fragment>
-      }` });
-  const scene = new THREE.Scene(), cam = new THREE.Camera(); scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat)); const draw = () => renderer.render(scene, cam);
-  new ResizeObserver(() => { const w = frame.clientWidth, hh = frame.clientHeight; if (!w || !hh) return; renderer.setSize(w, hh, false); u.uView.value = w / hh; draw(); }).observe(frame);
-  let running = 0;
-  function go(at = [.5, .5]) {
-    cancelAnimationFrame(running); const from = index; index = (index + 1) % SLIDES.length; say();
-    u.uA.value = tex[from]; u.uB.value = tex[index]; u.uRA.value = ratio(tex[from]); u.uRB.value = ratio(tex[index]); u.uAt.value.set(...at); u.uFx.value = +document.querySelector('[name=fx]:checked').value;
-    if (reduced) { u.uT.value = 1; return draw(); }
-    const t0 = performance.now(), ms = [1500, 1700, 1500][u.uFx.value]; const step = t => { const k = Math.min(Math.max((t - t0) / ms, 0), 1); u.uT.value = u.uFx.value === 0 ? 1 - (1 - k) ** 1.6 : k; draw(); if (k < 1) running = requestAnimationFrame(step); }; running = requestAnimationFrame(step); // draws only while something moves
+
+// Shared by every effect: noise, and A() / B() = the old and new picture, cropped like object-fit: cover, with a little depth when the pointer moves
+const COMMON = /* glsl */`
+  uniform sampler2D uA, uB, uDA, uDB; uniform float uT, uView, uRA, uRB, uTime; uniform vec2 uAt, uLook;
+  vec2 cover(vec2 uv, float r) { vec2 s = uView > r ? vec2(1., r/uView) : vec2(uView/r, 1.); return (uv - .5)*s*.97 + .5; }
+  float nearA(vec2 uv) { return texture2D(uDA, cover(uv, uRA)).r; } float nearB(vec2 uv) { return texture2D(uDB, cover(uv, uRB)).r; }
+  vec3 A(vec2 uv) { vec2 q = cover(uv, uRA); return texture2D(uA, q + uLook*(texture2D(uDA, q).r - .35)*.02).rgb; }
+  vec3 B(vec2 uv) { vec2 q = cover(uv, uRB); return texture2D(uB, q + uLook*(texture2D(uDB, q).r - .35)*.02).rgb; }
+  float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+  vec2 h2(vec2 p) { return vec2(h1(p), h1(p + 41.7)); }
+  float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x), mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x), f.y); }
+  float fbm(vec2 p) { float a = .5, s = 0.; for (int i=0;i<5;i++) { s += a*n2(p); p = mat2(1.6,1.2,-1.2,1.6)*p; a *= .5; } return s; }
+  float reach() { vec2 d = max(uAt, 1. - uAt)*vec2(uView, 1.); return length(d); } // from the click to the furthest corner
+  float burnAt(vec2 uv) { vec2 q = uv*vec2(uView,1.); return length(q - uAt*vec2(uView,1.))/reach() + (fbm(q*3.2) - .5)*.55 + (fbm(q*14.) - .5)*.10; }
+  float dustAt(vec2 uv) { vec2 q = uv*vec2(uView,1.); return length(q - uAt*vec2(uView,1.))/reach()*.62 + (fbm(q*4.) - .2)*.30; } // when each spot lets go
+`;
+
+const EFFECTS = /* glsl */`
+  uniform int uFx; uniform sampler2D uSim; uniform vec2 uCell; varying vec2 vUv;
+  float smin(float a, float b, float k) { float x = clamp(.5 + .5*(b-a)/k, 0., 1.); return mix(b, a, x) - k*x*(1.-x); }
+
+  vec3 water(vec2 uv) { // the waves are simulated (see SIM), so they cross, bounce and answer the pointer
+    float l = texture2D(uSim, uv - vec2(uCell.x,0.)).r, r = texture2D(uSim, uv + vec2(uCell.x,0.)).r, d = texture2D(uSim, uv - vec2(0.,uCell.y)).r, u = texture2D(uSim, uv + vec2(0.,uCell.y)).r, m = texture2D(uSim, uv).r;
+    vec2 g = vec2(r - l, u - d)*1.5, away = (uv - uAt)*vec2(uView,1.); float bend = l + r + u + d - 4.*m, k = length(away) - uT*(reach() + .4) + (n2(uv*5.) - .5)*.05, mixer = uT <= 0. ? 1. : smoothstep(-.05, .02, k);
+    float ring = uT <= 0. ? 0. : cos(k*44.)*exp(-k*k*(k > 0. ? 160. : 16.))*smoothstep(0., .06, uT)*(1. - uT*.55); g += away/max(length(away), 1e-3)*ring*.24; vec2 o = -g*.16;
+    vec3 a = vec3(A(uv + o*1.10).r, A(uv + o).g, A(uv + o*.90).b), b = vec3(B(uv + o*1.10).r, B(uv + o).g, B(uv + o*.90).b), c = mix(b, a, mixer);
+    vec3 n = normalize(vec3(-g*7., 1.)); float s = pow(max(dot(reflect(-normalize(vec3(-.45,.75,.62)), n), vec3(0,0,1)), 0.), 38.);
+    return c*(1. - clamp(bend, -.12, .12)*2.6) + vec3(1.,.97,.9)*s*.55*smoothstep(.004, .05, length(g)) + ring*.05;
   }
-  el.addEventListener('click', e => { const b = el.getBoundingClientRect(); go([(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]); }); document.getElementById('next').onclick = () => go();
+  vec3 fire(vec2 uv) {
+    float e = uT*1.72 - .32 - burnAt(uv), flick = fbm(uv*vec2(uView,1.)*22. + vec2(0., -uTime*1.6)); vec2 pull = vec2(n2(uv*19.) - .5, n2(uv*17. + 9.) - .5);
+    vec3 a = A(uv + pull*.03*smoothstep(-.14, 0., e)); float scorch = smoothstep(-.26, -.03, e), charred = smoothstep(-.085, -.02, e);
+    a = mix(a, a*vec3(.62,.40,.22), scorch*.85); a = mix(a, vec3(.035,.022,.016) + .05*fbm(uv*60.), charred);
+    float vein = smoothstep(.55, .75, fbm(uv*vec2(uView,1.)*26.))*smoothstep(-.075,-.012,e); a += vec3(1.,.28,.04)*vein*flick*1.5;
+    float line = exp(-pow((e + .004)/.0085, 2.)); vec3 hot = mix(vec3(1.,.25,.02), vec3(1.,.86,.48), flick)*line*2.1; // the glowing rim
+    float halo = exp(-abs(e)*16.)*step(uT, .999); vec3 b = B(uv)*(1. - .55*exp(-max(e,0.)*20.));
+    return mix(a, b, smoothstep(-.002, .004, e)) + hot + vec3(1.,.36,.08)*halo*(.16 + .28*flick);
+  }
+  float paintAt(vec2 q) { // distance to the edge of the paint: a sheet from the top plus round drips, melted together
+    float t = uT*uT*(3. - 2.*uT), base = 1.10 - t*1.75 + (fbm(vec2(q.x*1.7, 3.)) - .5)*.34*smoothstep(0., .2, uT), d = base - q.y;
+    for (int s=0;s<2;s++) { float w = s == 0 ? .17 : .10, i0 = floor(q.x/w); for (int k=-1;k<=1;k++) { float i = i0 + float(k); vec2 r = h2(vec2(i, float(s)*7. + 2.)); float x = (i + .3 + .4*r.x)*w, len = (.03 + r.y*r.y*.42)*smoothstep(0., .45, uT), rad = .009 + .017*r.x*r.y + .004*float(1 - s), y = max(q.y, base - len);
+      float bead = 1. + .55*smoothstep(.07, 0., abs(q.y - (base - len))); d = smin(d, length(vec2(q.x - x, q.y - y)) - rad*bead, .035); } }
+    return d; }
+  vec3 paint(vec2 uv) { vec2 q = uv*vec2(uView,1.); float d = paintAt(q); vec3 c;
+    if (d > 0.) c = A(uv)*(1. - .5*exp(-max(paintAt(q + vec2(-.010,.018)), 0.)*60.)); // shadow of the wet edge
+    else { float e = .003, edge = exp(d*48.), wet = 1. - smoothstep(.72, 1., uT), h0 = fbm(q*vec2(7.,1.1) + vec2(0., uT*1.7)); vec2 g = vec2(paintAt(q + vec2(e,0.)) - paintAt(q - vec2(e,0.)), paintAt(q + vec2(0.,e)) - paintAt(q - vec2(0.,e)))/(2.*e);
+      vec2 w = vec2(fbm(q*vec2(7.,1.1) + vec2(.12, uT*1.7)) - h0, (fbm(q*vec2(7.,1.1) + vec2(0., uT*1.7 + .12)) - h0)*.5)*wet; vec3 n = normalize(vec3(g*edge*1.5 + w*2.2, 1.)); vec3 b = B(uv - n.xy*vec2(.030, .045)*wet); vec3 r = reflect(vec3(0.,0.,-1.), n);
+      float s = pow(max(dot(r, normalize(vec3(-.45,.62,.65))), 0.), 60.), sky = smoothstep(.1, .9, r.y); c = b*(1. - .38*edge*clamp(.5 - n.y, 0., 1.)) + s*.85 + sky*edge*.28*vec3(.9,.96,1.) + (n.y*.16)*wet; }
+    return c; }
+  vec3 dust(vec2 uv) { float e = uT*1.25 - dustAt(uv) - (h1(floor(uv*vec2(uView,1.)*340.)) - .5)*.07; return mix(A(uv), B(uv)*(1. - .35*exp(-max(e,0.)*14.)), smoothstep(0., .015, e)); }
+  bool on(vec2 uv) { return uv.x >= 0. && uv.x <= 1. && uv.y >= 0. && uv.y <= 1.; }
+  vec3 backside(vec2 uv, float light) { vec3 t = A(uv); return mix(vec3(.93,.915,.88), t, .13)*light*(.985 + .03*h1(floor(uv*900.))); }
+  vec3 page(vec2 uv) { // a sheet rolling around a cylinder that crosses the picture
+    vec2 asp = vec2(uView,1.), q = uv*asp, dir = normalize(vec2(1., mix(.42, -.42, step(uAt.y, .5)))); float R = .13, far = max(dot(vec2(uView, dir.y > 0. ? 1. : 0.), dir), .1), low = dot(vec2(0., dir.y > 0. ? 0. : 1.), dir);
+    float t = uT*uT*(3. - 2.*uT), F = mix(far + .01, low - R*3.6 - .1, t), x = dot(q, dir) - F;
+    vec3 c; if (x > R) c = B(uv)*(1. - .55*exp(-(x - R)*9.)*smoothstep(0., .06, uT));
+    else if (x > 0.) { float a = asin(x/R); vec2 up = (q + dir*((3.14159 - a)*R - x))/asp, dn = (q + dir*(a*R - x))/asp; if (on(up)) c = backside(up, .62 + .42*cos(a - .5)) + .16*pow(max(cos(a - .75), 0.), 26.); else if (on(dn)) c = A(dn)*(.45 + .55*cos(a)); else c = B(uv)*.55; }
+    else { vec2 lim = q + dir*(3.14159*R - 2.*x), up = lim/asp; float out_ = max(max(-lim.x, lim.x - uView), max(-lim.y, lim.y - 1.)); if (on(up)) c = backside(up, 1.02 - .10*exp(x*7.)); else c = A(uv)*(1. - .42*exp(-out_*15.)*smoothstep(0., .1, uT)); }
+    return c;
+  }
+  vec3 dive(vec2 uv) { // move through the old picture: near things rush past, then the next one is there
+    float t = uT*uT*(3. - 2.*uT); vec2 d = uv - uAt; float k = 1.; for (int i=0;i<30;i++) { if (nearA(uAt + d*(1. - t*(.18 + .72*k))) >= k) break; k -= 1./30.; } k = max(k, 0.);
+    vec3 a = vec3(0.); float j = h1(uv*913. + uT); for (int i=0;i<8;i++) { float f = (float(i) + j)/8.; vec2 o = uAt + d*(1. - t*(.18 + .72*k))*(1. - f*.16*t*(1.-t)*4.*(.3 + k)); a += A(o); } a /= 8.;
+    vec2 bq = .5 + (uv - .5)*(1. + .22*(1. - t)); vec3 b = vec3(0.); for (int i=0;i<8;i++) b += B(clamp(mix(bq, vec2(.5), (float(i) + j)/8.*.07*(1. - t)), .001, .999)); b /= 8.;
+    float gone = smoothstep(0., .34, t*1.75 - (1. - k)*.34 - length(d*vec2(uView,1.))*.22 - .42); vec3 c = mix(a, b, gone); return c + vec3(.9,.95,1.)*.16*sin(3.14159*t)*exp(-dot(d,d)*7.); }
+  vec3 ink(vec2 uv) { vec2 q = uv*vec2(uView,1.), c = q - uAt*vec2(uView,1.); float r = length(c), g = sqrt(uT)*.55 + uT*.95; vec2 w = vec2(fbm(q*2.6 + uT*.9), fbm(q*2.6 + 7. - uT*.7)) - .5; float curls = fbm(q*3.4 + w*3.2 + c/max(r,.05)*-uT*.8);
+    float fine = fbm(q*11. + w*7.), e = g*(reach() + .42) - r - (curls - .28)*.85 - (fine - .5)*.13 - .16; float body_ = smoothstep(-.02, .10, e), clear = smoothstep(.06, .42, e + (fine - .5)*.16), dens = body_*(1. - clear)*step(uT, .999);
+    vec2 o = w*.09*dens; vec3 under = mix(A(uv + o), B(uv + o), smoothstep(.02, .30, e)); vec3 tint = mix(vec3(.10,.24,.42), vec3(.015,.02,.075), smoothstep(.25, .7, curls + fine*.3)); return mix(under, mix(under*tint*1.6, tint, .72), dens*(.72 + .28*fine)); }
+  void main() { vec3 c; if (uFx == 0) c = water(vUv); else if (uT <= 0.) c = A(vUv); else if (uT >= 1.) c = B(vUv);
+    else if (uFx == 1) c = B(vUv); else if (uFx == 2) c = fire(vUv); else if (uFx == 3) c = paint(vUv); else if (uFx == 4) c = dust(vUv); else if (uFx == 5) c = page(vUv); else if (uFx == 6) c = dive(vUv); else c = ink(vUv);
+    gl_FragColor = vec4(c, 1.); }`;
+
+const SIM = /* glsl */`uniform sampler2D uOld; uniform vec2 uCell; uniform vec4 uDrop; uniform float uView; varying vec2 vUv;
+  void main() { vec2 s = texture2D(uOld, vUv).rg; float a = texture2D(uOld, vUv + vec2(uCell.x,0.)).r + texture2D(uOld, vUv - vec2(uCell.x,0.)).r + texture2D(uOld, vUv + vec2(0.,uCell.y)).r + texture2D(uOld, vUv - vec2(0.,uCell.y)).r;
+    float v = (a*.5 - s.g)*.985; float r = length((vUv - uDrop.xy)*vec2(uView,1.))/uDrop.w; v += uDrop.z*exp(-r*r*4.)*(1. - r*r*2.); gl_FragColor = vec4(v, s.r, 0., 1.); }`;
+const FULL = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+
+async function init() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.autoClear = false; // pictures pass through untouched
+  const el = renderer.domElement; el.setAttribute('aria-hidden', 'true');
+  const loader = new THREE.TextureLoader(), load = async src => { const t = await loader.loadAsync(src); t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; }, flat = new THREE.DataTexture(new Uint8Array([90, 0, 0, 255]), 1, 1); flat.needsUpdate = true;
+  const ready = SLIDES.map(() => null), get = i => ready[i] ??= Promise.all([load(SLIDES[i].image), SLIDES[i].depth ? load(SLIDES[i].depth) : flat]).then(([map, depth]) => { renderer.initTexture(map); return { map, depth, ratio: map.image.width / map.image.height }; });
+  let pic = await get(0); get(1); frame.prepend(el);
+
+  const u = { uA: { value: pic.map }, uB: { value: pic.map }, uDA: { value: pic.depth }, uDB: { value: pic.depth }, uRA: { value: pic.ratio }, uRB: { value: pic.ratio }, uT: { value: 0 }, uTime: { value: 0 }, uFx: { value: 0 }, uView: { value: 1 }, uAt: { value: new THREE.Vector2(.5, .5) }, uLook: { value: new THREE.Vector2() }, uSim: { value: null }, uCell: { value: new THREE.Vector2() } };
+  const plane = new THREE.PlaneGeometry(2, 2), screen = (frag, uniforms) => { const m = new THREE.Mesh(plane, new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, vertexShader: FULL, fragmentShader: frag })), s = new THREE.Scene(); m.frustumCulled = false; s.add(m); return s; };
+  const picture = screen(COMMON + EFFECTS, u), cam = new THREE.PerspectiveCamera(40, 1, .05, 10); cam.position.z = .5 / Math.tan(THREE.MathUtils.degToRad(20)); // the picture is 1 unit high at z = 0
+
+  // water: a height field that lives on the graphics card
+  let pools = []; const su = { uOld: { value: null }, uCell: u.uCell, uDrop: { value: new THREE.Vector4(0, 0, 0, 1) }, uView: u.uView }, sim = screen(SIM, su), drops = [];
+  function pool() { pools.forEach(q => q.dispose()); const hh = 230, w = Math.max(64, Math.round(hh * u.uView.value)), o = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, depthBuffer: false }; pools = [0, 1].map(() => new THREE.WebGLRenderTarget(w, hh, o)); u.uCell.value.set(1 / w, 1 / hh); for (const q of pools) { renderer.setRenderTarget(q); renderer.clear(); } renderer.setRenderTarget(null); u.uSim.value = pools[0].texture; }
+  function ripple() { const d = drops.shift(); if (d) su.uDrop.value.set(...d); else su.uDrop.value.z = 0; su.uOld.value = pools[0].texture; renderer.setRenderTarget(pools[1]); renderer.render(sim, cam); renderer.setRenderTarget(null); pools.reverse(); u.uSim.value = pools[0].texture; }
+
+  // glass: the picture is cut into shards around the click, each a thin solid piece
+  const glassV = COMMON + /* glsl */`
+    attribute vec3 aMid; attribute vec4 aRnd; attribute float aSide; uniform float uShade; varying vec2 vP; varying vec3 vN; varying float vSide, vGo;
+    mat3 turn(vec3 a, float r) { float c = cos(r), s = sin(r), k = 1. - c; return mat3(a.x*a.x*k+c, a.x*a.y*k+a.z*s, a.x*a.z*k-a.y*s, a.x*a.y*k-a.z*s, a.y*a.y*k+c, a.y*a.z*k+a.x*s, a.x*a.z*k+a.y*s, a.y*a.z*k-a.x*s, a.z*a.z*k+c); }
+    void main() { vec2 hit = (uAt - .5)*vec2(uView,1.); vec2 away = aMid.xy - hit; float d = length(away), T = uT*2.6, crack = step(d*.16, T), t = max(0., T - .20 - d*.42 - aRnd.x*.12); vGo = t;
+      mat3 m = turn(normalize(vec3(aRnd.yz - .5, .35*(aRnd.w - .5)) + 1e-3), t*(2.2 + 5.*aRnd.w)*(aRnd.y > .5 ? 1. : -1.) + crack*.012*(aRnd.z - .5)); vec3 q = m*((position - aMid)*(1. - crack*.012));
+      q += aMid + vec3(normalize(away + 1e-4)*(.16 + .55*exp(-d*3.5))*t*(.5 + aRnd.x), t*(.10 + 1.15*exp(-d*3.)*aRnd.z)) + vec3(0., -1.35*t*t, 0.); vP = position.xy/vec2(uView,1.) + .5; vN = m*normal; vSide = aSide;
+      if (uShade > .5) { q.xy += vec2(.02,-.03)*(.2 + q.z*4.)*step(.001, t); q.z = -.02; } gl_Position = projectionMatrix*viewMatrix*vec4(q, 1.); }`;
+  const glassF = COMMON + /* glsl */`uniform float uShade; varying vec2 vP; varying vec3 vN; varying float vSide, vGo; void main() { if (uShade > .5) { gl_FragColor = vec4(0.,0.,0., .30*smoothstep(0.,.12,vGo)); return; }
+      vec3 n = normalize(vN), l = normalize(vec3(-.4,.7,.75)); if (vSide > .5) { float g = .35 + .65*abs(dot(n, l)); gl_FragColor = vec4(mix(A(vP), vec3(.62,.90,.84), .72)*g + .12, 1.); return; }
+      float f = gl_FrontFacing ? 1. : .55, away = smoothstep(0., .15, vGo); float s = pow(abs(dot(reflect(-l, n), vec3(0,0,1))), 22.), rim = pow(1. - abs(n.z), 3.); gl_FragColor = vec4(A(vP)*mix(1., f*(.62 + .5*abs(dot(n, l))), away) + away*(s*.75 + rim*.35*vec3(.8,.95,1.)), 1.); }`;
+  const glassMat = shade => new THREE.ShaderMaterial({ uniforms: { ...u, uShade: { value: shade } }, vertexShader: glassV, fragmentShader: glassF, side: THREE.DoubleSide, transparent: !!shade, depthFunc: THREE.LessDepth });
+  const empty = new THREE.BufferGeometry(), shadow = new THREE.Mesh(empty, glassMat(1)), shards = new THREE.Mesh(empty, glassMat(0)), glass = new THREE.Scene(); shadow.renderOrder = -1; shadow.frustumCulled = shards.frustumCulled = false; glass.add(shadow, shards);
+  function cut(at) { // Voronoi cells: start from the whole picture and slice it halfway to every other point
+    const V = u.uView.value, cx = (at[0] - .5) * V, cy = at[1] - .5, pts = [], n1 = small ? 60 : 110, n2 = small ? 45 : 90; for (let i = 0; i < n1; i++) { const a = Math.random() * 6.283, r = .015 + .55 * Math.random() ** 2.1; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } for (let i = 0; i < n2; i++) pts.push([(Math.random() - .5) * V, Math.random() - .5]);
+    const inside = pts.filter(([x, y]) => Math.abs(x) < V / 2 && Math.abs(y) < .5), P = [], N = [], M = [], Q = [], S = [], D = .011;
+    for (const a of inside) { let poly = [[-V / 2, -.5], [V / 2, -.5], [V / 2, .5], [-V / 2, .5]];
+      for (const b of inside) { if (a === b) continue; const nx = b[0] - a[0], ny = b[1] - a[1], k = (b[0] ** 2 + b[1] ** 2 - a[0] ** 2 - a[1] ** 2) / 2, out = [], f = q => q[0] * nx + q[1] * ny - k; for (let i = 0; i < poly.length; i++) { const q = poly[i], w = poly[(i + 1) % poly.length], fq = f(q), fw = f(w); if (fq <= 0) out.push(q); if (fq * fw < 0) { const t = fq / (fq - fw); out.push([q[0] + (w[0] - q[0]) * t, q[1] + (w[1] - q[1]) * t]); } } poly = out; if (poly.length < 3) break; }
+      if (poly.length < 3) continue; const mx = poly.reduce((s, q) => s + q[0], 0) / poly.length, my = poly.reduce((s, q) => s + q[1], 0) / poly.length, rnd = [Math.random(), Math.random(), Math.random(), Math.random()], put = (x, y, z, n, side) => { P.push(x, y, z); N.push(...n); M.push(mx, my, 0); Q.push(...rnd); S.push(side); };
+      for (let i = 0; i < poly.length; i++) { const q = poly[i], w = poly[(i + 1) % poly.length], L = Math.hypot(w[0] - q[0], w[1] - q[1]) || 1, n = [(w[1] - q[1]) / L, -(w[0] - q[0]) / L, 0];
+        put(mx, my, 0, [0, 0, 1], 0); put(...q, 0, [0, 0, 1], 0); put(...w, 0, [0, 0, 1], 0); put(mx, my, -D, [0, 0, -1], 0); put(...w, -D, [0, 0, -1], 0); put(...q, -D, [0, 0, -1], 0);
+        put(...q, 0, n, 1); put(...q, -D, n, 1); put(...w, 0, n, 1); put(...w, 0, n, 1); put(...q, -D, n, 1); put(...w, -D, n, 1); } }
+    const g = new THREE.BufferGeometry(), at_ = (k, a, n) => g.setAttribute(k, new THREE.Float32BufferAttribute(a, n)); at_('position', P, 3); at_('normal', N, 3); at_('aMid', M, 3); at_('aRnd', Q, 4); at_('aSide', S, 1); if (shards.geometry !== empty) shards.geometry.dispose(); shards.geometry = shadow.geometry = g; }
+
+  // dust and sparks: points that start where the picture lets go
+  const uPx = { value: 1 }, cloud = (n, vertex, fragment, blending) => { const a = new Float32Array(n * 3); for (let i = 0; i < a.length; i++) a[i] = Math.random(); const m = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(a, 3)), new THREE.ShaderMaterial({ uniforms: { ...u, uPx }, vertexShader: COMMON + 'uniform float uPx; varying vec4 vC;' + vertex, fragmentShader: 'varying vec4 vC;' + fragment, transparent: true, depthTest: false, depthWrite: false, blending })), s = new THREE.Scene(); m.frustumCulled = false; s.add(m); return s; };
+  const grains = cloud(small ? 26000 : 90000, /* glsl */`void main() { vec2 uv = position.xy; float t = max(0., uT*1.25 - dustAt(uv) + (position.z - .5)*.04)*2.4; vec2 q = uv*vec2(uView,1.);
+      vec2 flow = vec2(n2(q*3. + vec2(t*1.3, 0.)), n2(q*3. + vec2(9., t*1.3))) - .5, fine = vec2(n2(q*11. + t*2.), n2(q*11. + 5. - t*2.)) - .5; vec2 o = vec2(.85, .22)*t*t*(.35 + position.z) + flow*t*.85 + fine*t*.28; float life = 1. - smoothstep(.25, 1.05 + position.z*.3, t);
+      vC = vec4(A(uv)*(1. + .25*n2(q*30. + t*5.)), t <= 0. ? 0. : life); gl_Position = vec4((uv + o/vec2(uView,1.))*2. - 1., 0., 1.); gl_PointSize = uPx*(1.1 + 2.6*position.z*position.z + t*1.2)*(t <= 0. ? 0. : 1.); }`, 'void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vC.rgb, vC.a*smoothstep(.5,.3,d)); }', THREE.NormalBlending);
+  const sparks = cloud(small ? 500 : 1400, /* glsl */`void main() { vec2 uv = position.xy; float t = (uT*1.72 - .32 - burnAt(uv))*1.7, L = .25 + position.z*.8, k = t/L; vec2 q = uv*vec2(uView,1.); vec2 o = vec2((n2(q*5. + vec2(t*4., uTime*.6)) - .5)*.35*t*2., t*(.35 + .5*position.z)); float lit = step(0., k)*step(k, 1.)*(1. - k)*(.55 + .45*sin(uTime*30. + position.z*90.));
+      vC = vec4(mix(vec3(1.,.22,.03), vec3(1.,.82,.42), (1. - k)*position.z + .15), lit); gl_Position = vec4((uv + o/vec2(uView,1.))*2. - 1., 0., 1.); gl_PointSize = uPx*(2. + 5.5*position.z*position.z)*step(.001, lit); }`, 'void main(){ float d = length(gl_PointCoord - .5)*2.; gl_FragColor = vec4(vC.rgb, vC.a*(exp(-d*d*5.) - .006)); }', THREE.AdditiveBlending);
+
+  function draw() { renderer.clear(); renderer.render(picture, cam); const live = u.uT.value > 0 && u.uT.value < 1, f = u.uFx.value; if (live && f === GLASS) renderer.render(glass, cam); if (live && f === DUST) renderer.render(grains, cam); if (live && f === FIRE) renderer.render(sparks, cam); }
+  const look = new THREE.Vector2(), chosen = () => +document.querySelector('[name=fx]:checked').value; let from = 0, busy = false, until = 0, last = 0, bank = 0, wanted = null, raf = 0;
+  const wake = (ms = 1200) => { until = Math.max(until, performance.now() + ms); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }; // draws only while something moves
+  function tick(now) { raf = 0; const dt = Math.min(Math.max(now - last, 0) / 1000, .05); last = now; u.uTime.value += dt; u.uLook.value.lerp(look, 1 - Math.exp(-6 * dt));
+    if (busy) { u.uT.value = Math.min(1, u.uT.value + dt / SECONDS[u.uFx.value]); if (u.uT.value >= 1) finish(); }
+    if (u.uFx.value === WATER) { bank = Math.min(bank + dt, .05); while (bank > 1 / 120) { ripple(); bank -= 1 / 120; } }
+    draw(); if (wanted && !busy) { const w = wanted; wanted = null; go(w); } if (busy || now < until) { raf = requestAnimationFrame(tick); } }
+  function finish() { busy = false; u.uA.value = u.uB.value; u.uDA.value = u.uDB.value; u.uRA.value = u.uRB.value; u.uT.value = 0; if (u.uFx.value === WATER) wake(3500); }
+  async function go(at = [.5, .5]) {
+    if (busy) { wanted = at; u.uT.value = Math.max(u.uT.value, .82); return; } // clicked again: hurry up, then do the next one
+    busy = true; const to = (index + 1) % SLIDES.length; let b; try { b = await get(to); } catch (e) { console.error(e); ready[to] = null; busy = false; return; } index = to; say(); get((to + 1) % SLIDES.length).catch(() => {});
+    u.uB.value = b.map; u.uDB.value = b.depth; u.uRB.value = b.ratio; u.uAt.value.set(...at); u.uT.value = 0; const f = chosen(); if (f === WATER && u.uFx.value !== WATER) pool(); u.uFx.value = f;
+    if (reduced) { finish(); return draw(); }
+    if (f === GLASS) cut(at); if (f === WATER) for (let i = 0; i < 5; i++) drops.push([at[0], at[1], i % 2 ? -.35 : .55, .12]); wake(); }
+  const spot = e => { const b = el.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; }; let lastDrop = [0, 0];
+  el.addEventListener('click', e => go(spot(e))); next.onclick = () => go([.35 + Math.random() * .3, .4 + Math.random() * .25]);
+  if (!reduced) el.addEventListener('pointermove', e => { const a = spot(e); look.set(a[0] * 2 - 1, a[1] * 2 - 1); if (chosen() === WATER && !busy) { if (u.uFx.value !== WATER) { u.uFx.value = WATER; pool(); } const d = Math.hypot((a[0] - lastDrop[0]) * u.uView.value, a[1] - lastDrop[1]); if (d > .012 && drops.length < 3) { drops.push([a[0], a[1], Math.min(d * 1.6, .11), .045]); lastDrop = a; } wake(3500); } else wake(); });
+  document.querySelector('fieldset').addEventListener('change', () => go([.35 + Math.random() * .3, .4 + Math.random() * .25])); // picking an effect shows it straight away
+  new ResizeObserver(() => { const w = frame.clientWidth, hh = frame.clientHeight; if (!w || !hh) return; renderer.setSize(w, hh, false); uPx.value = renderer.getPixelRatio() * Math.max(.7, hh / 700); u.uView.value = cam.aspect = w / hh; cam.updateProjectionMatrix(); pool(); draw(); }).observe(frame);
 }
 </script>
 </body>

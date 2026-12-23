@@ -83,7 +83,22 @@ It's soft, so render it at half resolution and nobody will notice. Keep it slow,
 
 ## 7. Image transitions
 
-`assets/templates/image-effects.html` has three finished ones: ripple, melt and shatter, each starting where the visitor clicks.
+`assets/templates/image-effects.html` has eight finished ones, each starting where the visitor clicks. Use it with the visitor's own pictures before writing a new one.
+
+| Effect | What makes it look real |
+|---|---|
+| Water | A simulated height field on the graphics card (two swapped render targets), so waves cross and bounce. The slope bends the picture |
+| Glass | Real geometry: Voronoi shards around the click, with thickness, green edges, glints, shadows and gravity |
+| Fire | Noise plus distance decides when a spot burns. Brown scorch, black char, glowing rim, then sparks as points |
+| Paint | A distance field of a sheet and round drips melted together with `smin`. Its slope gives the wet highlight |
+| Dust | The picture lets go in patches and up to 90,000 points carry its colours away on curling noise |
+| Page | A sheet rolled around a cylinder, with a paler back and a shadow on the page below |
+| Dive | A depth map moves near things past the camera faster, with blur along the way |
+| Ink | Noise bent by noise, with a dark cloud that clears to show the next picture |
+
+What separates these from a cheap wipe: something has thickness, something catches light, and something casts a shadow. Pick one effect per site. Eight on one page is a demo.
+
+For a simple one of your own:
 
 Give both images to one shader and let a noise value decide which pixels change first:
 

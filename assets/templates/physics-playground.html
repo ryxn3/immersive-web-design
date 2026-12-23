@@ -7,6 +7,7 @@
 <!--
   TEMPLATE: letter blocks and toys that fall, stack and can be grabbed and thrown (three.js + Rapier).
   The toys are Blender models (../models/toys.glb). Every painted part uses the material "Paint", so the page picks the colour.
+  Their moving parts are Blender clips in the same file: Car_Drive (wheels), Rocket_Thrust (flame), Duck_Waddle.
   Change: WORD (A-Z, 0-9), TOYS and COLORS. To use your own .glb, give it a simple collider (box, ball or convex hull).
 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +21,7 @@
   .copy { position:absolute; z-index:1; left:clamp(1.25rem,4vw,3.5rem); top:clamp(1.25rem,4vw,3rem); max-width:23rem; pointer-events:none }
   h1 { font-size:clamp(2rem,4.6vw,3.75rem); line-height:.98; font-weight:900; letter-spacing:-.035em; text-wrap:balance }
   .copy p { margin:.75rem 0 1.25rem }
-  .copy div { display:flex; gap:.5rem; pointer-events:auto }
+  .copy div { display:flex; flex-wrap:wrap; gap:.5rem; pointer-events:auto }
   button { font:500 1rem Rubik,system-ui,sans-serif; min-height:46px; padding:0 1.15rem; border:0; border-radius:10px; background:var(--ink); color:#fff; cursor:pointer; transition:transform .12s }
   button + button { background:#fff; color:var(--ink) }
   button:active { transform:translateY(2px) }
@@ -36,7 +37,7 @@
 </head>
 <body>
 <main class="play">
-  <div class="copy"><h1>Go on, throw something</h1><p>Grab a block and fling it.</p><div><button id="shake">Shake the box</button><button id="more">Drop more</button></div></div>
+  <div class="copy"><h1>Go on, throw something</h1><p>Grab a toy and fling it. Tap a rocket, car or duck to set it off.</p><div><button id="shake">Shake the box</button><button id="more">Drop more</button><button id="go">Start the toys</button></div></div>
 </main>
 <script type="module">
 import * as THREE from 'three';
@@ -55,7 +56,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 init().catch(e => { console.error(e); box.querySelector('.copy p').textContent = 'This toy box needs WebGL, which is turned off here.'; box.querySelector('.copy div').remove(); });
 
 async function init() {
-  const [{ scene: box3d }] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODELS + 'toys.glb'), RAPIER.init()]);
+  const [{ scene: box3d, animations: CLIPS }] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODELS + 'toys.glb'), RAPIER.init()]);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -78,9 +79,11 @@ async function init() {
   const items = [];
   const parts = {}; box3d.updateMatrixWorld(true); // each toy, with one paint material per colour. Geometry and textures are shared, so 70 toys cost little memory
   let paint; box3d.traverse(o => { if (o.isMesh && o.material.name === 'Paint') paint = o.material; if (o.isMesh) for (const k of ['map', 'normalMap']) if (o.material[k]) o.material[k].anisotropy = 4; });
+  box3d.traverse(o => { if (!o.isMesh || !o.material.name.startsWith('Flame')) return; Object.assign(o.material, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, envMapIntensity: 0, emissiveIntensity: 1.5 }); // soft edges: fade where the cone turns away from you
+    o.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'diffuseColor.a *= pow(abs(dot(normal, normalize(vViewPosition))), 1.7);\n#include <opaque_fragment>'); }; });
   const mats = COLORS.map(c => { const m = paint.clone(); m.color.set(c); return m; });
-  function make(name, i, shadow = true) { const g = new THREE.Group(), o = (parts[name] ??= box3d.getObjectByName(name)).clone(); g.add(o); o.traverse(q => { if (q.isMesh) { if (q.material.name === 'Paint') q.material = mats[i % mats.length]; q.castShadow = shadow; q.receiveShadow = true; } }); return g; }
-  const hulls = {}; function hull(name) { if (hulls[name]) return hulls[name]; const out = [], v = new THREE.Vector3(), g = make(name, 0); g.updateMatrixWorld(true); g.traverse(q => { if (!q.isMesh) return; const p = q.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 500)); for (let i = 0; i < p.count; i += step) { v.fromBufferAttribute(p, i).applyMatrix4(q.matrixWorld); out.push(v.x, v.y, v.z); } }); return hulls[name] = new Float32Array(out); }
+  function make(name, i, shadow = true) { const g = new THREE.Group(), o = (parts[name] ??= box3d.getObjectByName(name)).clone(); g.add(o); o.traverse(q => { if (q.isMesh) { if (q.material.name === 'Paint') q.material = mats[i % mats.length]; const fire = q.material.name.startsWith('Flame'); q.castShadow = shadow && !fire; q.receiveShadow = !fire; } }); return g; }
+  const hulls = {}; function hull(name) { if (hulls[name]) return hulls[name]; const out = [], v = new THREE.Vector3(), g = make(name, 0); g.updateMatrixWorld(true); g.traverse(q => { if (!q.isMesh || q.material.name.startsWith('Flame')) return; const p = q.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 500)); for (let i = 0; i < p.count; i += step) { v.fromBufferAttribute(p, i).applyMatrix4(q.matrixWorld); out.push(v.x, v.y, v.z); } }); return hulls[name] = new Float32Array(out); }
   const FACES = [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [-1, 0]]; // quarter turns around x and y: one raised letter per side
   function block(ch, i) { const g = make('Block', i); for (const [x, y] of FACES) { const l = make('Letter_' + ch, i + 1, false); l.rotation.set(x * Math.PI / 2, y * Math.PI / 2, 0); g.add(l); } return g; }
 
@@ -92,10 +95,19 @@ async function init() {
     const o = { mesh, body }; mesh.userData.item = o; items.push(o); return o;
   }
   let held = null;
-  function toy(y = 10 + Math.random() * 6) {
+  const MOVES = { Car: 'Car_Drive', Rocket: 'Rocket_Thrust', Duck: 'Duck_Waddle' }, up = new THREE.Vector3(), turn = new THREE.Vector3(), Q = new THREE.Quaternion();
+  function wind(o, name) { o.name = name; o.busy = 0; if (!MOVES[name]) return; o.mixer = new THREE.AnimationMixer(o.mesh); o.clip = o.mixer.clipAction(THREE.AnimationClip.findByName(CLIPS, MOVES[name])); if (name === 'Car') { o.clip.play(); o.clip.timeScale = 0; } }
+  function start(o) { o.body.wakeUp(); if (o.name === 'Rocket') { o.busy = 1.5; o.clip.reset().play(); } else if (o.name === 'Car') o.busy = 1.6; else { o.body.applyImpulse({ x: 0, y: 7 * o.body.mass(), z: 0 }, true); if (o.clip) { o.busy = 1.8; o.clip.reset().play(); } } }
+  function drive(o, dt) { // one physics step of a toy that has been set off
+    o.busy -= dt; Q.copy(o.body.rotation()); const m = o.body.mass();
+    if (o.name === 'Rocket') { up.set(0, 1, 0).applyQuaternion(Q); turn.set(-up.z, 0, up.x).multiplyScalar(-1); const w = o.body.angvel(); o.body.applyImpulse({ x: up.x * 34 * m * dt, y: (up.y * 26 + 14) * m * dt, z: 0 }, true); o.body.setAngvel({ x: w.x * 0.9 - up.z * 0.9, y: w.y * 0.95, z: w.z * 0.9 + up.x * 0.9 }, true); if (up.y < -0.9) o.body.setAngvel({ x: 0, y: 0, z: 5 }, true); } // the nose swings upwards
+    if (o.name === 'Car') { turn.set(1, 0, 0).applyQuaternion(Q); up.set(0, 1, 0).applyQuaternion(Q); if (up.y > 0.6) o.body.applyImpulse({ x: turn.x * 30 * m * dt, y: 0, z: turn.z * 30 * m * dt }, true); else o.body.applyImpulse({ x: 0, y: 24 * m * dt, z: 0 }, true), o.body.setAngvel({ x: up.z * -4, y: 0, z: up.x * 4 + 0.6 }, true); } // on its side? hop back onto the wheels
+    if (o.busy <= 0 && o.name !== 'Car') o.clip.stop();
+  }
+  function toy(y = 10 + Math.random() * 6, want) {
     const m = Math.random() * COLORS.length | 0, x = (Math.random() - 0.5) * (halfW * 2 - 2), k = Math.random();
-    if (k < 0.25) add(make('Ball', m), RAPIER.ColliderDesc.ball(0.52).setRestitution(0.7), x, y);
-    else { const n = ['Ring', 'Car', 'Rocket', 'Duck'][Math.random() * 4 | 0]; add(make(n, m), RAPIER.ColliderDesc.convexHull(hull(n)), x, y); }
+    if (!want && k < 0.25) add(make('Ball', m), RAPIER.ColliderDesc.ball(0.52).setRestitution(0.7), x, y);
+    else { const n = want || ['Ring', 'Car', 'Rocket', 'Duck'][Math.random() * 4 | 0]; wind(add(make(n, m), RAPIER.ColliderDesc.convexHull(hull(n)), x, y), n); }
   }
 
   function resize() {
@@ -110,11 +122,13 @@ async function init() {
 
   const per = Math.min(WORD.length, Math.max(3, Math.floor(halfW * 2 / 1.5)));
   [...WORD].forEach((ch, i) => { const row = Math.floor(i / per), n = Math.min(per, WORD.length - row * per); add(block(ch, i), RAPIER.ColliderDesc.roundCuboid(0.5, 0.5, 0.5, 0.125), ((i % per) - (n - 1) / 2) * 1.42, 2 + (3 - row) * 2, 0.12); });
-  for (let i = 0; i < TOYS; i++) toy();
+  for (let i = 0; i < TOYS; i++) toy(undefined, ['Car', 'Rocket', 'Duck', 'Car', 'Rocket'][i]); // always some that can be set off
   if (reduced) for (let i = 0; i < 700; i++) world.step(); if (reduced) for (const { body } of items) body.sleep(); // start already settled, and still
 
   document.getElementById('more').onclick = () => { for (let i = 0; i < 6; i++) toy(); };
   document.getElementById('shake').onclick = () => { for (const { body } of items) body.applyImpulse({ x: (Math.random() - 0.5) * 9, y: 6 + Math.random() * 8, z: 0 }, true); };
+
+  document.getElementById('go').onclick = () => { for (const o of items) if (MOVES[o.name]) start(o); };
 
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3(), grab = new THREE.Vector3(), aim = new THREE.Vector3();
   const cast = e => { const b = el.getBoundingClientRect(); ndc.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ray.setFromCamera(ndc, camera); };
@@ -123,23 +137,26 @@ async function init() {
   // Only claim the touch when it lands on a toy. Everywhere else a swipe scrolls the page as usual.
   el.addEventListener('touchstart', e => { if (pick(e.touches[0])) e.preventDefault(); }, { passive: false });
   el.addEventListener('pointerdown', e => {
-    const h = pick(e); if (!h) return; held = owner(h.object); el.setPointerCapture(e.pointerId);
+    const h = pick(e); if (!h) return; held = owner(h.object); press = [performance.now(), e.clientX, e.clientY]; el.setPointerCapture(e.pointerId);
     plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0, 0, 1), h.point); grab.copy(h.point).sub(held.mesh.position); aim.copy(h.point); held.body.setAngularDamping(4); el.style.cursor = 'grabbing';
   });
   el.addEventListener('pointermove', e => { if (!held) { el.style.cursor = pick(e) ? 'grab' : ''; return; } cast(e); if (ray.ray.intersectPlane(plane, hit)) aim.copy(hit); });
-  const drop = () => { if (!held) return; held.body.setAngularDamping(0.35); held = null; el.style.cursor = ''; }; // it keeps its speed, which is the throw
+  let press = [0, 0, 0];
+  const drop = e => { if (!held) return; if (e.type === 'pointerup' && performance.now() - press[0] < 300 && Math.hypot(e.clientX - press[1], e.clientY - press[2]) < 8) start(held); held.body.setAngularDamping(0.35); held = null; el.style.cursor = ''; }; // it keeps its speed, which is the throw
   el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
 
   const timer = new THREE.Timer(); timer.connect(document); let bank = 0;
   function tick(now) {
-    timer.update(now); bank += Math.min(timer.getDelta(), 0.1);
+    timer.update(now); const dt = Math.min(timer.getDelta(), 0.1); bank += dt;
     while (bank >= world.timestep) { // fixed steps: same behaviour at 60 and 144 Hz
       if (held) { // steer by velocity. Teleporting it would push it through its neighbours
         const p = held.body.translation(), v = new THREE.Vector3(aim.x - grab.x - p.x, aim.y - grab.y - p.y, -p.z).multiplyScalar(14).clampLength(0, 34); held.body.setLinvel(v, true);
       }
+      for (const o of items) if (o.busy > 0) drive(o, world.timestep);
       world.step(); bank -= world.timestep;
     }
     for (const { mesh, body } of items) { mesh.position.copy(body.translation()); mesh.quaternion.copy(body.rotation()); }
+    for (const o of items) { if (!o.mixer) continue; if (o.name === 'Car') { const v = o.body.linvel(); turn.set(1, 0, 0).applyQuaternion(o.mesh.quaternion); o.clip.timeScale = o.body.isSleeping() ? 0 : (v.x * turn.x + v.z * turn.z) / (Math.PI * 2 * 0.225) * o.clip.getClip().duration + (o.busy > 0 ? 0.4 : 0); } if (o.busy > 0 || o.name === 'Car') o.mixer.update(dt); } // wheels turn as fast as the car moves
     renderer.render(scene, camera);
   }
   new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? tick : null)).observe(box);

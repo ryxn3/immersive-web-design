@@ -39,7 +39,7 @@ Split-flap, typewriter, scramble, odometer, glitch, marker, liquid fill and more
 ### Physics playground
 Letter blocks and toys that fall, pile up and can be grabbed and thrown.
 
-![Painted wooden letter blocks and toys being shaken and thrown](previews/physics-playground.webp)
+![Painted wooden letter blocks and toys being shaken and thrown, and toy rockets taking off](previews/physics-playground.webp)
 
 ### Music visualiser
 A disc that moves with a song you pick, the microphone, or a built-in demo tune.
@@ -47,14 +47,14 @@ A disc that moves with a song you pick, the microphone, or a built-in demo tune.
 ![Rings of bars rising and falling with music](previews/music-visualiser.webp)
 
 ### Image effects
-Pictures that ripple, melt or shatter into the next one, from the spot you click.
+Eight ways to change a picture, from the spot you click: water, breaking glass, fire, wet paint, dust, a turning page, a dive into the picture, and ink.
 
-![Landscape pictures rippling, melting and shattering](previews/image-effects.webp)
+![Realistic landscapes changing through waves, falling glass, burning edges, dripping paint and dust](previews/image-effects.webp)
 
 ### Fly-through world
-Scroll to fly up a river valley while the day goes from dawn to night. The cabin, boat, rocks and trees are Blender models.
+Scroll to fly up a river valley while the day goes from dawn to night. The cabin, boat, rocks, trees and eagles are Blender models, and the cabin door opens when you arrive.
 
-![A river valley with spruces changing from morning to night, ending at a lit cabin](previews/fly-through.webp)
+![A river valley changing from morning to night, ending at a cabin with smoke from its chimney and an open door](previews/fly-through.webp)
 
 ### Cursor effects
 An ink trail, a button that leans towards you, a spotlight and tilting cards.

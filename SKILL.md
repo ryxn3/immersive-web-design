@@ -30,7 +30,7 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | 3D in React or Next.js | React Three Fiber + drei | `assets/react/ModelStage.jsx`, `ParticleField.jsx` |
 | Things that fall, stack and can be thrown | three.js + Rapier physics | `assets/templates/physics-playground.html` |
 | Visuals that follow a song or the microphone | Web Audio analyser + instanced bars | `assets/templates/music-visualiser.html` |
-| Photos that ripple, melt or shatter into the next | One shader, two textures | `assets/templates/image-effects.html` |
+| Photos that change like water, breaking glass, fire, paint, dust, a page, a dive or ink | Shaders, simulated waves, real shards | `assets/templates/image-effects.html` |
 | A photoreal place as a hero: dunes, forest, winter, coast | Blender picture + depth map in a shader | `assets/templates/landscapes.html` |
 | Flying through a world as you scroll, day to night | Camera path, textured terrain, Blender models | `assets/templates/fly-through.html` |
 | Magnetic buttons, trail, spotlight, tilting cards | Plain JS and CSS, no libraries | `assets/templates/cursor-effects.html` |
