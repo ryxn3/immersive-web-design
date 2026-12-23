@@ -35,6 +35,21 @@ There are also React versions of the model viewer and the particle cloud in [ass
 
 ## Install
 
+### Let Claude do it
+
+Paste this into Claude Code:
+
+```text
+Install the immersive-web-design skill for me from https://github.com/ryxn3/immersive-web-design
+
+1. Clone the repo into my personal skills folder: ~/.claude/skills/immersive-web-design (on Windows: %USERPROFILE%\.claude\skills\immersive-web-design). Create the skills folder if it doesn't exist.
+2. If that folder is already there, don't overwrite it. If it's a clone of this repo, update it with git pull. Otherwise ask me what to do.
+3. Check that SKILL.md is directly inside the immersive-web-design folder.
+4. Tell me where you installed it, and give me one example prompt to try in a new session.
+```
+
+### Do it yourself
+
 macOS, Linux or Git Bash:
 
 ```bash
@@ -93,3 +108,7 @@ They load three.js, GSAP, Lenis and their fonts from the internet, so you need a
 - The topics, the text effects, the UX rules and many of the links come from the resources page at [kenisbuilding.com](https://kenisbuilding.com/resources). The guides are written in new words and the code is original.
 - The robot is "RobotExpressive" by Tomás Laulhé (CC0), loaded from the three.js examples.
 - Built with [three.js](https://threejs.org), [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering).
+
+## Licence
+
+[MIT](LICENSE). You can use, change and share it, as long as you keep the licence text. The libraries, fonts, models and websites it links to have their own licences.
