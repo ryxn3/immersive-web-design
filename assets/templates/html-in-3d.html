@@ -7,6 +7,7 @@
 <!--
   TEMPLATE: a 3D laptop whose screen is live HTML. You can click, type and select on it.
   Chrome 157+ does this natively (HTML-in-canvas). Other browsers get the polyfill used by three.js' own example.
+  The laptop is a Blender model with baked textures (../models/laptop.glb: Laptop_Base and Laptop_Lid).
   Change: the contents of #page. It is ordinary HTML. The canvas draws it, so keep it to one fixed size.
 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,10 +40,12 @@
 </main>
 <script type="module">
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { InteractionManager } from 'three/addons/interaction/InteractionManager.js';
 
+const MODELS = location.protocol === 'file:' ? 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/models/' : '../models/'; // double-clicked pages can't read local files, so those use the online copy
 const main = document.querySelector('main'), page = document.getElementById('page'), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 page.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const i = e.target.querySelector('input'), t = i.value.trim(); if (!t) return; const li = document.createElement('li'), l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; l.append(c, t); li.append(l); const ul = page.querySelector('ul'); ul.prepend(li); while (ul.children.length > 5) ul.lastElementChild.remove(); i.value = ''; });
 init().catch(e => { console.error(e); main.querySelector(':scope > canvas')?.remove(); main.append(page); main.classList.add('flat'); }); // no WebGL: the page is still there and still works
@@ -50,21 +53,18 @@ init().catch(e => { console.error(e); main.querySelector(':scope > canvas')?.rem
 async function init() {
   const native = 'requestPaint' in HTMLCanvasElement.prototype; if (!native) (await import('three-html-render/polyfill')).installHtmlInCanvasPolyfill();
   document.documentElement.dataset.htmlInCanvas = native ? 'native' : 'polyfill';
-  await document.fonts.ready;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; main.prepend(renderer.domElement);
+  const [{ scene: model }] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODELS + 'laptop.glb'), document.fonts.ready]);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; main.prepend(renderer.domElement);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.8;
   const sun = new THREE.DirectionalLight(0xfff0d8, 2.2); sun.position.set(-3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); scene.add(sun);
   const table = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.28 })); table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table);
 
-  const laptop = new THREE.Group(), body = new THREE.MeshStandardMaterial({ color: '#c9ccd0', metalness: 0.75, roughness: 0.36 }), dark = new THREE.MeshStandardMaterial({ color: '#1d1f22', roughness: 0.6 }); scene.add(laptop);
-  const add = (geo, m, x, y, z, parent = laptop) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; parent.add(q); return q; };
-  add(new RoundedBoxGeometry(3.5, 0.12, 2.35, 4, 0.05), body, 0, 0.06, 0); add(new THREE.BoxGeometry(1.1, 0.01, 0.62), new THREE.MeshStandardMaterial({ color: '#b6babf', metalness: 0.7, roughness: 0.3 }), 0, 0.123, 0.77);
-  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(0.195, 0.03, 0.185, 2, 0.02), dark, 70), k = new THREE.Matrix4(); for (let i = 0; i < 70; i++) keys.setMatrixAt(i, k.makeTranslation((i % 14 - 6.5) * 0.225, 0.13, Math.floor(i / 14) * 0.215 - 0.78)); laptop.add(keys);
-  const lid = new THREE.Group(); lid.position.set(0, 0.12, -1.14); laptop.add(lid); add(new RoundedBoxGeometry(3.5, 2.3, 0.07, 4, 0.035), body, 0, 1.15, -0.035, lid); add(new THREE.PlaneGeometry(3.4, 2.2), dark, 0, 1.15, 0.002, lid);
+  const laptop = new THREE.Group(), lid = new THREE.Group(); lid.position.set(0, 0.12, -1.14); laptop.add(model, lid); scene.add(laptop); laptop.updateMatrixWorld(true); lid.attach(model.getObjectByName('Laptop_Lid')); // the hinge
+  laptop.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; for (const k of ['map', 'normalMap', 'roughnessMap']) if (o.material[k]) o.material[k].anisotropy = 8; });
 
   const map = new THREE.HTMLTexture(page); map.colorSpace = THREE.SRGBColorSpace; map.minFilter = THREE.LinearFilter;
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.0), new THREE.MeshBasicMaterial({ map, toneMapped: false })); screen.material.defines = { DECODE_VIDEO_TEXTURE: '' }; // three 0.188 skips the sRGB step for HTML textures, and colours come out washed. Compare with the real CSS colour when you upgrade
-  screen.position.set(0, 1.16, 0.006); lid.add(screen); // unlit: a screen makes its own light
+  screen.position.set(0, 1.16, 0.0265); lid.add(screen); // unlit: a screen makes its own light
   const hands = new InteractionManager(); hands.connect(renderer, camera); hands.add(screen); // sends clicks and typing to the right spot on the page
 
   let tx = 0, ty = 0, x = 0, y = 0, open = reduced ? 1 : 0; const shut = Math.PI / 2, wide = -0.3;

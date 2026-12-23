@@ -16,6 +16,11 @@ Loads any `.glb` file, sizes and lights it, plays its animations and shows click
 
 ![Particles changing from a galaxy to a knot to the word hello](previews/particle-hero.webp)
 
+### Photoreal landscapes
+Dunes, a mountain lake, a winter night and a coast. They have depth, so you can look around and step into them.
+
+![Sand dunes turning into a mountain lake, a snowy cabin under northern lights and a sunset coast](previews/landscapes.webp)
+
 ### Scroll story
 A product that comes apart and closes again as the page scrolls.
 
@@ -34,7 +39,7 @@ Split-flap, typewriter, scramble, odometer, glitch, marker, liquid fill and more
 ### Physics playground
 Letter blocks and toys that fall, pile up and can be grabbed and thrown.
 
-![Colourful letter blocks being shaken and thrown](previews/physics-playground.webp)
+![Painted wooden letter blocks and toys being shaken and thrown](previews/physics-playground.webp)
 
 ### Music visualiser
 A disc that moves with a song you pick, the microphone, or a built-in demo tune.
@@ -47,9 +52,9 @@ Pictures that ripple, melt or shatter into the next one, from the spot you click
 ![Landscape pictures rippling, melting and shattering](previews/image-effects.webp)
 
 ### Fly-through world
-Scroll to fly up a river valley while the day goes from dawn to night.
+Scroll to fly up a river valley while the day goes from dawn to night. The cabin, boat, rocks and trees are Blender models.
 
-![A low-poly river valley changing from morning to night](previews/fly-through.webp)
+![A river valley with spruces changing from morning to night, ending at a lit cabin](previews/fly-through.webp)
 
 ### Cursor effects
 An ink trail, a button that leans towards you, a spotlight and tilting cards.
@@ -121,6 +126,7 @@ Then open one of these:
 - http://localhost:5173/templates/physics-playground.html
 - http://localhost:5173/templates/music-visualiser.html
 - http://localhost:5173/templates/image-effects.html
+- http://localhost:5173/templates/landscapes.html
 - http://localhost:5173/templates/fly-through.html
 - http://localhost:5173/templates/cursor-effects.html
 - http://localhost:5173/templates/html-in-3d.html
@@ -134,7 +140,9 @@ They load their libraries and fonts from the internet, so you need a connection.
 |---|---|
 | [SKILL.md](SKILL.md) | The workflow, and which technique suits which job |
 | [references/libraries.md](references/libraries.md) | Libraries with versions, licences and known clashes |
-| [references/3d-models.md](references/3d-models.md) | Loading, lighting, shrinking and fixing 3D models |
+| [references/3d-models.md](references/3d-models.md) | Loading, lighting, shrinking and fixing 3D models, and making them in Blender |
+| [references/landscapes.md](references/landscapes.md) | Realistic places, as pictures with depth or real 3D |
+| [assets/models](assets/models) | Cabin, jetty, boat, rocks, trees, laptop, lens and toys, ready to use |
 | [references/particles-and-shaders.md](references/particles-and-shaders.md) | Particle systems, backgrounds and image transitions |
 | [references/scroll-and-motion.md](references/scroll-and-motion.md) | GSAP, Lenis, CSS scroll animation, dragging |
 | [references/text-animations.md](references/text-animations.md) | The 18 effects and when to use them |
@@ -146,11 +154,12 @@ They load their libraries and fonts from the internet, so you need a connection.
 | [references/gaussian-splats.md](references/gaussian-splats.md) | Showing 3D scans of real places |
 | [references/publishing.md](references/publishing.md) | Hosting, link previews, icons, forms and search |
 | [references/toolbox.md](references/toolbox.md) | Components, charts, fonts, sounds and other tools |
-| [scripts](scripts) | A small local server and a library version checker |
+| [scripts](scripts) | A small local server, a library version checker and two Blender tools |
 
 ## Credits
 
 - The topics, the text effects, the UX rules and many of the links come from the resources page at [kenisbuilding.com](https://kenisbuilding.com/resources). The guides are written in new words and the code is original.
+- The cabin, boat, trees, laptop, lens, toys, textures and landscapes were made for this repo in [Blender](https://www.blender.org), without outside photos or models. They have the same licence as the code.
 - The robot is "RobotExpressive" by Tomás Laulhé (CC0), loaded from the three.js examples.
 - Built with [three.js](https://threejs.org), [GSAP](https://gsap.com), [Lenis](https://lenis.darkroom.engineering), [Rapier](https://rapier.rs) and [three-html-render](https://github.com/repalash/three-html-render).
 

@@ -1,7 +1,7 @@
 # 3D models
 
 ## Contents
-1. Fastest route 2. What a good viewer needs 3. Lighting 4. Framing 5. Animation clips 6. Hotspots and clicks 7. Shrinking files 8. Getting models 9. React 10. Why is it black or missing?
+1. Fastest route 2. What a good viewer needs 3. Lighting 4. Framing 5. Animation clips 6. Hotspots and clicks 7. Shrinking files 8. Getting models 9. React 10. Why is it black or missing? 11. Making realistic models in Blender
 
 ## 1. Fastest route
 
@@ -83,7 +83,8 @@ npx @gltf-transform/cli inspect out.glb
 - Sketchfab and Poly Pizza: many styles. Filter by licence and credit the author when it's CC BY.
 - img2threejs (`github.com/img2threejs/img2threejs`, Apache-2.0): a coding-agent tool that rebuilds the object in a photo as three.js code.
 - Blender or a text-to-3D tool, if the session has one connected.
-- Simple shapes in code: `LatheGeometry` for anything round, `ExtrudeGeometry` for logos from SVG, `RoundedBoxGeometry` for devices. `scroll-story.html` builds a whole camera lens this way.
+- Simple shapes in code: `LatheGeometry` for anything round, `ExtrudeGeometry` for logos from SVG, `RoundedBoxGeometry` for devices. Fine for abstract things, but a house or a laptop made this way looks like a toy: model it (section 11) or use one from `assets/models/`.
+- Already in this skill, free to use: log cabin, jetty, rowing boat, boulders, spruces, grass, laptop, camera lens, wooden toys and letter blocks.
 
 Check the licence before publishing, and don't use characters or products that belong to someone else.
 
@@ -111,3 +112,23 @@ Go down this list in order.
 7. Flickering surfaces: `near` is too small compared with `far`, or two faces overlap.
 8. "No DRACOLoader instance provided": attach the decoder.
 9. Works at first, dies after navigating around: contexts leak. Browsers keep about 16. Call `renderer.dispose()` when leaving, and dispose geometries, materials and textures.
+
+## 11. Making realistic models in Blender
+
+If a Blender connection (MCP) is available, or Blender is installed, build the object there and bake it. Browsers can't run Blender's procedural materials, so baking turns them into pictures.
+
+1. **Model the parts that catch light**: every edge gets a small bevel, boards are separate boards with slightly different sizes and angles, and there are real screws, hinges, handles and gaps.
+2. **Material from the thing's history**: base material, then wear on edges, dirt in corners, then stains from above. For wood, stretch the noise along the grain of each board and give each one its own offset and tint.
+3. **Look closely.** Render from near by and fix what gives it away: perfect repeats, straight lines, one flat colour.
+4. **Bake**:
+
+```
+blender -b house.blend -P scripts/blender_bake.py -- --objects "House,Porch" --out house.glb --size 2048
+npx @gltf-transform/cli optimize house.glb house.web.glb --compress meshopt --texture-compress webp --simplify false --join false
+```
+
+- `optimize` merges identical materials. The toys have a second material called "Paint" that the page recolours, so they were packed with the `meshopt` command instead.
+- Paint you want to tint on the page has to be baked nearly white, then multiplied with `material.color`.
+- Keep moving parts (lid, focus ring, boat) as separate objects with sensible names and the pivot at the hinge.
+- Model or bake the text and keys on devices. People notice when they are missing.
+- A 4096px bake can take half an hour without a supported graphics card. Try 1024px first.

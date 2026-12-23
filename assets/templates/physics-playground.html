@@ -6,7 +6,8 @@
 <title>Physics playground</title>
 <!--
   TEMPLATE: letter blocks and toys that fall, stack and can be grabbed and thrown (three.js + Rapier).
-  Change: WORD, TOYS and COLORS. To use your own .glb, give it a simple collider (box, ball or convex hull).
+  The toys are Blender models (../models/toys.glb). Every painted part uses the material "Paint", so the page picks the colour.
+  Change: WORD (A-Z, 0-9), TOYS and COLORS. To use your own .glb, give it a simple collider (box, ball or convex hull).
 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800;900&display=swap" rel="stylesheet">
@@ -39,10 +40,12 @@
 </main>
 <script type="module">
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import RAPIER from '@dimforge/rapier3d-compat';
 
+const MODELS = location.protocol === 'file:' ? 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/models/' : '../models/'; // double-clicked pages can't read local files, so those use the online copy
 const WORD = 'PLAYTIME', TOYS = 14, MAX = 70;
 const COLORS = ['#e2452f', '#f3b52b', '#2d5fd0', '#f7f1e3', '#2f9465', '#f08fb0'];
 const VIEW = 9, DEPTH = 1.5; // world units: visible height, and depth of the tray
@@ -52,13 +55,13 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 init().catch(e => { console.error(e); box.querySelector('.copy p').textContent = 'This toy box needs WebGL, which is turned off here.'; box.querySelector('.copy div').remove(); });
 
 async function init() {
-  await Promise.all([RAPIER.init(), document.fonts.load('900 190px Rubik').catch(() => {})]);
+  const [{ scene: box3d }] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODELS + 'toys.glb'), RAPIER.init()]);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const el = renderer.domElement; el.setAttribute('aria-hidden', 'true'); box.prepend(el);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.7;
   const sun = new THREE.DirectionalLight(0xfff4e0, 2.6); sun.position.set(-4, 9, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 0.03;
   Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 10, bottom: -4, near: 1, far: 30 }); scene.add(sun);
   const shadowMat = new THREE.ShadowMaterial({ opacity: 0.2 });
@@ -73,28 +76,26 @@ async function init() {
 
   let halfW = 8;
   const items = [];
-  const mats = COLORS.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.42 }));
-  const blockGeo = new RoundedBoxGeometry(1.25, 1.25, 1.25, 4, 0.14), ballGeo = new THREE.SphereGeometry(0.52, 32, 24), pillGeo = new THREE.CapsuleGeometry(0.34, 0.8, 8, 24), ringGeo = new THREE.TorusGeometry(0.5, 0.2, 18, 40);
+  const parts = {}; box3d.updateMatrixWorld(true); // each toy, with one paint material per colour. Geometry and textures are shared, so 70 toys cost little memory
+  let paint; box3d.traverse(o => { if (o.isMesh && o.material.name === 'Paint') paint = o.material; if (o.isMesh) for (const k of ['map', 'normalMap']) if (o.material[k]) o.material[k].anisotropy = 4; });
+  const mats = COLORS.map(c => { const m = paint.clone(); m.color.set(c); return m; });
+  function make(name, i, shadow = true) { const g = new THREE.Group(), o = (parts[name] ??= box3d.getObjectByName(name)).clone(); g.add(o); o.traverse(q => { if (q.isMesh) { if (q.material.name === 'Paint') q.material = mats[i % mats.length]; q.castShadow = shadow; q.receiveShadow = true; } }); return g; }
+  const hulls = {}; function hull(name) { if (hulls[name]) return hulls[name]; const out = [], v = new THREE.Vector3(), g = make(name, 0); g.updateMatrixWorld(true); g.traverse(q => { if (!q.isMesh) return; const p = q.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 500)); for (let i = 0; i < p.count; i += step) { v.fromBufferAttribute(p, i).applyMatrix4(q.matrixWorld); out.push(v.x, v.y, v.z); } }); return hulls[name] = new Float32Array(out); }
+  const FACES = [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [-1, 0]]; // quarter turns around x and y: one raised letter per side
+  function block(ch, i) { const g = make('Block', i); for (const [x, y] of FACES) { const l = make('Letter_' + ch, i + 1, false); l.rotation.set(x * Math.PI / 2, y * Math.PI / 2, 0); g.add(l); } return g; }
 
-  function letterMat(ch, i) {
-    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), bg = COLORS[i % COLORS.length], ink = ['#f7f1e3', '#f3b52b', '#f08fb0'].includes(bg) ? '#16283a' : '#f7f1e3';
-    x.fillStyle = bg; x.fillRect(0, 0, 256, 256); x.strokeStyle = ink; x.lineWidth = 7; x.strokeRect(34, 34, 188, 188);
-    x.fillStyle = ink; x.font = '900 170px Rubik, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 128, 138);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 });
-  }
-  function add(geo, mat, collider, x, y, spin = 1) {
+  function add(mesh, collider, x, y, spin = 1) {
     if (items.length >= MAX) { const old = items.find(o => o !== held); items.splice(items.indexOf(old), 1); scene.remove(old.mesh); world.removeRigidBody(old.body); } // recycle, or phones choke
-    const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
-    const r = () => (Math.random() - 0.5) * spin, body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(x, y, r() * 0.6).setAngvel({ x: r() * 3, y: r() * 3, z: r() * 3 }).setCcdEnabled(true));
+    scene.add(mesh);
+    const r = () => (Math.random() - 0.5) * spin, body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(x, y, r() * 0.6).setAngvel({ x: r() * 3, y: r() * 3, z: r() * 3 }).setAngularDamping(0.35).setCcdEnabled(true));
     world.createCollider(collider.setRestitution(0.35).setFriction(0.6), body);
     const o = { mesh, body }; mesh.userData.item = o; items.push(o); return o;
   }
   let held = null;
   function toy(y = 10 + Math.random() * 6) {
-    const m = mats[Math.random() * mats.length | 0], x = (Math.random() - 0.5) * (halfW * 2 - 2), k = Math.random();
-    if (k < 0.4) add(ballGeo, m, RAPIER.ColliderDesc.ball(0.52).setRestitution(0.7), x, y);
-    else if (k < 0.7) add(pillGeo, m, RAPIER.ColliderDesc.capsule(0.4, 0.34), x, y);
-    else add(ringGeo, m, RAPIER.ColliderDesc.convexHull(ringGeo.attributes.position.array), x, y);
+    const m = Math.random() * COLORS.length | 0, x = (Math.random() - 0.5) * (halfW * 2 - 2), k = Math.random();
+    if (k < 0.25) add(make('Ball', m), RAPIER.ColliderDesc.ball(0.52).setRestitution(0.7), x, y);
+    else { const n = ['Ring', 'Car', 'Rocket', 'Duck'][Math.random() * 4 | 0]; add(make(n, m), RAPIER.ColliderDesc.convexHull(hull(n)), x, y); }
   }
 
   function resize() {
@@ -108,24 +109,25 @@ async function init() {
   new ResizeObserver(resize).observe(box); resize();
 
   const per = Math.min(WORD.length, Math.max(3, Math.floor(halfW * 2 / 1.5)));
-  [...WORD].forEach((ch, i) => { const row = Math.floor(i / per), n = Math.min(per, WORD.length - row * per); add(blockGeo, letterMat(ch, i), RAPIER.ColliderDesc.roundCuboid(0.5, 0.5, 0.5, 0.125), ((i % per) - (n - 1) / 2) * 1.42, 2 + (3 - row) * 2, 0.12); });
+  [...WORD].forEach((ch, i) => { const row = Math.floor(i / per), n = Math.min(per, WORD.length - row * per); add(block(ch, i), RAPIER.ColliderDesc.roundCuboid(0.5, 0.5, 0.5, 0.125), ((i % per) - (n - 1) / 2) * 1.42, 2 + (3 - row) * 2, 0.12); });
   for (let i = 0; i < TOYS; i++) toy();
-  if (reduced) for (let i = 0; i < 400; i++) world.step(); // start already settled
+  if (reduced) for (let i = 0; i < 700; i++) world.step(); if (reduced) for (const { body } of items) body.sleep(); // start already settled, and still
 
   document.getElementById('more').onclick = () => { for (let i = 0; i < 6; i++) toy(); };
   document.getElementById('shake').onclick = () => { for (const { body } of items) body.applyImpulse({ x: (Math.random() - 0.5) * 9, y: 6 + Math.random() * 8, z: 0 }, true); };
 
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3(), grab = new THREE.Vector3(), aim = new THREE.Vector3();
   const cast = e => { const b = el.getBoundingClientRect(); ndc.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ray.setFromCamera(ndc, camera); };
-  const pick = e => { cast(e); return ray.intersectObjects(items.map(o => o.mesh), false)[0]; };
+  const owner = o => { while (!o.userData.item) o = o.parent; return o.userData.item; };
+  const pick = e => { cast(e); return ray.intersectObjects(items.map(o => o.mesh), true)[0]; };
   // Only claim the touch when it lands on a toy. Everywhere else a swipe scrolls the page as usual.
   el.addEventListener('touchstart', e => { if (pick(e.touches[0])) e.preventDefault(); }, { passive: false });
   el.addEventListener('pointerdown', e => {
-    const h = pick(e); if (!h) return; held = h.object.userData.item; el.setPointerCapture(e.pointerId);
+    const h = pick(e); if (!h) return; held = owner(h.object); el.setPointerCapture(e.pointerId);
     plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0, 0, 1), h.point); grab.copy(h.point).sub(held.mesh.position); aim.copy(h.point); held.body.setAngularDamping(4); el.style.cursor = 'grabbing';
   });
   el.addEventListener('pointermove', e => { if (!held) { el.style.cursor = pick(e) ? 'grab' : ''; return; } cast(e); if (ray.ray.intersectPlane(plane, hit)) aim.copy(hit); });
-  const drop = () => { if (!held) return; held.body.setAngularDamping(0); held = null; el.style.cursor = ''; }; // it keeps its speed, which is the throw
+  const drop = () => { if (!held) return; held.body.setAngularDamping(0.35); held = null; el.style.cursor = ''; }; // it keeps its speed, which is the throw
   el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
 
   const timer = new THREE.Timer(); timer.connect(document); let bank = 0;

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four landscapes</title>
+<!--
+  TEMPLATE: photoreal places you can lean into. Each one is a Blender render plus a depth map, so near things
+  move more than far things, water ripples and the aurora drifts. Two images per place, no 3D scene to load.
+  Change: the <section> list (data-scene = file name in ../landscapes/, data-focus = what stays in view on a phone)
+  and AIR (what floats in front). references/landscapes.md explains how to render your own.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0 }
+  body { background:#14181c; color:#fff; font:400 1.125rem/1.5 "Bricolage Grotesque",system-ui,sans-serif }
+  #view { position:fixed; inset:0; width:100%; height:100%; pointer-events:none }
+  main { position:relative }
+  section { position:relative; min-height:190svh } section:last-child { min-height:100svh }
+  section > img { display:none }
+  section > div { position:sticky; top:0; height:100svh; padding:clamp(1.25rem,4.5vw,4rem); display:flex; flex-direction:column; justify-content:flex-start; pointer-events:none }
+  h1,h2 { font-size:clamp(2.6rem,7.5vw,6.5rem); font-weight:600; line-height:.95; letter-spacing:-.035em; text-shadow:0 0 1.2em #0007 }
+  p { margin-top:.9rem; max-width:24rem; text-shadow:0 0 .8em #000a,0 0 .2em #0006 }
+  .flat #view { display:none } .flat section { min-height:0 } .flat section > img { display:block; width:100%; height:100svh; object-fit:cover } .flat section > div { position:absolute; inset:0 }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }
+</script>
+</head>
+<body class="flat">
+<canvas id="view" aria-hidden="true"></canvas>
+<main>
+  <section data-scene="dunes" data-focus="0.72"><img src="../landscapes/dunes.webp" alt="Rippled sand dunes with one line of footprints in low sun"><div><h1>Follow the footprints</h1><p>Scroll to walk on. Move the pointer to look around.</p></div></section>
+  <section data-scene="forest" data-focus="0.5"><img src="../landscapes/forest.webp" loading="lazy" alt="Spruce trees beside a still lake, with rocky mountains behind"><div><h2>Early at the lake</h2><p>The mist stays on the water until the sun gets over the trees.</p></div></section>
+  <section data-scene="winter" data-focus="0.36"><img src="../landscapes/winter.webp" loading="lazy" alt="Log cabin with lit windows in the snow under green northern lights"><div><h2>Someone kept the fire going</h2><p>Minus eighteen outside.</p></div></section>
+  <section data-scene="coast" data-focus="0.46"><img src="../landscapes/coast.webp" loading="lazy" alt="Sea stacks and wet boulders at sunset"><div><h2>Last light on the stacks</h2><p>The tide comes back in about an hour.</p></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+
+// What floats in the air: how many, size in px, speed (x, y) per second, wobble, colour, opacity
+const AIR = {
+  dunes:  { n: 420, size: 2.6, vx: 0.16, vy: 0.004, wob: 0.01, color: '#ffe0b0', a: 0.55, low: 0.55 },
+  forest: { n: 90,  size: 3.2, vx: 0.008, vy: -0.004, wob: 0.03, color: '#fff2c8', a: 0.7, low: 0.7 },
+  winter: { n: 520, size: 4.4, vx: 0.012, vy: -0.06, wob: 0.02, color: '#ffffff', a: 0.85, low: 1 },
+  coast:  { n: 120, size: 2.4, vx: 0.03, vy: 0.012, wob: 0.02, color: '#ffd9b0', a: 0.4, low: 0.5 },
+};
+const CDN = 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/landscapes/', BASE = location.protocol === 'file:' ? CDN : new URL('../landscapes/', location.href).href; // a page opened by double-click may show images but not read them into WebGL
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 800px)').matches;
+const canvas = document.getElementById('view'), sections = [...document.querySelectorAll('section')];
+init().catch(e => { console.error(e); document.body.classList.add('flat'); }); // no WebGL: the plain pictures stay
+
+async function init() {
+  const renderer = new THREE.WebGLRenderer({ canvas }); renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75)); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // pictures go through untouched
+  const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+  const load = async file => { const t = await loader.loadAsync(BASE + file); t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };
+  const places = sections.map(s => ({ name: s.dataset.scene, focus: +s.dataset.focus, air: AIR[s.dataset.scene] }));
+  const fetchPlace = p => p.ready ??= Promise.all([load(p.name + (small ? '-small' : '') + '.webp'), load(p.name + '-data.webp')]).then(([map, data]) => { p.map = map; p.data = data; renderer.initTexture(map); renderer.initTexture(data); });
+  await fetchPlace(places[0]); document.body.classList.remove('flat');
+  places.slice(1).reduce((q, p) => q.then(() => fetchPlace(p)), Promise.resolve()).catch(console.error);
+
+  const U = { uA: { value: null }, uAd: { value: null }, uB: { value: null }, uBd: { value: null }, uMix: { value: 0 }, uFitA: { value: new THREE.Vector4() }, uFitB: { value: new THREE.Vector4() }, uLook: { value: new THREE.Vector2() }, uGoA: { value: 0 }, uGoB: { value: 0 }, uTime: { value: 0 }, uNight: { value: new THREE.Vector2() } };
+  const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: `uniform sampler2D uA,uAd,uB,uBd; uniform float uMix,uGoA,uGoB,uTime; uniform vec4 uFitA,uFitB; uniform vec2 uLook,uNight; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+      // data map: red = nearness, green = water, blue = sky
+      vec4 place(sampler2D map, sampler2D data, vec4 fit, float go, float night, out float near){
+        vec2 uv = vUv*fit.xy + fit.zw, dir = uLook*.030 + (uv - vec2(.5,.46))*-go*.11; // look around, and step forward
+        float k = 1., stepK = 1./STEPS, d = 0.; // walk along the ray from the front until it meets the picture's depth
+        for (float i = 0.; i < STEPS; i++) { d = texture2D(data, uv + dir*(k - .25)).r; if (d >= k) break; k -= stepK; }
+        float a = k, b = k + stepK; for (int i = 0; i < 5; i++) { float m = (a+b)*.5; if (texture2D(data, uv + dir*(m - .25)).r >= m) a = m; else b = m; }
+        vec2 q = uv + dir*(a - .25); vec3 info = texture2D(data, q).rgb; near = info.r;
+        float ripple = info.g*(.25 + info.r); vec2 w = vec2(n(vec2(q.x*70., q.y*420. - uTime*1.1)) - .5, n(vec2(q.x*50. + uTime*.7, q.y*300.)) - .5);
+        q += w*vec2(.006,.010)*ripple;
+        q.x += night*info.b*(n(vec2(q.x*5. + uTime*.06, uTime*.05)) - .5)*.030*smoothstep(.45,.8,q.y);
+        vec3 c = texture2D(map, clamp(q, .001, .999)).rgb;
+        c *= 1. + night*info.b*(n(vec2(q.x*7. - uTime*.12, uTime*.15)) - .5)*.5; // the lights breathe
+        return vec4(c, 1.);
+      }
+      void main(){ float na, nb = 0.; vec4 c = place(uA, uAd, uFitA, uGoA, uNight.x, na);
+        if (uMix > 0.) { vec4 b = place(uB, uBd, uFitB, uGoB, uNight.y, nb); float m = smoothstep(0., .35, uMix*1.35 - (1. - nb)*.6 - n(vUv*6.)*.4); c = mix(c, b, m); } // the next place arrives from the front to the back
+        c.rgb *= 1. - .22*smoothstep(.45, 1.05, length(vUv - .5)*1.25); gl_FragColor = vec4(c.rgb + (h(vUv + fract(uTime)) - .5)*.012, 1.); }`,
+    defines: { STEPS: small ? '14.' : '26.' } })); quad.frustumCulled = false; scene.add(quad);
+
+  const MAXN = 520, seed = new Float32Array(MAXN * 3), id = new Float32Array(MAXN); for (let i = 0; i < MAXN; i++) { seed.set([Math.random(), Math.random(), Math.random()], i * 3); id[i] = i; }
+  const PU = { uTime: U.uTime, uLook: U.uLook, uSize: { value: 3 }, uVel: { value: new THREE.Vector3() }, uColor: { value: new THREE.Color() }, uAlpha: { value: 0 }, uLow: { value: 1 }, uStep: { value: 0 } };
+  const air = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(seed, 3)), new THREE.ShaderMaterial({ uniforms: PU, transparent: true, depthTest: false,
+    vertexShader: `uniform float uTime,uSize,uLow,uStep; uniform vec3 uVel; uniform vec2 uLook; varying float vA; void main(){ vec3 s = position; float z = .25 + s.z*.75; vec2 p = fract(s.xy + uVel.xy*uTime*z + vec2(sin(uTime*.7 + s.z*40.), cos(uTime*.5 + s.x*40.))*uVel.z + (uLook*.06 - vec2(0., uStep*.12))*z);
+      vA = smoothstep(0.,.08,p.y)*smoothstep(1.,.85,p.y/uLow)*(.35 + .65*fract(s.z*7.)); gl_Position = vec4(p*2.2 - 1.1, 0., 1.); gl_PointSize = uSize*z*(.6 + s.z); }`,
+    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying float vA; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(uColor, uAlpha*vA*smoothstep(.5,.1,d)); }' })); air.frustumCulled = false; if (!reduced) scene.add(air);
+
+  const fit = (out, p) => { const img = p.map.image, a = innerWidth / innerHeight, b = img.width / img.height, zoom = 0.93; let w = zoom, h = zoom; if (a < b) w *= a / b; else h *= b / a; out.set(w, h, Math.min(Math.max(p.focus - w / 2, 0.035), 0.965 - w), (1 - h) / 2); };
+  const resize = () => renderer.setSize(innerWidth, innerHeight, false); addEventListener('resize', resize); resize();
+  let tx = 0, ty = 0, dirty = true; if (!reduced) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; });
+  addEventListener('scroll', () => dirty = true, { passive: true }); addEventListener('resize', () => dirty = true);
+
+  const timer = new THREE.Timer(); timer.connect(document); let at = null, shown = '';
+  const where = () => { let i = 0; while (i < sections.length - 1 && sections[i + 1].offsetTop <= scrollY + 1) i++; const s = sections[i]; return i + (i < sections.length - 1 ? Math.min(Math.max((scrollY - s.offsetTop) / s.offsetHeight, 0), 1) : 0); };
+  renderer.setAnimationLoop(now => {
+    timer.update(now); const dt = Math.min(timer.getDelta(), 0.05), ease = reduced ? 1 : 1 - Math.exp(-5 * dt); at = at === null ? where() : at + (where() - at) * ease;
+    if (reduced && !dirty) return; dirty = false; // still picture: only draw when something changed
+    const i = Math.min(Math.floor(at + 1e-4), places.length - 1), f = Math.max(at - i, 0), a = places[i].map ? places[i] : places[0], b = places[i + 1];
+    U.uA.value = a.map; U.uAd.value = a.data; fit(U.uFitA.value, a); U.uNight.value.set(a.name === 'winter' ? 1 : 0, b?.name === 'winter' ? 1 : 0);
+    const mix = b?.map ? THREE.MathUtils.smoothstep(f, 0.62, 0.98) : 0; if (b?.map) { U.uB.value = b.map; U.uBd.value = b.data; fit(U.uFitB.value, b); } else { U.uB.value = a.map; U.uBd.value = a.data; } U.uMix.value = reduced ? Math.round(mix) : mix;
+    U.uGoA.value = reduced ? 0 : f * 1.0; U.uGoB.value = reduced ? 0 : -0.35 * (1 - mix); if (i > 0 || f > 0) U.uGoA.value = Math.max(U.uGoA.value, 0);
+    if (!reduced) { U.uTime.value += dt; U.uLook.value.x += (tx + Math.sin(U.uTime.value * 0.25) * 0.25 - U.uLook.value.x) * ease * 0.6; U.uLook.value.y += (ty * 0.6 - U.uLook.value.y) * ease * 0.6;
+      const p = mix > 0.5 ? b : a, k = p.air; if (k && shown !== p.name) { shown = p.name; air.geometry.setDrawRange(0, small ? k.n >> 1 : k.n); PU.uVel.value.set(k.vx, k.vy, k.wob); PU.uColor.value.set(k.color).convertLinearToSRGB(); PU.uLow.value = k.low; } PU.uAlpha.value = k ? k.a * Math.abs(mix * 2 - 1) : 0; PU.uSize.value = (k?.size ?? 3) * renderer.getPixelRatio(); PU.uStep.value = at; }
+    renderer.render(scene, camera);
+  });
+}
+</script>
+</body>
+</html>

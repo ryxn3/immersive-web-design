@@ -1,6 +1,6 @@
 ---
 name: immersive-web-design
-description: Design and build striking websites, including working 3D models (GLB/GLTF), three.js and React Three Fiber scenes, particle effects, shaders, scroll-driven stories, draggable galleries, physics toys, music visualisers, animated text and charts, and getting the site online. Use this whenever someone wants to make, redesign or polish a website, landing page, portfolio, product page or hero section, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
+description: Design and build striking websites, including working 3D models (GLB/GLTF), three.js and React Three Fiber scenes, particle effects, shaders, scroll-driven stories, draggable galleries, physics toys, photoreal landscapes, music visualisers, animated text and charts, and getting the site online. Use this whenever someone wants to make, redesign or polish a website, landing page, portfolio, product page or hero section, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
 ---
 
 # Immersive web design
@@ -31,7 +31,8 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | Things that fall, stack and can be thrown | three.js + Rapier physics | `assets/templates/physics-playground.html` |
 | Visuals that follow a song or the microphone | Web Audio analyser + instanced bars | `assets/templates/music-visualiser.html` |
 | Photos that ripple, melt or shatter into the next | One shader, two textures | `assets/templates/image-effects.html` |
-| Flying through a world as you scroll, day to night | Camera path + generated terrain | `assets/templates/fly-through.html` |
+| A photoreal place as a hero: dunes, forest, winter, coast | Blender picture + depth map in a shader | `assets/templates/landscapes.html` |
+| Flying through a world as you scroll, day to night | Camera path, textured terrain, Blender models | `assets/templates/fly-through.html` |
 | Magnetic buttons, trail, spotlight, tilting cards | Plain JS and CSS, no libraries | `assets/templates/cursor-effects.html` |
 | A working web page on a 3D screen | `THREE.HTMLTexture` + polyfill | `assets/templates/html-in-3d.html` |
 | Hundreds of thousands of particles with physics | WebGPU compute, falls back to WebGL 2 | `assets/templates/webgpu-particles.html` |
@@ -47,7 +48,8 @@ If the site already uses a framework, stay in it. For a new page with no stack m
 Read only what the task needs.
 
 - `references/libraries.md`: every library with version, licence, when to use it, and which ones clash. Read before adding a dependency.
-- `references/3d-models.md`: loading, lighting, framing, animating, shrinking and finding models, plus why a scene is black.
+- `references/3d-models.md`: loading, lighting, framing, animating, shrinking and finding models, plus making realistic ones in Blender and why a scene is black.
+- `references/landscapes.md`: realistic places, as a picture with depth or as real 3D. Read before building any scenery.
 - `references/particles-and-shaders.md`: particle systems, morphing, cursor forces, backgrounds, post-processing.
 - `references/scroll-and-motion.md`: GSAP, Lenis, CSS scroll timelines, springs, page transitions.
 - `references/text-animations.md`: 18 text effects, with timings and how to pick.
@@ -63,6 +65,8 @@ Read only what the task needs.
 ## Scripts
 
 - `node scripts/serve.mjs [folder] [port]`: tiny local server. Needed once a page loads its own `.glb`, texture or JS module, because browsers block those on `file://`.
+- `blender -b file.blend -P scripts/blender_bake.py -- --objects A,B --out x.glb`: turns Blender materials into a web-ready model.
+- `blender -b file.blend -P scripts/blender_depth_photo.py -- --name x --out folder`: renders a place and its depth map for `landscapes.html`.
 - `node scripts/check-versions.mjs`: compares pinned versions with npm and reports packages that don't accept the latest three.js. Run it if this skill is more than a few months old or an import fails.
 
 ## Things that go wrong most
