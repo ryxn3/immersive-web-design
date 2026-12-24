@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { material, studio, xray, explode } from '../materials.js';
+import { fallApart } from '../fall-apart.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SHAPES = {
@@ -20,16 +21,18 @@ export function make(box, assets, say) {
   const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.ShadowMaterial({ opacity: .32 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const controls = new OrbitControls(camera, renderer.domElement); Object.assign(controls, { enableDamping: true, enablePan: false, enableZoom: false, minPolarAngle: .5, maxPolarAngle: 1.6, autoRotate: !reduced, autoRotateSpeed: 1.2 }); controls.addEventListener('start', () => controls.autoRotate = false);
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = new Map();
-  let now = null, ticket = 0, mixer = null, clips = [], ray = null, burst = null, half = .5, wide = .6, words = true, last = performance.now(), pop = 1;
+  let now = null, ticket = 0, mixer = null, clips = [], ray = null, burst = null, half = .5, wide = .6, words = true, last = performance.now(), pop = 1, fx = null, then = null; // fx: one model falling apart into the next
 
-  const size = () => {
-    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h;
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); aim(); };
+  const aim = () => {
+    const w = box.clientWidth, h = box.clientHeight; camera.aspect = w / h;
     const slim = w / h < 1, side = words && !slim ? .5 : 1, t = Math.tan(camera.fov * Math.PI / 360), d = Math.max(half / t / (words && slim ? .5 : .74), wide / t / camera.aspect / (.84 * side));
     const dir = camera.position.clone().sub(controls.target).normalize(); controls.target.set(0, half * .97, 0); camera.position.copy(controls.target).addScaledVector(dir, d + wide * .6);
     camera.setViewOffset(w, h, words && !slim ? -w * .23 : 0, words && slim ? h * .2 : 0, w, h); camera.updateProjectionMatrix();
   };
   new ResizeObserver(size).observe(box);
-  const frame = t => { const dt = Math.min((t - last) / 1000, .05); last = t; mixer?.update(dt); controls.update(dt); pop += (1 - pop) * (reduced ? 1 : 1 - Math.exp(-9 * dt)); holder.scale.setScalar(pop); renderer.render(scene, camera); };
+  const done = () => { if (!fx) return; scene.remove(fx.group); fx.dispose(); fx = null; holder.visible = true; [half, wide] = then.to; aim(); };
+  const frame = t => { const dt = Math.min((t - last) / 1000, .05); last = t; if (fx) { if (fx.update(dt)) done(); else { const k = THREE.MathUtils.smoothstep(fx.at, .3, .75); half = then.from[0] + (then.to[0] - then.from[0]) * k; wide = then.from[1] + (then.to[1] - then.from[1]) * k; aim(); } } else mixer?.update(dt); controls.update(dt); pop += (1 - pop) * (reduced ? 1 : 1 - Math.exp(-9 * dt)); holder.scale.setScalar(pop); renderer.render(scene, camera); };
 
   const load = async name => {
     if (cache.has(name)) return cache.get(name); const g = await loader.loadAsync(`${assets}models/library/${name}.glb`), b = new THREE.Box3().setFromObject(g.scene), s = b.getSize(V()), c = b.getCenter(V()), k = 1 / Math.max(s.x, s.y, s.z); let top = b.max.y;
@@ -40,14 +43,16 @@ export function make(box, assets, say) {
   };
   const shape = (name, form) => { const g = SHAPES[form](), m = new THREE.Mesh(g, material(name, { repeat: 1 })); m.castShadow = m.receiveShadow = true; if (m.material.side !== undefined && form === 'vase') m.material.side = THREE.DoubleSide; g.computeBoundingBox(); const s = g.boundingBox.getSize(V()), root = new THREE.Group(); root.add(m); return { root, half: s.y / 2, wide: Math.hypot(s.x, s.z) / 2.4, clips: [] }; };
 
-  return {
+  return { early: name => load(name).catch(() => {}), 
     pause(p) { renderer.setAnimationLoop(p ? null : frame); last = performance.now(); },
     async show([kind, name], o) {
       const key = kind + name + (kind === 'materials' ? o.shape ?? 'vase' : ''), mine = ++ticket; words = o.words;
       if (light.name !== (o.light ?? 'softbox')) light.set(o.light ?? 'softbox');
       if (key !== now) {
         let g; try { g = kind === 'materials' ? shape(name, o.shape ?? 'vase') : await load(name); } catch (e) { console.error(e); say('This model did not load. Pick it again.'); return; }
-        if (mine !== ticket) return; ray?.(); ray = null; burst?.(0); burst = null; mixer?.stopAllAction(); holder.clear(); holder.add(g.root); now = key; half = g.half; wide = g.wide; pop = reduced ? 1 : .86; controls.autoRotate = !reduced; mixer = new THREE.AnimationMixer(g.root);
+        if (mine !== ticket) return; done(); ray?.(); ray = null; burst?.(0); burst = null; const old = holder.children[0]; holder.scale.setScalar(1);
+        if (o.way && old && now && !reduced && old !== g.root) { try { const from = [half, wide]; holder.updateMatrixWorld(true); const wait = new THREE.Group(); wait.add(g.root); const next = fallApart(old, g.root, { renderer, way: o.way }); await renderer.compileAsync(next.group, camera, scene); if (mine !== ticket) { next.dispose(); return; } fx = next; then = { from, to: [g.half, g.wide] }; scene.add(fx.group); holder.visible = false; } catch (e) { console.warn('fall apart', e); fx = null; holder.visible = true; } }
+        mixer?.stopAllAction(); holder.clear(); holder.add(g.root); now = key; if (!fx) { half = g.half; wide = g.wide; } pop = reduced || fx ? 1 : .86; controls.autoRotate = !reduced; mixer = new THREE.AnimationMixer(g.root);
         clips = g.clips.map((clip, i) => { const a = mixer.clipAction(clip), swing = /open|lift|fold|twist|press|unlock/i.test(clip.name), c = { name: clip.name.replaceAll('_', ' '), on: false, set(on) { c.on = on; a.paused = false; if (swing) { a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; a.timeScale = on ? 1 : -1; a.play(); } else on ? a.reset().play() : a.stop(); } }; if (!reduced && (i === 0 || !swing)) c.set(true); return c; });
       }
       size(); if (o.xray && !ray && kind === 'models') ray = xray(holder); else if (!o.xray && ray) { ray(); ray = null; }

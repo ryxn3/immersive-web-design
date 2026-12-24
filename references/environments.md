@@ -18,7 +18,7 @@ The box needs a height (`min-height: 100svh`). Text inside stays on top.
 | `data-air="off"` | No dust, snow, petals or sparks |
 | `data-still` | No movement at all |
 
-By hand: `const p = await place(element, 'fjord')`, then `p.to('jungle')` travels there and `p.stop()` cleans up. `p.to('jungle', { melt: 1 })` is the big version: the picture drips from the top, breaks into 170,000 particles in its own colours (48,000 on a phone), they stream to the right (`-1`: to the left) and rise to build the next place from the ground up, in about three seconds. Pass `melt` in the options, or write `data-melt`, to make every change melt. Use it for a deliberate step the visitor takes, such as an arrow or a chapter, not for something that repeats by itself. `PLACES.fjord` holds `title`, `group`, `focus` (what stays in view on a phone), `colors` (dark, middle and light, measured from the picture) and `sound` (a loop from `assets/sounds` that fits).
+By hand: `const p = await place(element, 'fjord')`, then `p.to('jungle')` travels there and `p.stop()` cleans up. `p.to('jungle', { apart: 1 })` is the big version: the place cracks, falls apart in 3D chunks that tumble and hit the ground, crumbles into 160,000 particles (50,000 on a phone) that turn once to the right (`-1`: to the left) and settle as the next place, ground first, in about three seconds. Pass `apart` in the options, or write `data-apart`, to make every change do this. Use it for a deliberate step the visitor takes, such as an arrow or a chapter, not for something that repeats by itself. `PLACES.fjord` holds `title`, `group`, `focus` (what stays in view on a phone), `colors` (dark, middle and light, measured from the picture) and `sound` (a loop from `assets/sounds` that fits).
 
 ## Using them well
 

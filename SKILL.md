@@ -25,6 +25,7 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | Several looks to choose from | The same words in 10 directions | `assets/templates/ten-directions.html` |
 | Forms, menus, windows, tables, calendars, messages | 50 parts, no library | `assets/templates/components.html` |
 | A ready 3D object | 74 GLB models, 40 animations | `assets/models/library/`, seen in `assets/templates/model-library.html` |
+| One 3D model breaking into pieces that build the next one | `assets/fall-apart.js` | `references/materials-and-lighting.md`, arrow keys in `assets/templates/playground.html` |
 | Realistic surfaces, studio light, X-ray, exploded view | `assets/materials.js` | `assets/templates/material-studio.html` |
 | Particles without writing a shader | `assets/particles.js`, `data-particles="snow"` | `assets/templates/particle-effects.html` |
 | A moving background | `assets/backgrounds.js`, `data-bg="aurora"` | `assets/templates/backgrounds.html` |

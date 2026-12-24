@@ -46,3 +46,33 @@ const ex = explode(model, { amount: .4, axis: 'y' }); ex(progress);   // 0 to 1,
 ## One object, one colour, one light
 
 The quickest strong opening: a single object, large, on a ground in one colour, with one light from the side and the name of the thing in huge letters **behind** it. The overlap gives depth before anything moves. `assets/templates/poster-heroes.html` does this with the models from the library. Use the strong colour twice at most, for example on the object and on the button.
+
+## One model falls apart and becomes the next
+
+`assets/fall-apart.js` changes one GLB into another the way a visitor remembers: the old model cracks into some 150 pieces of its real surface, they drop, tumble and bounce on the floor, crumble into particles in the colours of the model, and the particles whirl up and settle as the new model, from the bottom to the top.
+
+```js
+import { fallApart } from './fall-apart.js';
+
+let fx = null;
+async function swap(oldModel, newModel, way = 1) {      // both already placed where they belong
+  const next = fallApart(oldModel, newModel, { renderer, way });
+  await renderer.compileAsync(next.group, camera, scene); // no pause at the first frame
+  scene.remove(oldModel); scene.add(next.group); fx = next;
+}
+// in the frame loop, dt in seconds
+if (fx?.update(dt)) { scene.remove(fx.group); fx.dispose(); scene.add(newModel); fx = null; }
+```
+
+| Option | Normal | What it does |
+| --- | --- | --- |
+| `time` | 3.4 | length in seconds; under 2.5 the fall is hard to follow |
+| `pieces` | 150 | 60 looks like thick china, 300 like thin glass |
+| `particles` | 60000, phone 20000 | particles between the two models |
+| `way` | 1 | direction of the whirl; use -1 for the back arrow |
+| `floor` | 0 | height of the ground the pieces land on |
+
+- Load the next model before the visitor asks for it, or they wait for the download first.
+- Use it for a step the visitor takes themselves: next product, next chapter. Three seconds are too long for something that happens by itself or many times.
+- Skip it when `prefers-reduced-motion` is set and show the new model at once.
+- The camera should ease from the old model's distance to the new one's while the particles are in the air (between a third and three quarters of the time, `fx.at` tells you where it is).
