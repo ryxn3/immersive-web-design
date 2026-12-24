@@ -32,6 +32,7 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | Colours that match | 80 checked palettes | `assets/palettes.json`, `assets/templates/color-palettes.html` |
 | Typefaces that match | 50 pairings, each with a palette and sizes | `assets/font-pairings.json`, `assets/templates/font-pairings.html` |
 | A repeating pattern: tiles, cloth, stripes, little pictures | `assets/patterns.js`, `data-pattern="azulejo"` | `assets/templates/patterns.html`, `references/patterns.md` |
+| A whole website as an example of a strong idea | six complete sites in `assets/sites/` | `references/example-sites.md` |
 | Icons that move, loading animations, menu and play buttons that change | `assets/icons.js`, `data-icon="bell"` | `assets/templates/icons.html`, `references/icons.md` |
 | One picture turning into the next: burning, ink, glass, page | `assets/transitions.js`, `data-transition="ink"` | `assets/templates/transitions.html`, `references/transitions.md` |
 | Moving from page to page | `assets/page-transitions.css`, `data-page="cover"` | `references/transitions.md` |
@@ -73,6 +74,7 @@ Read only what the task needs.
 - `references/color-palettes.md`: choosing and using the 80 palettes, and why colours match.
 - `references/font-pairings.md`: the 50 pairings by subject, how to pair and how to load fonts quickly.
 - `references/patterns.md`: the 75 patterns, colours, size, where they belong.
+- `references/example-sites.md`: the example websites and a way to find an idea that only fits this one business. Read it before starting a whole site.
 - `references/icons.md`: the 471 icons, two-state buttons, loading animations, two-tone look, when an icon helps.
 - `references/transitions.md`: changing pictures and pages, which one for which subject.
 - `references/surfaces.md`: the 132 surfaces, which fits which subject, text on top, and how to add one.
