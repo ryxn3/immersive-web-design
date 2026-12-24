@@ -49,7 +49,7 @@ The quickest strong opening: a single object, large, on a ground in one colour, 
 
 ## One model falls apart and becomes the next
 
-`assets/fall-apart.js` changes one GLB into another the way a visitor remembers: the old model cracks into some 150 pieces of its real surface, they drop, tumble and bounce on the floor, crumble into particles in the colours of the model, and the particles whirl up and settle as the new model, from the bottom to the top.
+`assets/fall-apart.js` changes one GLB into another the way a visitor remembers: the old model cracks into some 150 pieces of its real surface, they drop and bounce, burst, blow away, float up, get sucked in or are wrung round (a different way each time), crumble into particles in the colours of the model, and the particles whirl up and settle as the new model.
 
 ```js
 import { fallApart } from './fall-apart.js';
@@ -67,7 +67,8 @@ if (fx?.update(dt)) { scene.remove(fx.group); fx.dispose(); scene.add(newModel);
 | Option | Normal | What it does |
 | --- | --- | --- |
 | `time` | 3.4 | length in seconds; under 2.5 the fall is hard to follow |
-| `pieces` | 150 | 60 looks like thick china, 300 like thin glass |
+| `how` | random | `drop`, `burst`, `wind`, `lift`, `hole` or `twist`; left out, it breaks differently every time |
+| `pieces` | 70 to 300 | 70 looks like thick china, 300 like thin glass |
 | `particles` | 60000, phone 20000 | particles between the two models |
 | `way` | 1 | direction of the whirl; use -1 for the back arrow |
 | `floor` | 0 | height of the ground the pieces land on |

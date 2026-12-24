@@ -6,16 +6,45 @@ Things outside this skill, mostly collected from kenisbuilding.com/resources (re
 
 | Source | Good for | Licence notes |
 |---|---|---|
-| React Bits, reactbits.dev | Animated text, backgrounds, 3D galleries, tilt cards | Custom licence, read it first |
+| React Bits, [reactbits.dev](https://reactbits.dev) | Animated text, backgrounds, 3D galleries, tilt cards | MIT plus Commons Clause: fine in a site, not for reselling the components |
 | Motion Primitives, motion-primitives.com | Clean motion components for React | MIT |
-| KokonutUI, kokonutui.com | Cards, buttons, AI-style inputs | MIT |
-| Watermelon UI, ui.watermelon.sh | Landing page sections | Check on the site |
+| KokonutUI, [kokonutui.com](https://kokonutui.com) | Cards, buttons, AI-style inputs | MIT, with a paid Pro part |
+| Watermelon UI, [ui.watermelon.sh](https://ui.watermelon.sh) | Landing page sections | MIT |
 | Shaders, github.com/shader-effects-inc/shaders | 200+ WebGPU effects for React, Vue, Svelte and others (npm `shaders` 5.2.0) | MIT |
 | ThreeUI, github.com/MengTo/threeui | 50 three.js pieces made by its community | MIT |
 | Canvas UI, github.com/DavidHDev/canvas-ui | 38 canvas components, by the maker of React Bits | MIT plus Commons Clause: fine in a site, not for reselling the components |
 | Bklit UI, ui.bklit.com | Interactive charts | Check on the site |
 
 Restyle whatever you copy to the page's own type, colour and radius. Collections look like collections when several are used unchanged.
+
+## Five that cover most of a site
+
+Good first stops when a page needs more than this skill has ready. The first three are for React with Tailwind and shadcn; the last two work on any page. Install commands checked 2026-12-24.
+
+| Site | Go there for | Add one piece |
+|---|---|---|
+| [React Bits](https://reactbits.dev) | Text that splits and shuffles, pixel and shader backgrounds, tilting cards, 3D galleries | `npx shadcn@latest add @react-bits/SplitText-TS-TW` (the ending picks JS or TS, CSS or TW) |
+| [Watermelon UI](https://ui.watermelon.sh) | Calm, finished landing page sections and cards | `npx shadcn@latest add https://registry.watermelon.sh/r/card-split-accordian.json` |
+| [KokonutUI](https://kokonutui.com) | Buttons, cards, and chat and AI inputs | `npx shadcn@latest add kokonut-labs/kokonutui/ai-tool-approval` |
+| [Apache ECharts](https://echarts.apache.org) | Any chart, from bars to maps and 3D globes | `npm i echarts`, or the script tag under Charts below |
+| [Anime.js](https://animejs.com) | Moving anything: timelines, drawn lines, staggered lists, scroll | `npm i animejs`, or the example below |
+
+All three component sites also offer an MCP server, which lets an agent search and install pieces itself. That changes the user's setup, so ask before adding one.
+
+Anime.js 5 without a build step. The words of version 3 (`anime({ targets })`) no longer work:
+
+```html
+<script type="module">
+  import { animate, stagger, svg, onScroll } from 'https://cdn.jsdelivr.net/npm/animejs@5.1.0/+esm';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animate('.card', { translateY: [40, 0], opacity: [0, 1], delay: stagger(80), duration: 700, ease: 'outExpo' });
+    animate(svg.createDrawable('.route'), { draw: ['0 0', '0 1'], duration: 900, ease: 'inOutQuad' });   // a line that draws itself
+    animate('.train', { x: 600, autoplay: onScroll({ sync: true }) });                                    // moves with scrolling
+  }
+</script>
+```
+
+Take one or two pieces per page, not ten. A page made only of borrowed parts looks like the next page made of the same parts.
 
 ## Charts
 
