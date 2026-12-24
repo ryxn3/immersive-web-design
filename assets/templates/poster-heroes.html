@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten poster openings</title>
+<meta name="description" content="One object, one colour, one light: ten first screens with a 3D model standing in front of its own name.">
+<!--
+  TEMPLATE: ten openings that work like posters. The big word lies behind the 3D object, the small text in front of it.
+  Keep ONE <section>, change the word, colours, model and light, delete the others.
+    data-model   any name from ../models/library/ or the address of your own .glb        data-light  softbox, rim, window, neon, sunset, overcast
+    data-size    height of the object, 1 = 60 % of the screen    data-x, data-y  place, -1 to 1    data-turn  start angle in degrees    data-tilt  lean
+  The page needs a small server (node scripts/serve.mjs), opened as a file it loads the models from the internet.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Big+Shoulders:wght@400..900&family=Familjen+Grotesk:wght@400..700&family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Instrument+Serif:ital@0;1&family=Rubik+Mono+One&family=Unbounded:wght@300..900&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0 } html { scroll-snap-type:y mandatory; scrollbar-width:none } body { font:450 clamp(1.05rem,1.25vw,1.3rem)/1.45 "Familjen Grotesk",system-ui,sans-serif }
+  #view { position:fixed; inset:0; width:100%; height:100svh; z-index:1; pointer-events:none }
+  section { position:relative; height:100svh; scroll-snap-align:start; overflow:hidden; color:var(--ink); background:var(--ground); container-type:size }
+  .word { position:absolute; left:0; right:0; text-align:center; line-height:.78; white-space:nowrap; user-select:none } .front { position:absolute; z-index:2; max-width:21rem } .front p { text-wrap:pretty } .front a { display:inline-flex; align-items:center; min-height:52px; margin-top:1.1rem; padding:0 1.5rem; background:var(--ink); color:var(--ground); text-decoration:none; font-weight:700; transition:translate .2s } .front a:hover { translate:0 -3px } .front a:active { translate:0 0 } :focus-visible { outline:3px solid currentColor; outline-offset:4px }
+  .bl { left:5cqw; bottom:6cqh } .br { right:5cqw; bottom:6cqh } .tl { left:5cqw; top:6cqh } .tr { right:5cqw; top:6cqh }
+  #p1 { --ground:#d63a24; --ink:#2a0704 } #p1 .word { font:900 47cqw/.7 "Anybody"; font-stretch:60%; top:50%; translate:0 -50%; letter-spacing:-.05em; color:#2a0704 }
+  #p2 { --ground:#c9bca6; --ink:#2b241b } #p2 .word { font:400 31cqw/.8 "Instrument Serif"; top:4cqh; letter-spacing:-.05em; color:#2b241b; opacity:.86 }
+  #p3 { --ground:#f3b81f; --ink:#1b1503 } #p3 .word { font:900 41cqw/.75 "Big Shoulders"; top:50%; translate:0 -50%; letter-spacing:-.035em; text-transform:uppercase }
+  #p4 { --ground:#0b0d12; --ink:#e9e4d8 } #p4 .word { font:300 21cqw/1 "Unbounded"; top:14cqh; letter-spacing:-.08em; color:#d8452f } #p4 .front a { background:#d8452f; color:#160503 }
+  #p5 { --ground:#1f5b45; --ink:#f0f5dc } #p5 .word { font:600 40cqw/.7 "Fraunces"; font-variation-settings:"SOFT" 100; bottom:3cqh; letter-spacing:-.06em; color:#a8d46a }
+  #p6 { --ground:#b9b7b1; --ink:#141414 } #p6 .word { font:400 19.5cqw/.86 "Rubik Mono One"; top:7cqh; letter-spacing:-.07em; color:#e4401f; mix-blend-mode:multiply }
+  #p7 { --ground:#2a3fe0; --ink:#fff } #p7 .word { font:800 30cqw/.8 "Anybody"; font-stretch:130%; top:50%; translate:0 -52%; letter-spacing:-.09em; color:#c7d0ff } #p7 .front a { background:#fff; color:#17249c }
+  #p8 { --ground:#e9d9d2; --ink:#4b1322 } #p8 .word { font:italic 400 38cqw/.8 "Instrument Serif"; top:50%; translate:0 -56%; letter-spacing:-.06em; color:#a3223f } #p8 .front a { background:#a3223f; color:#fff }
+  #p9 { --ground:#6b452c; --ink:#fff3df } #p9 .word { font:400 22.5cqw/.8 "Young Serif"; top:8cqh; letter-spacing:-.055em; color:#ffe3b5 } #p9 .front a { background:#ffe3b5; color:#2a170d }
+  #p10 { --ground:#101f38; --ink:#f3ead4 } #p10 .word { font:900 31cqw/.78 "Big Shoulders"; top:6cqh; letter-spacing:-.03em; text-transform:uppercase; color:#f3ead4 }
+  @media (max-aspect-ratio:4/5) { .word { top:9cqh!important; bottom:auto!important; translate:0 0!important; white-space:normal } #p1 .word { font-size:58cqw } #p2 .word,#p9 .word { font-size:36cqw } #p3 .word,#p10 .word { font-size:58cqw } #p4 .word { font-size:23cqw } #p5 .word,#p8 .word { font-size:44cqw } #p6 .word { font-size:21cqw } #p7 .word { font-size:36cqw } .front { left:6cqw!important; right:6cqw!important; top:auto!important; bottom:5cqh!important; max-width:none } }
+  .plain #view { display:none } .plain .front { background:var(--ground); padding:.5rem }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }
+</script>
+<script src="../surfaces.js"></script>
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<main>
+<section id="p1" data-model="headphones" data-light="softbox" data-size="1.25" data-turn="-32"><h1 class="word">hush</h1><div class="front bl"><p>Closed headphones with wool pads. They turn a train into a library.</p><a href="#p2">Try a pair</a></div></section>
+<section id="p2" data-surface="limewash" data-cast="window" data-model="moka" data-light="window" data-size="1.05" data-y="-.22" data-turn="35"><h2 class="word">Slowly</h2><div class="front br"><p>Four minutes on a small flame. That is the whole recipe.</p><a href="#p3">Read about the pot</a></div></section>
+<section id="p3" data-model="skateboard" data-light="softbox" data-size="1.15" data-turn="64" data-tilt="38"><h2 class="word">Push</h2><div class="front tr"><p>Seven layers of maple, pressed and cut in our own yard.</p><a href="#p4">Build a board</a></div></section>
+<section id="p4" data-model="record_player" data-light="rim" data-size=".95" data-y="-.16" data-turn="-28" data-tilt="22"><h2 class="word">side b</h2><div class="front bl"><p>Second-hand turntables, cleaned, repaired and ready to play tonight.</p><a href="#p5">See what is in</a></div></section>
+<section id="p5" data-model="monstera" data-light="window" data-size="1.35" data-y=".02" data-turn="20"><h2 class="word">grow</h2><div class="front tl"><p>It wants a bright corner and to be forgotten for a week.</p><a href="#p6">Find one for your flat</a></div></section>
+<section id="p6" data-surface="castconcrete" data-cast="leaves" data-model="speaker" data-light="overcast" data-size="1.12" data-y="-.14" data-turn="-24"><h2 class="word">loud</h2><div class="front bl"><p>A concert speaker that fits through the door of a normal house.</p><a href="#p7">Hear it</a></div></section>
+<section id="p7" data-model="robot" data-light="softbox" data-size="1.3" data-turn="-18"><h2 class="word">hello</h2><div class="front br"><p>A workshop for children aged eight and up. They build it, and they take it home.</p><a href="#p8">Pick a Saturday</a></div></section>
+<section id="p8" data-model="perfume" data-light="window" data-size="1.05" data-turn="-26"><h2 class="word">Quince</h2><div class="front tl"><p>Fruit, smoke and a little rain. Fifty millilitres, mixed by hand.</p><a href="#p9">Order a sample</a></div></section>
+<section id="p9" data-surface="walnut" data-cast="blinds" data-model="typewriter" data-light="sunset" data-size=".82" data-y="-.3" data-turn="-24" data-tilt="16"><h2 class="word">Dear you</h2><div class="front bl"><p>One evening, twelve typewriters, and nobody checks a phone.</p><a href="#p10">Come and write</a></div></section>
+<section id="p10" data-surface="starrynight" data-model="telescope" data-light="rim" data-size="1.3" data-y="-.1" data-turn="38"><h2 class="word">Look up</h2><div class="front br"><p>The dome opens on every clear Friday. Dress warmly.</p><a href="#p1">Back to the first</a></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+const FILE = location.protocol === 'file:', BASE = FILE ? 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/' : '../';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, canvas = document.querySelector('#view'), posters = [...document.querySelectorAll('section')];
+let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { document.body.classList.add('plain'); }
+if (renderer) {
+  const { studio } = await import(BASE + 'materials.js'); renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.15; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.autoClear = false;
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), camera = new THREE.PerspectiveCamera(26, 1, .1, 60), rooms = new Map(), mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  // one scene per kind of light, shared by the posters that use it
+  const stand = d => { const scene = new THREE.Scene(); const light = studio(renderer, scene, d.light, { background: false }); light.key.castShadow = false; return { scene, light }; };
+  const set = posters.map(el => ({ el, d: el.dataset, state: 0 }));
+  async function load(p) { if (p.state) return; p.state = 1; const { d } = p; try { const g = await loader.loadAsync(/\.glb/.test(d.model) ? d.model : `${BASE}models/library/${d.model}.glb`), o = g.scene, box = new THREE.Box3().setFromObject(o), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3()); o.position.sub(mid); const turn = new THREE.Group(), lean = new THREE.Group(); turn.add(o); lean.add(turn); p.lean = lean; p.turn = turn; p.long = Math.max(size.y, Math.hypot(size.x, size.z) * .72); p.wide = Math.hypot(size.x, size.z); const r = stand(d); p.scene = r.scene; p.scene.add(lean); if (g.animations.length && !calm) { p.mix = new THREE.AnimationMixer(o); g.animations.slice(0, 1).forEach(c => p.mix.clipAction(c).play()); } p.born = performance.now(); p.state = 2; } catch (e) { p.state = 3; console.warn('Model did not load:', d.model, e.message); } }
+  const fit = () => { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); camera.aspect = canvas.clientWidth / canvas.clientHeight; camera.position.set(0, 0, 10); camera.updateProjectionMatrix(); }; fit(); addEventListener('resize', fit);
+  addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; });
+  const clock = new THREE.Timer(); const H = 2 * 10 * Math.tan(13 * Math.PI / 180);
+  renderer.setAnimationLoop(t => { clock.update(t); const dt = Math.min(clock.getDelta(), .05); mouse.x += (mouse.tx - mouse.x) * .06; mouse.y += (mouse.ty - mouse.y) * .06; renderer.clear(); const vh = canvas.clientHeight, tall = camera.aspect < .8;
+    for (const p of set) { const r = p.el.getBoundingClientRect(), at = r.top / vh; if (Math.abs(at) < 1.6) load(p); if (p.state !== 2 || Math.abs(at) >= 1) continue; const d = p.d, W = H * camera.aspect, k = Math.min(+d.size * .6 * H / p.long, W * .86 / p.wide), age = calm ? 1 : Math.min((performance.now() - p.born) / 900, 1), e = 1 - (1 - age) ** 4;
+      p.lean.scale.setScalar(k * (.8 + .2 * e)); p.lean.position.set(+(d.x ?? 0) * W / 2, tall ? .02 * H : +(d.y ?? 0) * H / 2, 0); p.lean.rotation.x = (+(d.tilt ?? 8)) * Math.PI / 180 + mouse.y * .3; p.turn.rotation.y = (+(d.turn ?? 0)) * Math.PI / 180 + mouse.x * .7 + at * (calm ? 0 : 1.6) + (1 - e) * -.8; p.mix?.update(dt);
+      const h = canvas.height, w = canvas.width, y0 = Math.max(0, Math.round((1 - at - 1) * h)), y1 = Math.min(h, Math.round((1 - at) * h)); const q = renderer.getPixelRatio(); renderer.setScissorTest(true); renderer.setScissor(0, y0 / q, w / q, (y1 - y0) / q); renderer.setViewport(0, -at * h / q, w / q, h / q); renderer.render(p.scene, camera); }
+    renderer.setScissorTest(false); });
+}
+</script>
+</body>
+</html>

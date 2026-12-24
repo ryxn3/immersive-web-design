@@ -21,6 +21,8 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | They want | Use | Start from |
 |---|---|---|
 | A normal page quickly: opening, prices, menu, booking, footer | 26 sections that take any palette | `assets/templates/sections.html`, `references/page-recipes.md` |
+| A strong first screen: one object in front of its own name | 10 poster openings with 3D models | `assets/templates/poster-heroes.html` |
+| Several looks to choose from | The same words in 10 directions | `assets/templates/ten-directions.html` |
 | Forms, menus, windows, tables, calendars, messages | 50 parts, no library | `assets/templates/components.html` |
 | A ready 3D object | 74 GLB models, 40 animations | `assets/models/library/`, seen in `assets/templates/model-library.html` |
 | Realistic surfaces, studio light, X-ray, exploded view | `assets/materials.js` | `assets/templates/material-studio.html` |
