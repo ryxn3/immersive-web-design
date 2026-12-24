@@ -100,7 +100,7 @@ Read only what the task needs.
 ## Scripts
 
 - `node scripts/check-design.mjs <file or address>`: opens the page at two sizes and reports mistakes and generic looks. `--save DESIGN.md` writes the page's style to a file, `--like <address>` compares two pages, `--shots folder` saves pictures. Needs Node 22 and Chrome or Edge.
-- `python play.py`: opens the playground with the whole library in the user's browser: mix backgrounds, particles, models, text, fonts, colours and sounds, search, sliders, copy code. Offer it when someone wants to look around or cannot decide. Needs only Python; `--phone` for other devices, `--port`, `--no-open`.
+- `python play.py`: opens the whole library in the user's browser: search, look at anything large, change it, copy the code, and an optional stage to mix backgrounds, particles, models, text, fonts, colours and sounds. Offer it when someone wants to look around or cannot decide. Needs only Python; `--phone` for other devices, `--port`, `--no-open`.
 - `node scripts/serve.mjs [folder] [port]`: tiny local server. Needed once a page loads its own `.glb`, texture or JS module, because browsers block those on `file://`.
 - `blender -b file.blend -P scripts/blender_bake.py -- --objects A,B --out x.glb`: turns Blender materials into a web-ready model.
 - `blender -b file.blend -P scripts/blender_depth_photo.py -- --name x --out folder`: renders a place and its depth map for `landscapes.html`.

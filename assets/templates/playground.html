@@ -73,12 +73,23 @@
   .set { margin-top:.75rem; min-height:2.375rem; gap:.5rem 1.25rem }
   .set label { display:flex; align-items:center; gap:.5rem; color:var(--soft) } .set input[type=range] { width:7.5rem; accent-color:var(--ink) } .set input[type=text] { width:15rem; padding:.4rem .6rem; border:1px solid #858a90; border-radius:6px; color:var(--ink); background:#fff } .set select { padding:.4rem; border:1px solid #858a90; border-radius:6px; background:#fff; color:var(--ink) } .set input[type=checkbox] { width:1.1rem; height:1.1rem; accent-color:var(--ink) }
 
+  /* the library fills the page. .on = with the stage beside it, .one = a single thing, large */
+  .find { display:flex; gap:.5rem } .find input { flex:1; min-width:0 }
+  body:not(.on) .items { grid-column:2 / -1; grid-row:1 / -1 } body:not(.on):not(.one) :is(#stage, .desk) { display:none }
+  body:not(.on) .find { padding:.75rem 1.25rem } body:not(.on) .find input { max-width:34rem; margin-right:auto } body:not(.on) .list { padding:.25rem 1.25rem 3rem }
+  body:not(.on) .grid { grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr)); gap:1.25rem 1rem } body:not(.on) .grid.small { grid-template-columns:repeat(auto-fill,minmax(4.75rem,1fr)); gap:.25rem } body:not(.on) .small .it { font-size:2rem } body:not(.on) .grid.rows { grid-template-columns:repeat(auto-fill,minmax(19rem,1fr)); gap:.25rem 1rem }
+  body:not(.on) .it > span:last-child { font-size:.9375rem; padding-top:.4rem } body:not(.on) .rows .it { padding:.7rem .8rem } body:not(.on) .rows .it b { font-size:1.75rem } body:not(.on) .rows .it > span:last-child { padding:0 }
+  body:not(.on) .list h2 { font-size:1.125rem; padding-top:1.25rem }
+  .one .items { display:none } .one #stage, .one .desk { grid-column:2 / -1 } .one :is(#mix, #clear, .chip button + button) { display:none } .one .chip { border:0; background:none; font-weight:700; font-size:1.125rem } .one .chip:has([aria-expanded=true]) { box-shadow:none } .one .chip button { padding-left:0; pointer-events:none } body:not(.one) :is(#back, #prev, #next) { display:none }
+  .it .pic canvas { border-radius:6px } #say { position:fixed; bottom:1.25rem; top:auto; z-index:30 }
   @media (max-width:60rem) { body { grid-template-columns:9.5rem 13rem minmax(0,1fr) } .grid { grid-template-columns:1fr } .grid.small { grid-template-columns:repeat(3,1fr) } }
   @media (max-width:47rem) {
     body { grid-template:42dvh auto auto minmax(0,1fr) / minmax(0,1fr); grid-template-areas:"stage" "desk" "parts" "items" }
     .parts { display:flex; border:0; border-block:1px solid var(--line); padding:.35rem .5rem; overflow:auto hidden } .parts button { width:auto; white-space:nowrap; min-height:2.75rem; align-items:center }
     .items { border:0 } .grid { grid-template-columns:1fr 1fr 1fr } .grid.small { grid-template-columns:repeat(6,1fr) }
     .desk { padding:.5rem } .desk .row:first-child { flex-wrap:wrap; overflow:hidden } .desk .layers { flex:0 0 100% !important; flex-wrap:nowrap !important; overflow:auto hidden !important } #full { display:none } .desk .row { flex-wrap:nowrap; overflow:auto hidden; scrollbar-width:none } .desk .row > * { flex:none } .layers { flex:none } .set { margin-top:.5rem }
+    body:not(.on) .items { grid-row:auto; grid-column:1 } body:not(.on):not(.one) { grid-template:auto minmax(0,1fr) / minmax(0,1fr); grid-template-areas:'parts' 'items' } body.one { grid-template:auto minmax(0,1fr) auto / minmax(0,1fr); grid-template-areas:'parts' 'stage' 'desk' } .one #stage, .one .desk { grid-column:1 }
+    body:not(.on) .find { padding:.5rem .75rem } body:not(.on) .list { padding:.25rem .75rem 2rem } body:not(.on) .grid { grid-template-columns:1fr 1fr; gap:.75rem .625rem } body:not(.on) .grid.small { grid-template-columns:repeat(5,1fr) } body:not(.on) .grid.rows { grid-template-columns:1fr }
     .find { padding:.5rem .75rem } .btn, .chip button { min-height:2.75rem }
   }
 </style>
@@ -87,7 +98,7 @@
 <body>
 <nav class="parts" aria-label="Parts of the library"></nav>
 <section class="items" aria-label="Pick something">
-  <div class="find"><input type="search" placeholder="Search everything" aria-label="Search everything"></div>
+  <div class="find"><input type="search" placeholder="Search everything" aria-label="Search everything"><button class="btn" id="show" aria-pressed="false">Show preview</button></div>
   <div class="list"></div>
 </section>
 <main id="stage">
@@ -95,14 +106,14 @@
   <div id="three"></div>
   <div id="fx" aria-hidden="true"></div>
   <div class="words"><span id="sign"></span><h1></h1><p></p></div>
-  <div id="page" hidden><div><strong></strong><a class="btn" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Open in its own tab</a><button class="btn main">Back to the stage</button></div><iframe title="Example page"></iframe></div>
-  <div id="say" role="status" hidden></div>
+  <div id="page" hidden><div><strong></strong><a class="btn" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Open in its own tab</a><button class="btn main">Close this page</button></div><iframe title="Example page"></iframe></div>
 </main>
 <section class="desk" aria-label="What is on the stage">
-  <div class="row"><div class="row layers"></div><button class="btn main" id="mix">Surprise me</button><button class="btn" id="copy">Copy code</button><button class="btn" id="full">Full screen</button><button class="btn" id="clear">Start over</button></div>
+  <div class="row"><button class="btn main" id="back">Back to the library</button><div class="row layers"></div><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><button class="btn main" id="mix">Surprise me</button><button class="btn" id="copy">Copy code</button><button class="btn" id="full">Full screen</button><button class="btn" id="clear">Start over</button></div>
   <div class="row set"></div>
 </section>
 
+<div id="say" role="status" hidden></div>
 <script src="../backgrounds.js"></script><script src="../particles.js"></script><script src="../patterns.js"></script><script src="../surfaces.js"></script><script src="../transitions.js"></script><script src="../text-effects.js"></script><script src="../icons.js"></script><script src="../palettes.js"></script><script src="../sounds.js"></script>
 <script type="module">
 import { place, PLACES } from '../environments.js';
@@ -149,6 +160,8 @@ const blend = (a, b, t) => { const p = h => h.match(/[\da-f]{2}/gi).map(x => par
 const say = t => { const s = $('#say'); s.textContent = t; s.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => s.hidden = true, 2600); };
 const freeGL = c => { try { c?.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); } catch {} };
 
+let stageOn = false, one = null; try { stageOn = localStorage.getItem('playground-preview') === 'on'; } catch {}
+if (own) stageOn = true;
 let turn = 0;
 const DRAW = {
   async ground() {
@@ -161,7 +174,7 @@ const DRAW = {
       else if (kind === 'patterns') { if (opt('drift', false)) d.dataset.move = '24 12'; Patterns.put(d, id, { colors: p ? [p[0], p[2] ?? p[1], p[3] ?? p[1], p[4] ?? p[2] ?? p[1]] : undefined, size: Patterns.info[id].size * opt('size', 1), angle: opt('angle', 0) }); }
       else if (kind === 'moving') api = Backgrounds.play(d, id, { colors: p ? four(p) : undefined, speed: opt('bspeed', 1), scale: opt('bscale', 1) });
       else if (kind === 'pictures') { const pool = Object.keys(PLACES).filter((_, i) => i % 7 === 2).slice(0, 6); d.dataset.time = opt('time', 1.2); d.innerHTML = pool.map(n => `<img src="${A}environments/${n}-small.webp" alt="${PLACES[n].title}" style="width:100%;height:100%;object-fit:cover">`).join(''); api = Transitions.put(d, id); if (!reduced) setTimeout(() => mine === turn && api?.next?.(), 700); }
-      else d.style.background = p?.[0] ?? '#e9ebed';
+      else d.style.background = p?.[0] ?? S.plain ?? '#e9ebed';
     } catch (e) { console.error(e); say('That one did not start in this browser.'); }
     if (mine !== turn) { api?.stop?.(); d.querySelectorAll('canvas').forEach(freeGL); d.remove(); return; }
     old?.api?.stop?.(); [...box.children].forEach(x => { if (x !== d) { if (['places', 'moving', 'pictures'].includes(old?.kind)) x.querySelectorAll('canvas').forEach(freeGL); x.remove(); } });
@@ -179,9 +192,9 @@ const DRAW = {
   words() {
     const w = $('.words'), h = $('.words h1'), f = fonts.find(x => x.name === S.font), p = pal(), k = S.ground?.[0], fresh = el('h1');
     if (f) { link(f.head, f.headWeight); link(f.text, f.textWeight); w.style.setProperty('--head', `"${f.head}"`); w.style.setProperty('--hw', f.headWeight); w.style.setProperty('--tr', f.tracking + 'em'); w.style.setProperty('--body', `"${f.text}"`); }
-    fresh.textContent = S.head; h.replaceWith(fresh); $('.words p').textContent = S.line; w.hidden = !S.head && !S.line && !S.icon;
+    fresh.textContent = S.head; h.replaceWith(fresh); $('.words p').textContent = S.line; w.hidden = !S.head && !S.line && !S.icon; if (!$('#stage').clientWidth) return;
     const longest = Math.max(4, ...S.head.split(' ').map(x => x.length)); w.style.setProperty('--fs', `min(${Math.min(9, (S.model ? 78 : 125) / longest, 150 / Math.sqrt(S.head.length * 12))}cqw, 19cqh)`); w.style.setProperty('--big', opt('big', 1));
-    const main = k === 'surfaces' ? (p?.[0] ?? Surfaces.info[S.ground[1]].colors[0]) : k === 'patterns' ? (p?.[0] ?? Patterns.info[S.ground[1]].colors[0]) : k === 'moving' ? (p ? four(p)[1] : Backgrounds.colors[S.ground[1]]?.[1] ?? '#223344') : k ? '#22282e' : p?.[0] ?? '#e9ebed';
+    const main = k === 'surfaces' ? (p?.[0] ?? Surfaces.info[S.ground[1]].colors[0]) : k === 'patterns' ? (p?.[0] ?? Patterns.info[S.ground[1]].colors[0]) : k === 'moving' ? (p ? four(p)[1] : Backgrounds.colors[S.ground[1]]?.[1] ?? '#223344') : k ? '#22282e' : p?.[0] ?? S.plain ?? '#e9ebed';
     const auto = p && ['patterns', undefined].includes(k) ? p[1] : lum(main) > .2 ? '#17181a' : '#ffffff', flip = opt('flip', false), c = flip ? (lum(auto) > .4 ? '#17181a' : '#ffffff') : auto;
     w.style.setProperty('--c', c); w.style.setProperty('--card', flip ? (lum(c) > .4 ? '#17181a' : '#ffffff') : main); w.classList.toggle('card', k === 'patterns'); w.classList.toggle('shade', lum(c) > .4 && ['places', 'pictures', 'moving', 'surfaces'].includes(k)); w.classList.toggle('half', !!S.model);
     if (S.text && S.head) { if (S.text === 'strike-replace') fresh.dataset.to = 'Better'; if (S.text === 'rotating-word') fresh.dataset.words = 'faster|stranger|kinder'; document.fonts.load(`${f?.headWeight ?? 700} 40px "${f?.head}"`).catch(() => {}).finally(() => { if (fresh.isConnected) try { TextFX.play(fresh, S.text); fit(); } catch (e) { console.error(e); } }); }
@@ -230,7 +243,8 @@ function settings() {
 }
 const noise = () => { live.loop?.stop(); live.loop = null; const s = sounds.find(x => x.name === S.sound); if (!s) return; if (s.loop) { live.loop = Sounds.loop(s.name); settings(); } else Sounds.play(s.name); };
 async function draw(which = ['ground', 'fx', 'model', 'words'], quiet = false) {
-  history.replaceState(null, '', '#' + new URLSearchParams({ s: JSON.stringify(S) })); if (!quiet) { layers(); settings(); marks(); } else layers();
+  if (!stageOn && !one) { layers(); marks(); return; }
+  history.replaceState(null, '', '#' + (one ? one.k + '/' + encodeURIComponent(one.i.id) : new URLSearchParams({ s: JSON.stringify(S) }))); if (!quiet) { layers(); settings(); marks(); } else layers();
   await Promise.all(which.map(k => DRAW[k]?.()));
 }
 
@@ -247,6 +261,7 @@ function list() {
   box.replaceChildren(...out); if (globalThis.Icons) Icons.scan(box);
 }
 function take(k, i) {
+  if (!stageOn) return solo(k, i);
   if (i.url) return showPage(i); $('#page').hidden || closePage(); const l = PARTS[k].layer; open = l;
   if (l === 'ground' || l === 'fx' || l === 'model') { if (l === 'ground') for (const o of ['scale', 'calm', 'size', 'angle']) delete S.o[o]; S[l] = [k, i.id]; } else S[l] = i.id;
   if (l === 'font' && !own) { const f = fonts.find(x => x.name === i.id); if (f.sample) { S.head = f.sample[0]; S.line = f.sample[1]; } }
@@ -254,10 +269,34 @@ function take(k, i) {
   if (l === 'sound') { draw([]); noise(); return; }
   draw({ ground: ['ground', 'words'], fx: ['fx'], model: ['model', 'words'], text: ['words'], font: ['words'], icon: ['words'], palette: S.ground?.[0] === 'places' || S.ground?.[0] === 'pictures' ? ['fx', 'words'] : ['ground', 'fx', 'words'] }[l]);
 }
+// one thing alone and large, straight from the library
+const EMPTY = { ground: null, fx: null, model: null, text: null, font: null, palette: null, icon: null, sound: null, head: '', line: '', o: {} };
+let mixed = S, at = 0;
+function solo(k, i) {
+  if (k === 'sounds') { S = { ...EMPTY, sound: i.id }; marks(); noise(); return; }
+  if (k === 'icons') { const b = document.querySelector(`.it[data-part=icons][data-id="${i.id}"] [data-icon]`); if (b) Icons.play(b); clip(`<i data-icon="${i.id}"></i>`).then(ok => ok && say(`${i.title}: the code is copied`)); return; }
+  if (!one) at = $('.list').scrollTop; one = { k, i: PARTS[k].all.find(x => x.id === i.id) ?? i }; document.body.classList.add('one'); const l = PARTS[k].layer; open = l; own = false;
+  if (!$('#page').hidden) { $('#page').hidden = true; $('#page iframe').src = 'about:blank'; }
+  if (i.url) { S = { ...EMPTY }; layers(); $('.set').replaceChildren(el('span', { textContent: 'This is a finished page. Its file is ' + i.url })); $('.layers').replaceChildren(el('strong', { textContent: i.title })); showPage(i); return; }
+  S = { ...EMPTY, o: k === 'surfaces' ? { calm: 0 } : {} }; if (['ground', 'fx', 'model'].includes(l)) S[l] = [k, i.id]; else S[l] = i.id; if (l === 'fx') S.plain = '#14161a'; if (l === 'model') S.plain = '#d8d9d5';
+  if (l === 'text' || l === 'palette') { S.head = 'Make something odd'; S.line = l === 'palette' ? PALETTES.find(p => p.name === i.id).why : ''; S.font = 'Bakery window'; } if (l === 'font') { const f = fonts.find(x => x.name === i.id); [S.head, S.line] = f.sample; }
+  draw();
+}
+function leave() { if (!one) return; one = null; document.body.classList.remove('one'); if (!$('#page').hidden) { $('#page').hidden = true; $('#page iframe').src = 'about:blank'; } live.three?.pause(true); live.fx?.stop(); live.fx = null; live.ground?.api?.stop?.(); $('#ground').querySelectorAll('canvas').forEach(freeGL); $('#ground').replaceChildren(); live.ground = null; S = { ...EMPTY }; open = null; history.replaceState(null, '', location.pathname); marks(); $('.list').scrollTop = at; }
+const step = d => { if (!one) return; const a = PARTS[one.k].all, n = a.findIndex(x => x.id === one.i.id); solo(one.k, a[(n + d + a.length) % a.length]); };
+$('#back').onclick = leave; $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+addEventListener('keydown', e => { if (!one || e.target.matches('input, select')) return; if (e.key === 'Escape') leave(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+function preview(on) { const from = one; leave(); stageOn = on; try { localStorage.setItem('playground-preview', on ? 'on' : 'off'); } catch {} document.body.classList.toggle('on', on); $('#show').textContent = on ? 'Hide preview' : 'Show preview'; $('#show').setAttribute('aria-pressed', on); if (on) { S = mixed; open = 'ground'; draw(); } else { mixed = S; one = {}; leave(); live.loop?.stop(); live.loop = null; } }
+$('#show').onclick = () => preview(!stageOn);
+// moving things play in their own tile while the mouse is on them
+let playing = null, soon; const still = () => { clearTimeout(soon); if (!playing) return; playing.stop(); playing = null; };
+$('.list').addEventListener('pointerover', e => { const b = e.target.closest?.('.it'); if (!b || b === playing?.b || e.pointerType === 'touch' || reduced) return; still(); const { part: k, id } = b.dataset, pic = b.querySelector('.pic'); if (!['particles', 'moving', 'text'].includes(k)) return;
+  soon = setTimeout(() => { try { if (k === 'text') { const s = b.querySelector('span:last-child'); TextFX.play(s, id); playing = { b, stop() {} }; return; } pic.style.position = 'relative'; const keep = pic.style.backgroundImage; const x = k === 'particles' ? Particles.play(pic, id) : Backgrounds.play(pic, id); if (k === 'particles') { pic.style.backgroundImage = 'none'; pic.style.backgroundColor = '#14161a'; if (Particles.info[id].click) x.burst(.5, .5); } playing = { b, stop() { const c = pic.querySelector('canvas'); x.stop(); freeGL(c); c?.remove(); pic.style.backgroundImage = keep; } }; } catch (err) { console.error(err); } }, 140); });
+$('.list').addEventListener('pointerleave', still); $('.list').addEventListener('pointerout', e => { if (playing && !playing.b.contains(e.relatedTarget)) still(); else if (!e.relatedTarget?.closest?.('.it')) clearTimeout(soon); });
 function showPage(i) { const p = $('#page'); p.hidden = false; $('#page strong').textContent = i.title; $('#page a').href = $('#page iframe').src = A + i.url; $('#three').hidden = true; live.three?.pause(true); live.fx?.stop(); live.fx = null; }
 function closePage() { $('#page').hidden = true; $('#page iframe').src = 'about:blank'; draw(['fx', 'model']); }
-$('#page button').onclick = closePage;
-for (const k in PARTS) { const b = el('button', { textContent: PARTS[k].title }); b.dataset.k = k; b.append(el('span', { textContent: PARTS[k].all.length })); b.onclick = () => { part = k; $('.find input').value = ''; list(); }; $('.parts').append(b); }
+$('#page button').onclick = () => one ? leave() : closePage();
+for (const k in PARTS) { const b = el('button', { textContent: PARTS[k].title }); b.dataset.k = k; b.append(el('span', { textContent: PARTS[k].all.length })); b.onclick = () => { leave(); part = k; $('.find input').value = ''; list(); $('.list').scrollTop = 0; }; $('.parts').append(b); }
 $('.find input').oninput = list;
 $('#stage').addEventListener('click', e => { if (!S.fx || !Particles.info[S.fx[1]]?.click) return; const b = e.currentTarget.getBoundingClientRect(); live.fx?.burst((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); });
 
@@ -302,7 +341,7 @@ renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, came
 <title>${esc(S.head || 'My page')}</title>${f ? `\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${f.head.replaceAll(' ', '+')}:wght@${f.headWeight}&family=${f.text.replaceAll(' ', '+')}:wght@${f.textWeight}&display=swap">` : ''}
 <style>
   body { margin:0; font-family:${f ? `"${f.text}", ` : ''}system-ui, sans-serif }
-  .hero { position:relative; min-height:100svh; display:grid; align-items:end; padding:6vmin; box-sizing:border-box; color:${w.getPropertyValue('--c') || '#17181a'};${k ? '' : ` background:${p?.[0] ?? '#e9ebed'};`} overflow:hidden }
+  .hero { position:relative; min-height:100svh; display:grid; align-items:end; padding:6vmin; box-sizing:border-box; color:${w.getPropertyValue('--c') || '#17181a'};${k ? '' : ` background:${p?.[0] ?? S.plain ?? '#e9ebed'};`} overflow:hidden }
   h1 { font-family:${f ? `"${f.head}", ` : ''}sans-serif; font-weight:${f?.headWeight ?? 700}; font-size:clamp(2.5rem, ${S.model ? 5.5 : 8}vw, 8rem); line-height:1.02; letter-spacing:${f?.tracking ?? -.02}em; margin:0; max-width:12ch }
   p { font-size:1.25rem; line-height:1.5; max-width:34em }
   .words { position:relative; z-index:2; pointer-events:none${k === 'patterns' ? `; background:${w.getPropertyValue('--card')}; padding:2rem; justify-self:start` : ''} }
@@ -318,7 +357,8 @@ ${[...js].map(n => `<script src="${CDN}${n}.js"><\/script>`).join('\n')}
 ${module}</html>\n`;
 }
 globalThis.Playground = { get state() { return S; }, code, take, PARTS, live };
-list(); draw();
+const deep = location.hash.match(/^#(\w+)\/(.+)$/); if (deep) stageOn = false; if (PARTS[deep?.[1]]) part = deep[1];
+list(); if (stageOn) preview(true); else { S = { ...EMPTY }; if (deep) { const i = PARTS[deep[1]]?.all.find(x => x.id === decodeURIComponent(deep[2])); if (i) solo(deep[1], i); } }
 </script>
 </body>
 </html>

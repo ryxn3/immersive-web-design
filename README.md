@@ -129,7 +129,7 @@ You can also type `/immersive-web-design` to start it yourself.
 
 ## Look at everything without Claude
 
-Everything is on one page to play with: put any background, particles, 3D model, text effect, font, colours and sound together on a stage, move the sliders, press **Surprise me**, and copy the finished code.
+One page shows the whole library: search it, click anything to see it large, change it and copy the code. **Show preview** opens a stage beside it, where you mix backgrounds, particles, 3D models, text effects, fonts, colours and sound.
 
 With [Python](https://www.python.org) installed, run this in the folder. The page opens by itself:
 
@@ -139,7 +139,7 @@ python play.py
 
 `python play.py --phone` also makes it reachable from a phone in the same wifi.
 
-![The playground: a list with the whole library on the left, a treasure chest on concrete with a headline on the right](previews/playground.webp)
+![The library as a page of pictures, and below it the same page with the stage switched on](previews/playground.webp)
 
 Without Python, `node scripts/serve.mjs assets` does the same with [Node.js](https://nodejs.org), then open `templates/playground.html`.
 
