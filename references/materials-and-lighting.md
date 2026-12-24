@@ -1,6 +1,6 @@
 # Materials and studio light
 
-`assets/materials.js` has 48 materials, 6 studio lightings, an X-ray look and an exploded view for three.js. No picture files: patterns are drawn when needed. Try them in `assets/templates/material-studio.html`.
+`assets/materials.js` has 50 materials, 6 studio lightings, an X-ray look and an exploded view for three.js. No picture files: patterns are drawn when needed. Try them in `assets/templates/material-studio.html`.
 
 ```js
 import { material, studio, xray, explode } from './materials.js';

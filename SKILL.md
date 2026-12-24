@@ -1,6 +1,6 @@
 ---
 name: immersive-web-design
-description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 74 3D models, 50 places with depth, 48 materials, 49 particle effects, 157 photo-like surfaces, 75 patterns, 471 moving icons, 41 picture transitions, 153 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
+description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 74 3D models, 50 places with depth, 50 materials, 49 particle effects, 157 photo-like surfaces, 75 patterns, 471 moving icons, 41 picture transitions, 153 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
 ---
 
 # Immersive web design
@@ -79,7 +79,7 @@ Read only what the task needs.
 - `references/transitions.md`: changing pictures and pages, which one for which subject.
 - `references/surfaces.md`: the 157 surfaces, which fits which subject, text on top, and how to add one.
 - `references/sound.md`: when a page may make sound, which effect for which moment, timing.
-- `references/materials-and-lighting.md`: the 48 materials and 6 lightings, and what makes a surface believable.
+- `references/materials-and-lighting.md`: the 50 materials and 6 lightings, and what makes a surface believable.
 - `references/seo-and-sharing.md`: content and structure for search engines and AI answers.
 - `references/libraries.md`: every library with version, licence, when to use it, and which ones clash. Read before adding a dependency.
 - `references/3d-models.md`: loading, lighting, framing, animating, shrinking and finding models, plus making realistic ones in Blender and why a scene is black.

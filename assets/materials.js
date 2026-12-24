@@ -1,4 +1,4 @@
-// 48 materials, 6 studio lightings, an X-ray look and an exploded view for three.js. Everything is generated, there are no image files.
+// 50 materials, 6 studio lightings, an X-ray look and an exploded view for three.js. Everything is generated, there are no image files.
 //   import { material, studio, xray, explode } from './materials.js';
 //   mesh.material = material('walnut', { repeat: 2 });            // needs normal UVs. repeat = how often the pattern fits
 //   const light = studio(renderer, scene, 'softbox');             // light.set('sunset') changes it, light.key is the shadow light
