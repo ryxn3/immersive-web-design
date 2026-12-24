@@ -38,7 +38,7 @@ const LIST = /*LIST*/{
   swamp: ['Swamp', 'Forest', .5, 'glow', ['#030603', '#878370', '#e9e7df'], 'crickets'],
   sunken_temple: ['Lost temple', 'Forest', .5, 'pollen', ['#112612', '#3f572e', '#c6ccc3'], 'birds'],
   glow_forest: ['Glowing forest', 'Forest', .5, 'glow', ['#02131b', '#2b7e90', '#9bd0d5'], 'crickets'],
-  waterfall: ['Waterfall', 'Forest', .5, 'mist', ['#13201b', '#537251', '#cddce9'], 'stream'],
+  waterfall: ['Waterfall', 'Forest', .5, 'mist', ['#223223', '#54733d', '#bfcfdd'], 'stream'],
   cherry_blossom: ['Cherry blossom', 'Fields', .7, 'petals', ['#313732', '#9b868d', '#cfd2dd'], 'birds'],
   lavender_field: ['Lavender field', 'Fields', .5, 'pollen', ['#2a2228', '#684d88', '#f5f2ed'], 'crickets'],
   tulip_field: ['Tulip field', 'Fields', .6, 'pollen', ['#50482b', '#ae6b43', '#e0e5e8'], 'birds'],
