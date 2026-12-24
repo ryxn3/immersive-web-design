@@ -408,8 +408,8 @@
 "name": "hourglass",
 "title": "Hourglass",
 "category": "home",
-"kb": 407,
-"tris": 12960,
+"kb": 980,
+"tris": 32272,
 "parts": [
 "Glass"
 ],
@@ -442,22 +442,22 @@
 "name": "lantern",
 "title": "Lantern",
 "category": "travel",
-"kb": 260,
-"tris": 10076,
+"kb": 665,
+"tris": 21612,
 "parts": [
 "Handle"
 ],
 "clips": [
 "Sway"
 ],
-"textures": 3
+"textures": 5
 },
 {
 "name": "lighthouse",
 "title": "Lighthouse",
 "category": "travel",
-"kb": 805,
-"tris": 28304,
+"kb": 1564,
+"tris": 44820,
 "parts": [
 "Lamp"
 ],
@@ -470,8 +470,8 @@
 "name": "lipstick",
 "title": "Lipstick",
 "category": "fashion",
-"kb": 165,
-"tris": 8320,
+"kb": 720,
+"tris": 23608,
 "parts": [
 "Stick"
 ],
@@ -484,8 +484,8 @@
 "name": "mailbox",
 "title": "Mailbox",
 "category": "travel",
-"kb": 289,
-"tris": 4668,
+"kb": 977,
+"tris": 29682,
 "parts": [
 "Door",
 "Flag"
@@ -500,8 +500,8 @@
 "name": "microphone",
 "title": "Microphone",
 "category": "tech",
-"kb": 290,
-"tris": 7128,
+"kb": 622,
+"tris": 16184,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -524,8 +524,8 @@
 "name": "monstera",
 "title": "Monstera",
 "category": "home",
-"kb": 610,
-"tris": 30000,
+"kb": 1296,
+"tris": 45999,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -534,8 +534,8 @@
 "name": "mushrooms",
 "title": "Mushrooms",
 "category": "adventure",
-"kb": 582,
-"tris": 13852,
+"kb": 1521,
+"tris": 47600,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -544,8 +544,8 @@
 "name": "ornament",
 "title": "Ornament",
 "category": "home",
-"kb": 365,
-"tris": 23388,
+"kb": 1142,
+"tris": 46000,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -554,8 +554,8 @@
 "name": "padlock",
 "title": "Padlock",
 "category": "adventure",
-"kb": 190,
-"tris": 7064,
+"kb": 631,
+"tris": 17052,
 "parts": [
 "Shackle"
 ],
@@ -568,8 +568,8 @@
 "name": "perfume",
 "title": "Perfume",
 "category": "fashion",
-"kb": 196,
-"tris": 11792,
+"kb": 602,
+"tris": 22844,
 "parts": [
 "Cap"
 ],
@@ -582,8 +582,8 @@
 "name": "phone",
 "title": "Phone",
 "category": "tech",
-"kb": 183,
-"tris": 20070,
+"kb": 494,
+"tris": 32338,
 "parts": [
 "Screen"
 ],
@@ -594,8 +594,8 @@
 "name": "pizza",
 "title": "Pizza",
 "category": "food",
-"kb": 512,
-"tris": 30000,
+"kb": 1239,
+"tris": 51712,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -604,8 +604,8 @@
 "name": "planet",
 "title": "Planet",
 "category": "space",
-"kb": 278,
-"tris": 16928,
+"kb": 821,
+"tris": 32648,
 "parts": [
 "Globe",
 "Moon"
@@ -619,8 +619,8 @@
 "name": "potion",
 "title": "Potion",
 "category": "adventure",
-"kb": 365,
-"tris": 6472,
+"kb": 753,
+"tris": 15012,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -629,8 +629,8 @@
 "name": "pumpkin",
 "title": "Pumpkin",
 "category": "adventure",
-"kb": 285,
-"tris": 18604,
+"kb": 821,
+"tris": 29276,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -639,8 +639,8 @@
 "name": "record_player",
 "title": "Record player",
 "category": "home",
-"kb": 294,
-"tris": 17100,
+"kb": 950,
+"tris": 42228,
 "parts": [
 "Cover",
 "Platter",
@@ -656,7 +656,7 @@
 "name": "retro_computer",
 "title": "Retro computer",
 "category": "tech",
-"kb": 212,
+"kb": 561,
 "tris": 13540,
 "parts": [
 "Screen"
@@ -668,8 +668,8 @@
 "name": "ring",
 "title": "Ring",
 "category": "fashion",
-"kb": 291,
-"tris": 12714,
+"kb": 731,
+"tris": 31134,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -697,8 +697,8 @@
 "name": "sailboat",
 "title": "Sailboat",
 "category": "travel",
-"kb": 406,
-"tris": 15536,
+"kb": 959,
+"tris": 26472,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -732,8 +732,8 @@
 "name": "skateboard",
 "title": "Skateboard",
 "category": "travel",
-"kb": 478,
-"tris": 19584,
+"kb": 827,
+"tris": 36136,
 "parts": [
 "Wheels_Back",
 "Wheels_Front"
