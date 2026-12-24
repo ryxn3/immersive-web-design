@@ -19,7 +19,7 @@ Each belongs to an invented business and has one thing you can only do there: fl
 | | How many | What it is |
 |---|---|---|
 | [3D models](assets/models/library) | 74 | Detailed objects made in Blender, 40 of them animated, small enough for a website |
-| [Places with depth](assets/environments) | 50 | Canyon, fjord, jungle, coral reef, city at night. Near things move more than far things |
+| [Places with depth](assets/environments) | 56 | Canyon, fjord, jungle, coral reef, city at night. Near things move more than far things |
 | [Surfaces](assets/surfaces.js) | 157 | Paper, concrete, wood, stone, metal, fabric and skies, sharp at any size, pure code |
 | [Icons](assets/icons.js) | 471 | Every one moves in its own way. 41 change between two states, 19 are loading animations |
 | [Patterns](assets/patterns.js) | 75 | Tiles, cloth, stripes, little pictures, in any colours |
