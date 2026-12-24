@@ -22,7 +22,7 @@ const LIST = /*LIST*/{
   ringed_planet: ['Ringed planet', 'Fire and space', .42, 'none', ['#01030b', '#114698', '#7f7e8a'], 'space'],
   ice_planet: ['Ice planet', 'Fire and space', .4, 'snow', ['#0f306b', '#235eae', '#a4afc0'], 'space'],
   nebula: ['Inside a nebula', 'Fire and space', .5, 'dust', ['#0d0411', '#651f5a', '#ad6e6b'], 'space'],
-  fjord: ['Fjord', 'Mountains and ice', .62, 'mist', ['#172731', '#8fa8c0', '#baccdd'], 'waves'],
+  fjord: ['Fjord', 'Mountains and ice', .62, 'mist', ['#0b1c23', '#556676', '#b8cee4'], 'waves'],
   glacier: ['Glacier', 'Mountains and ice', .4, 'snow', ['#66819b', '#9ebad1', '#cad7e3'], 'wind-snow'],
   iceberg_bay: ['Bay of icebergs', 'Mountains and ice', .65, 'snow', ['#2d536d', '#7c9cb4', '#d3d3d6'], 'waves'],
   tundra: ['Autumn tundra', 'Mountains and ice', .45, 'mist', ['#76481c', '#b57127', '#d2d6db'], 'wind'],
