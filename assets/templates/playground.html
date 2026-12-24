@@ -399,7 +399,7 @@ function solo(k, i) {
   if (!one) at = $('.list').scrollTop; one = { k, i: PARTS[k].all.find(x => x.id === i.id) ?? i }; document.body.classList.add('one'); const l = PARTS[k].layer; open = l; own = false;
   if (!$('#page').hidden) { $('#page').hidden = true; $('#page iframe').src = 'about:blank'; }
   if (i.url) { S = { ...EMPTY }; layers(); $('.set').replaceChildren(el('span', { textContent: 'This is a finished page. Its file is ' + i.url })); $('.layers').replaceChildren(el('strong', { textContent: i.title })); showPage(i); return; }
-  S = { ...EMPTY, o: k === 'surfaces' ? { calm: 0 } : {} }; if (['ground', 'fx', 'model'].includes(l)) S[l] = [k, i.id]; else S[l] = i.id; if (l === 'fx') S.plain = '#14161a'; if (l === 'model') S.plain = 'dark' in document.documentElement.dataset ? '#212326' : '#d8d9d5';
+  S = { ...EMPTY, o: k === 'surfaces' ? { calm: 0 } : {} }; if (['ground', 'fx', 'model'].includes(l)) S[l] = [k, i.id]; else S[l] = i.id; if (l === 'fx') S.plain = '#14161a'; if (l === 'model') S.plain = paper();
   if (l === 'text' || l === 'palette') { S.head = 'Make something odd'; S.line = l === 'palette' ? PALETTES.find(p => p.name === i.id).why : ''; S.font = 'Bakery window'; } if (l === 'font') { const f = fonts.find(x => x.name === i.id); [S.head, S.line] = f.sample; }
   draw();
 }
@@ -410,7 +410,8 @@ $('#back').onclick = leave; $('#prev').onclick = () => step(-1); $('#next').oncl
 addEventListener('keydown', e => { if (!one || e.target.matches('input, select')) return; if (e.key === 'Escape') leave(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 function preview(on) { const from = one; leave(); hush(); stageOn = on; try { localStorage.setItem('playground-preview', on ? 'on' : 'off'); } catch {} document.body.classList.toggle('on', on); $('#show').textContent = on ? 'Hide preview' : 'Show preview'; $('#show').setAttribute('aria-pressed', on); if (on) { S = mixed; open = 'ground'; draw(); } else { mixed = S; one = {}; leave(); live.loop?.stop(); live.loop = null; } }
 $('#show').onclick = () => preview(!stageOn);
-const shade = on => { document.documentElement.toggleAttribute('data-dark', on); $('#dark').setAttribute('aria-pressed', on); if (one && S.model && ['#d8d9d5', '#212326'].includes(S.plain)) { S.plain = on ? '#212326' : '#d8d9d5'; draw(['ground', 'words'], true); } };
+const paper = () => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#d8d9d5';
+const shade = on => { document.documentElement.toggleAttribute('data-dark', on); $('#dark').setAttribute('aria-pressed', on); if (one && S.model) { S.plain = paper(); draw(['ground', 'words'], true); } };
 dress(); $('#dark').onclick = () => { const on = !('dark' in document.documentElement.dataset); shade(on); wish = on ? 'on' : 'light'; try { localStorage.setItem('playground-dark', wish); } catch {} };
 // moving things play in their own tile while the mouse is on them
 let playing = null, soon; const still = () => { clearTimeout(soon); if (!playing) return; playing.stop(); playing = null; };
