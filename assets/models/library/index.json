@@ -599,7 +599,7 @@
 "name": "phone",
 "title": "Phone",
 "category": "tech",
-"kb": 494,
+"kb": 490,
 "tris": 32338,
 "parts": [
 "Screen"
@@ -739,8 +739,8 @@
 "name": "shield",
 "title": "Shield",
 "category": "adventure",
-"kb": 171,
-"tris": 14298,
+"kb": 704,
+"tris": 26722,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -778,8 +778,8 @@
 "name": "snow_globe",
 "title": "Snow globe",
 "category": "home",
-"kb": 484,
-"tris": 15356,
+"kb": 1008,
+"tris": 34820,
 "parts": [
 "Snow"
 ],
