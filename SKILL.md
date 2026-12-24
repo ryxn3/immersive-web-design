@@ -1,6 +1,6 @@
 ---
 name: immersive-web-design
-description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 74 3D models, 36 places with depth, 48 materials, 49 particle effects, 132 photo-like surfaces, 75 patterns, 177 moving icons, 41 picture transitions, 153 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
+description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 74 3D models, 50 places with depth, 48 materials, 49 particle effects, 157 photo-like surfaces, 75 patterns, 471 moving icons, 41 picture transitions, 153 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
 ---
 
 # Immersive web design
@@ -49,7 +49,7 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | Things that fall, stack and can be thrown | three.js + Rapier physics | `assets/templates/physics-playground.html` |
 | Visuals that follow a song or the microphone | Web Audio analyser + instanced bars | `assets/templates/music-visualiser.html` |
 | Photos that change like water, breaking glass, fire, paint, dust, a page, a dive or ink | Shaders, simulated waves, real shards | `assets/templates/image-effects.html` |
-| One of 36 places with depth: fjord, jungle, reef, Mars, city, studio | `assets/environments.js`, `data-place="fjord"` | `assets/templates/environments.html`, `references/environments.md` |
+| One of 50 places with depth: fjord, jungle, reef, Mars, city, studio | `assets/environments.js`, `data-place="fjord"` | `assets/templates/environments.html`, `references/environments.md` |
 | A photoreal place as a hero: dunes, forest, winter, coast | Blender picture + depth map in a shader | `assets/templates/landscapes.html` |
 | Flying through a world as you scroll, day to night | Camera path, textured terrain, Blender models | `assets/templates/fly-through.html` |
 | Magnetic buttons, trail, spotlight, tilting cards | Plain JS and CSS, no libraries | `assets/templates/cursor-effects.html` |
@@ -77,13 +77,13 @@ Read only what the task needs.
 - `references/example-sites.md`: the example websites and a way to find an idea that only fits this one business. Read it before starting a whole site.
 - `references/icons.md`: the 471 icons, two-state buttons, loading animations, two-tone look, when an icon helps.
 - `references/transitions.md`: changing pictures and pages, which one for which subject.
-- `references/surfaces.md`: the 132 surfaces, which fits which subject, text on top, and how to add one.
+- `references/surfaces.md`: the 157 surfaces, which fits which subject, text on top, and how to add one.
 - `references/sound.md`: when a page may make sound, which effect for which moment, timing.
 - `references/materials-and-lighting.md`: the 48 materials and 6 lightings, and what makes a surface believable.
 - `references/seo-and-sharing.md`: content and structure for search engines and AI answers.
 - `references/libraries.md`: every library with version, licence, when to use it, and which ones clash. Read before adding a dependency.
 - `references/3d-models.md`: loading, lighting, framing, animating, shrinking and finding models, plus making realistic ones in Blender and why a scene is black.
-- `references/environments.md`: the 36 places, choosing one, text on top, weight, using your own picture.
+- `references/environments.md`: the 50 places, choosing one, text on top, weight, using your own picture.
 - `references/landscapes.md`: realistic places, as a picture with depth or as real 3D. Read before building any scenery.
 - `references/particles-and-shaders.md`: particle systems, morphing, cursor forces, backgrounds, post-processing.
 - `references/scroll-and-motion.md`: GSAP, Lenis, CSS scroll timelines, springs, page transitions.
@@ -100,6 +100,7 @@ Read only what the task needs.
 ## Scripts
 
 - `node scripts/check-design.mjs <file or address>`: opens the page at two sizes and reports mistakes and generic looks. `--save DESIGN.md` writes the page's style to a file, `--like <address>` compares two pages, `--shots folder` saves pictures. Needs Node 22 and Chrome or Edge.
+- `python play.py`: opens the playground with the whole library in the user's browser: mix backgrounds, particles, models, text, fonts, colours and sounds, search, sliders, copy code. Offer it when someone wants to look around or cannot decide. Needs only Python; `--phone` for other devices, `--port`, `--no-open`.
 - `node scripts/serve.mjs [folder] [port]`: tiny local server. Needed once a page loads its own `.glb`, texture or JS module, because browsers block those on `file://`.
 - `blender -b file.blend -P scripts/blender_bake.py -- --objects A,B --out x.glb`: turns Blender materials into a web-ready model.
 - `blender -b file.blend -P scripts/blender_depth_photo.py -- --name x --out folder`: renders a place and its depth map for `landscapes.html`.

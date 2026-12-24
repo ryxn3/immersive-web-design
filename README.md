@@ -12,13 +12,15 @@ Each belongs to an invented business and has one thing you can only do there: fl
 
 ![Six very different websites: a record shop, a bicycle, painted tiles, a mountain railway, a repair shop and a detective novel](previews/sites.webp)
 
+![Rendered places: canyons, coasts, forests, planets, caves and cities](previews/environments.webp)
+
 ## The library
 
 | | How many | What it is |
 |---|---|---|
 | [3D models](assets/models/library) | 74 | Detailed objects made in Blender, 40 of them animated, small enough for a website |
-| [Places with depth](assets/environments) | 36 places | Canyon, fjord, jungle, coral reef, city at night. Near things move more than far things |
-| [Surfaces](assets/surfaces.js) | 132 | Paper, concrete, wood, stone, metal, fabric and skies, sharp at any size, pure code |
+| [Places with depth](assets/environments) | 50 | Canyon, fjord, jungle, coral reef, city at night. Near things move more than far things |
+| [Surfaces](assets/surfaces.js) | 157 | Paper, concrete, wood, stone, metal, fabric and skies, sharp at any size, pure code |
 | [Icons](assets/icons.js) | 471 | Every one moves in its own way. 41 change between two states, 19 are loading animations |
 | [Patterns](assets/patterns.js) | 75 | Tiles, cloth, stripes, little pictures, in any colours |
 | [Palettes](assets/palettes.json) | 80 | Two to five colours, with readable text checked |
@@ -127,13 +129,21 @@ You can also type `/immersive-web-design` to start it yourself.
 
 ## Look at everything without Claude
 
-With [Node.js](https://nodejs.org) installed, run this in the folder:
+Everything is on one page to play with: put any background, particles, 3D model, text effect, font, colours and sound together on a stage, move the sliders, press **Surprise me**, and copy the finished code.
+
+With [Python](https://www.python.org) installed, run this in the folder. The page opens by itself:
 
 ```bash
-node scripts/serve.mjs assets
+python play.py
 ```
 
-Then open for example:
+`python play.py --phone` also makes it reachable from a phone in the same wifi.
+
+![The playground: a list with the whole library on the left, a treasure chest on concrete with a headline on the right](previews/playground.webp)
+
+Without Python, `node scripts/serve.mjs assets` does the same with [Node.js](https://nodejs.org), then open `templates/playground.html`.
+
+Single pages worth opening:
 
 - http://localhost:5173/sites/record-shop.html (also `bicycle`, `tile-workshop`, `mountain-railway`, `repair-shop`, `detective-novel`)
 - http://localhost:5173/templates/model-library.html

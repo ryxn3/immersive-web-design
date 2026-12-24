@@ -1,6 +1,6 @@
 # Surfaces and views made of code
 
-`assets/surfaces.js` draws 132 photo-like backgrounds on the graphics card: paper, stone, walls, ground, wood, fabric, metal, glass, made things such as wooden slats or tufted leather, and views such as mountains in mist or a night sky. No image files, sharp on every screen, about 30 KB zipped for all of them. Browse them in `assets/templates/surfaces.html`.
+`assets/surfaces.js` draws 157 photo-like backgrounds on the graphics card: paper, stone, walls, ground, wood, fabric, metal, glass, made things such as wooden slats or tufted leather, and views such as mountains in mist or a night sky. No image files, sharp on every screen, about 30 KB zipped for all of them. Browse them in `assets/templates/surfaces.html`.
 
 ```html
 <section data-surface="castconcrete" data-cast="window" data-calm=".2"> … </section>
@@ -23,14 +23,16 @@ In script: `Surfaces.put(element, name, options)`, which returns `ready` (a prom
 | Subject | Try |
 |---|---|
 | Architecture, engineering | `castconcrete`, `boardconcrete`, `fluted`, `wavepanel` with a window shadow |
-| Food, café | `coffee`, `kraft`, `slate`, `linen`, `walnut`, `sprinkles` |
+| Food, café | `coffee`, `kraft`, `slate`, `linen`, `walnut`, `sprinkles`, `chocolate`, `waffle`, `orangepeel` |
 | Skin care, spa | `travertine`, `limewash`, `wetsand` with a palm shadow, `silk` |
-| Books, crafts, stationery | `watercolour`, `handmade`, `crumpled`, `washi`, `papercut` |
+| Books, crafts, stationery | `watercolour`, `handmade`, `crumpled`, `washi`, `papercut`, `books` |
 | Fashion | `denim`, `boucle`, `leather`, `tartan`, `tufted` |
-| Workshop, tools | `diamondplate`, `rust`, `weatheredwood`, `perforated` |
+| Workshop, tools | `diamondplate`, `rust`, `weatheredwood`, `perforated`, `chainmail` |
 | Jewellery, perfume | `blackmarble`, `velvet`, `goldleaf`, `onyx` |
 | Garden, outdoors | `moss`, `bark`, `grass`, `pebbles`, `leaves` |
-| Travel, stories | `fogmountains`, `seasunset`, `northernlights`, `dunesevening` |
+| Games, tech, toys | `circuit`, `keycaps`, `plasticbricks`, `marbles`, `coins` |
+| Wellness, Japan | `tatami`, `zengarden`, `towel`, `motherofpearl` |
+| Travel, stories | `fogmountains`, `seasunset`, `northernlights`, `dunesevening`, `sunrays`, `citylights`, `strata` |
 
 ## Using them well
 
