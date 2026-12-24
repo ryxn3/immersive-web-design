@@ -1,6 +1,6 @@
 ---
 name: immersive-web-design
-description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 74 3D models, 56 places with depth, 50 materials, 49 particle effects, 157 photo-like surfaces, 75 patterns, 471 moving icons, 41 picture transitions, 548 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
+description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 76 3D models, 56 places with depth, 50 materials, 49 particle effects, 157 photo-like surfaces, 75 patterns, 471 moving icons, 41 picture transitions, 548 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
 ---
 
 # Immersive web design
@@ -24,7 +24,7 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | A strong first screen: one object in front of its own name | 10 poster openings with 3D models | `assets/templates/poster-heroes.html` |
 | Several looks to choose from | The same words in 10 directions | `assets/templates/ten-directions.html` |
 | Forms, menus, windows, tables, calendars, messages | 50 parts, no library | `assets/templates/components.html` |
-| A ready 3D object | 74 GLB models, 40 animations | `assets/models/library/`, seen in `assets/templates/model-library.html` |
+| A ready 3D object | 76 GLB models, 40 animations | `assets/models/library/`, seen in `assets/templates/model-library.html` |
 | One 3D model breaking into pieces that build the next one | `assets/fall-apart.js` | `references/materials-and-lighting.md`, arrow keys in `assets/templates/playground.html` |
 | Realistic surfaces, studio light, X-ray, exploded view | `assets/materials.js` | `assets/templates/material-studio.html` |
 | Particles without writing a shader | `assets/particles.js`, `data-particles="snow"` | `assets/templates/particle-effects.html` |

@@ -481,6 +481,23 @@
 "textures": 3
 },
 {
+"name": "locomotive",
+"title": "Locomotive",
+"category": "travel",
+"kb": 1392,
+"tris": 48362,
+"parts": [
+"Wheel_1",
+"Wheel_2",
+"Wheel_3",
+"Wheel_Front"
+],
+"clips": [
+"Drive"
+],
+"textures": 3
+},
+{
 "name": "mailbox",
 "title": "Mailbox",
 "category": "travel",
@@ -888,6 +905,16 @@
 "parts": [
 "Carriage"
 ],
+"clips": [],
+"textures": 3
+},
+{
+"name": "umbrella",
+"title": "Umbrella",
+"category": "fashion",
+"kb": 779,
+"tris": 29416,
+"parts": [],
 "clips": [],
 "textures": 3
 },
