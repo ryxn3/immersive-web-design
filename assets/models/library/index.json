@@ -817,8 +817,8 @@
 "name": "sunglasses",
 "title": "Sunglasses",
 "category": "fashion",
-"kb": 187,
-"tris": 8824,
+"kb": 325,
+"tris": 11588,
 "parts": [
 "Arm_L",
 "Arm_R"
@@ -832,8 +832,8 @@
 "name": "sushi",
 "title": "Sushi",
 "category": "food",
-"kb": 956,
-"tris": 30000,
+"kb": 1972,
+"tris": 46000,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -842,8 +842,8 @@
 "name": "sword",
 "title": "Sword",
 "category": "adventure",
-"kb": 225,
-"tris": 16890,
+"kb": 715,
+"tris": 28050,
 "parts": [],
 "clips": [],
 "textures": 3
