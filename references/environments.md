@@ -1,6 +1,6 @@
 # Environments
 
-`assets/environments.js` shows a rendered place with depth: near things move more than far things, water ripples, and dust, snow, petals or sparks drift past. 50 places in eight groups: desert, fire and space, mountains and ice, forest, fields, water, fantasy and city, rooms. See them all in `assets/templates/environments.html`.
+`assets/environments.js` shows a rendered place with depth: near things move more than far things, water ripples, and dust, snow, petals or sparks drift past. 56 places in eight groups: desert, fire and space, mountains and ice, forest, fields, water, fantasy and city, rooms. See them all in `assets/templates/environments.html`.
 
 ```html
 <header data-place="fjord" data-walk="1">
