@@ -2,76 +2,93 @@
 
 # immersive-web-design
 
-A skill for [Claude Code](https://claude.com/claude-code) that helps it design and build websites with working 3D models, particles, scroll animation, physics, music visuals and animated text. It contains templates you can open and use, plus guides Claude reads when it needs them.
+A free, open source skill for [Claude Code](https://claude.com/claude-code) that helps it make websites people remember. It brings its own 3D models, places, surfaces, particles, icons, sounds, patterns, palettes and font pairings, working examples to start from, and guides that teach Claude to find an idea instead of filling in a template.
 
-## What it can build
+**[Install it](#install)** or look around first.
 
-### 3D model viewer
-Loads any `.glb` file, sizes and lights it, plays its animations and shows clickable points.
+## Six complete example websites
 
-![A yellow robot dancing while it is turned around](previews/model-viewer.webp)
+Each belongs to an invented business and has one thing you can only do there: flip through a crate and hear the records, ride a bicycle by scrolling, turn a wall of tiles, travel down a mountain, get a repair estimate, search a dark desk with a lamp.
 
-### Particles
-60,000 points that turn into shapes, words or a 3D model as you scroll, and scatter from the cursor.
+![Six very different websites: a record shop, a bicycle, painted tiles, a mountain railway, a repair shop and a detective novel](previews/sites.webp)
 
-![Particles changing from a galaxy to a knot to the word hello](previews/particle-hero.webp)
+## The library
 
-### Photoreal landscapes
-Dunes, a mountain lake, a winter night and a coast. They have depth, so you can look around and step into them.
+| | How many | What it is |
+|---|---|---|
+| [3D models](assets/models/library) | 74 | Detailed objects made in Blender, 40 of them animated, small enough for a website |
+| [Places with depth](assets/environments) | 36 places | Canyon, fjord, jungle, coral reef, city at night. Near things move more than far things |
+| [Surfaces](assets/surfaces.js) | 132 | Paper, concrete, wood, stone, metal, fabric and skies, sharp at any size, pure code |
+| [Icons](assets/icons.js) | 471 | Every one moves in its own way. 41 change between two states, 19 are loading animations |
+| [Patterns](assets/patterns.js) | 75 | Tiles, cloth, stripes, little pictures, in any colours |
+| [Palettes](assets/palettes.json) | 80 | Two to five colours, with readable text checked |
+| [Font pairings](assets/font-pairings.json) | 50 | Each with sizes, a palette and what it is good for |
+| [Sounds](assets/sounds) | 153 | Clicks, whooshes, chimes, rain, waves, machines |
+| [Particle effects](assets/particles.js) | 49 | Snow, sparks, fish, galaxies, confetti, one line each |
+| [Transitions](assets/transitions.js) | 41 + 16 | Between pictures (burning, ink, glass) and between pages |
+| [Page sections](assets/templates/sections.html) | 26 | Openings, prices, menus, bookings, footers that take any palette |
+| [Interface parts](assets/templates/components.html) | 50 | Forms, windows, tables, calendars, messages, without a library |
 
-![Sand dunes turning into a mountain lake, a snowy cabin under northern lights and a sunset coast](previews/landscapes.webp)
+Most of them work with one line and no installation:
 
-### Scroll story
-A product that comes apart and closes again as the page scrolls.
+```html
+<section data-surface="oak">          <!-- a wooden table as background -->
+<div data-particles="snow">           <!-- it snows -->
+<header data-place="fjord">           <!-- a fjord you can look around in -->
+<button><i data-icon="bell"></i> Notifications</button>
+```
 
-![A camera lens separating into seven parts](previews/scroll-story.webp)
+### 3D models
+![72 detailed 3D objects, from a typewriter to a space helmet](previews/models.webp)
 
-### Endless gallery
-A wall of projects you drag in any direction. The cards bend like cloth.
+### Surfaces, calculated and not photographed
+![132 squares of paper, concrete, wood, stone, metal, cloth and sky](previews/surfaces.webp)
 
-![Coloured project cards bending while they are dragged](previews/drag-gallery.webp)
+### Icons that move
+![A wall of black and cream icons on yellow](previews/icons.webp)
 
-### 18 text effects
-Split-flap, typewriter, scramble, odometer, glitch, marker, liquid fill and more, in one file without dependencies.
+### Patterns
+![75 patterns from pinstripes to cats](previews/patterns.webp)
 
-![Several headline animations playing in a list](previews/text-effects.webp)
+### Palettes
+![80 colour palettes with two to five colours](previews/palettes.webp)
 
-### Physics playground
-Letter blocks and toys that fall, pile up and can be grabbed and thrown.
+## One object in front of its own name
 
-![Painted wooden letter blocks and toys being shaken and thrown, and toy rockets taking off](previews/physics-playground.webp)
+Ten poster-like first screens with a 3D object.
 
-### Music visualiser
-A disc that moves with a song you pick, the microphone, or a built-in demo tune.
+![Ten first screens: headphones, coffee pot, skateboard, record player, plant, loudspeaker, robot, perfume, typewriter and telescope](previews/posters.webp)
 
-![Rings of bars rising and falling with music](previews/music-visualiser.webp)
+## The same words, ten directions
 
-### Image effects
-Eight ways to change a picture, from the spot you click: water, breaking glass, fire, wet paint, dust, a turning page, a dive into the picture, and ink.
+An observatory invites people to see Saturn. The text never changes, the idea does.
 
-![Realistic landscapes changing through waves, falling glass, burning edges, dripping paint and dust](previews/image-effects.webp)
+![Ten designs with the same text: timetable, star chart, eyepiece, ticket, blackboard, travel poster, field notes, type only, night picture and brass plate](previews/directions.webp)
 
-### Fly-through world
-Scroll to fly up a river valley while the day goes from dawn to night. The cabin, boat, rocks, trees and eagles are Blender models, and the cabin door opens when you arrive.
+## Sections for normal pages
 
-![A river valley changing from morning to night, ending at a cabin with smoke from its chimney and an open door](previews/fly-through.webp)
+![Twelve page sections in different colours](previews/sections.webp)
 
-### Cursor effects
-An ink trail, a button that leans towards you, a spotlight and tilting cards.
+## Moving templates
 
-![A cursor drawing ink, lighting up hidden text and tilting cards](previews/cursor-effects.webp)
+| | |
+|---|---|
+| **Fly-through world.** Scroll up a river valley from dawn to night.<br>![A river valley changing from morning to night](previews/fly-through.webp) | **Photoreal landscapes.** Places you can step into.<br>![Dunes, a mountain lake, a snowy cabin and a coast](previews/landscapes.webp) |
+| **Image effects.** Water, breaking glass, fire, wet paint.<br>![Landscapes changing through waves, glass and fire](previews/image-effects.webp) | **Particles.** 60,000 points that become shapes, words or a model.<br>![Particles changing from a galaxy to a word](previews/particle-hero.webp) |
+| **3D model viewer.** Any `.glb` file, with animations and clickable points.<br>![A yellow robot dancing](previews/model-viewer.webp) | **Scroll story.** A product that comes apart as you scroll.<br>![A camera lens separating into seven parts](previews/scroll-story.webp) |
+| **Physics playground.** Letters and toys to grab and throw.<br>![Wooden letter blocks being thrown](previews/physics-playground.webp) | **Endless gallery.** Cards that bend like cloth.<br>![Project cards bending while they are dragged](previews/drag-gallery.webp) |
+| **A real page inside 3D.** Type on a 3D laptop.<br>![A task being typed on the screen of a 3D laptop](previews/html-in-3d.webp) | **Music visualiser.** Moves with your song.<br>![Rings of bars moving with music](previews/music-visualiser.webp) |
+| **18 text effects.** Split-flap, glitch, liquid and more.<br>![Several headline animations](previews/text-effects.webp) | **Cursor effects.** Ink, spotlight, tilting cards.<br>![A cursor drawing ink](previews/cursor-effects.webp) |
 
-### A real page inside 3D
-A 3D laptop with a working web page on its screen. You can click and type on it.
+There is also a cloud of [400,000 particles with WebGPU](assets/templates/webgpu-particles.html), and React versions of the model viewer and the particle cloud in [assets/react](assets/react).
 
-![A task being typed on the screen of a 3D laptop](previews/html-in-3d.webp)
+## It also checks its own work
 
-### 400,000 particles with WebGPU
-A cloud of ink you can stir. Browsers without WebGPU get a smaller version.
+`scripts/check-design.mjs` opens a page in Chrome, on a computer and a phone, and lists real mistakes: text that is hard to read, things that stick out of the screen, buttons too small for a finger, pictures without a description, and the habits that make a page look generated.
 
-![A cloud of dark particles swirling red where the cursor moves](previews/webgpu-particles.webp)
-
-There are also React versions of the model viewer and the particle cloud in [assets/react](assets/react).
+```bash
+node scripts/check-design.mjs http://localhost:5173/sites/bicycle.html
+```
 
 ## Install
 
@@ -108,7 +125,7 @@ Start a new Claude Code session and ask for something:
 
 You can also type `/immersive-web-design` to start it yourself.
 
-## Try the templates without Claude
+## Look at everything without Claude
 
 With [Node.js](https://nodejs.org) installed, run this in the folder:
 
@@ -116,51 +133,36 @@ With [Node.js](https://nodejs.org) installed, run this in the folder:
 node scripts/serve.mjs assets
 ```
 
-Then open one of these:
+Then open for example:
 
-- http://localhost:5173/templates/model-viewer.html
-- http://localhost:5173/templates/particle-hero.html
-- http://localhost:5173/templates/scroll-story.html
-- http://localhost:5173/templates/drag-gallery.html
-- http://localhost:5173/templates/text-effects.html
-- http://localhost:5173/templates/physics-playground.html
-- http://localhost:5173/templates/music-visualiser.html
-- http://localhost:5173/templates/image-effects.html
-- http://localhost:5173/templates/landscapes.html
-- http://localhost:5173/templates/fly-through.html
-- http://localhost:5173/templates/cursor-effects.html
-- http://localhost:5173/templates/html-in-3d.html
-- http://localhost:5173/templates/webgpu-particles.html
+- http://localhost:5173/sites/record-shop.html (also `bicycle`, `tile-workshop`, `mountain-railway`, `repair-shop`, `detective-novel`)
+- http://localhost:5173/templates/model-library.html
+- http://localhost:5173/templates/environments.html
+- http://localhost:5173/templates/surfaces.html
+- http://localhost:5173/templates/icons.html
+- http://localhost:5173/templates/sound-library.html
 
-They load their libraries and fonts from the internet, so you need a connection.
+All pages are in [assets/templates](assets/templates) and [assets/sites](assets/sites). They load fonts and some libraries from the internet, so you need a connection.
 
-## What's inside
+## What Claude reads
 
-| Path | Contents |
+[SKILL.md](SKILL.md) holds the way of working and says which part suits which job. The guides are read only when they are needed:
+
+| About | Guides |
 |---|---|
-| [SKILL.md](SKILL.md) | The workflow, and which technique suits which job |
-| [references/libraries.md](references/libraries.md) | Libraries with versions, licences and known clashes |
-| [references/3d-models.md](references/3d-models.md) | Loading, lighting, shrinking and fixing 3D models, and making them in Blender |
-| [references/landscapes.md](references/landscapes.md) | Realistic places, as pictures with depth or real 3D |
-| [assets/models](assets/models) | Cabin, jetty, boat, rocks, trees, laptop, lens and toys, ready to use |
-| [references/particles-and-shaders.md](references/particles-and-shaders.md) | Particle systems, backgrounds and image transitions |
-| [references/scroll-and-motion.md](references/scroll-and-motion.md) | GSAP, Lenis, CSS scroll animation, dragging |
-| [references/text-animations.md](references/text-animations.md) | The 18 effects and when to use them |
-| [references/ux-principles.md](references/ux-principles.md) | 58 interface rules with numbers |
-| [references/design-direction.md](references/design-direction.md) | Colour, type, layout and 17 sites worth studying |
-| [references/copywriting.md](references/copywriting.md) | Page copy that sounds like a person wrote it |
-| [references/performance-accessibility.md](references/performance-accessibility.md) | Speed, phones, reduced motion, fallbacks |
-| [references/webgpu.md](references/webgpu.md) | Very large particle counts and shaders written in JavaScript |
-| [references/gaussian-splats.md](references/gaussian-splats.md) | Showing 3D scans of real places |
-| [references/publishing.md](references/publishing.md) | Hosting, link previews, icons, forms and search |
-| [references/toolbox.md](references/toolbox.md) | Components, charts, fonts, sounds and other tools |
-| [scripts](scripts) | A small local server, a library version checker and two Blender tools |
+| Finding a design | [Example sites and how to find an idea](references/example-sites.md), [design process](references/design-process.md), [direction](references/design-direction.md), [techniques](references/design-techniques.md), [layout and type](references/layout-and-type.md), [font pairings](references/font-pairings.md), [palettes](references/color-palettes.md) |
+| Building pages | [Page recipes](references/page-recipes.md), [interface parts](references/ui-components.md), [interface rules](references/ux-principles.md), [writing](references/copywriting.md), [icons](references/icons.md) |
+| 3D | [Models](references/3d-models.md), [materials and light](references/materials-and-lighting.md), [places](references/environments.md), [landscapes](references/landscapes.md), [3D scans](references/gaussian-splats.md), [WebGPU](references/webgpu.md) |
+| Movement and look | [Particles and shaders](references/particles-and-shaders.md), [scrolling and motion](references/scroll-and-motion.md), [text animation](references/text-animations.md), [transitions](references/transitions.md), [surfaces](references/surfaces.md), [patterns](references/patterns.md), [sound](references/sound.md) |
+| Getting it online | [Speed and accessibility](references/performance-accessibility.md), [search engines and sharing](references/seo-and-sharing.md), [publishing](references/publishing.md) |
+| Tools | [Libraries](references/libraries.md), [toolbox](references/toolbox.md) |
 
 ## Credits
 
 - The topics, the text effects, the UX rules and many of the links come from the resources page at [kenisbuilding.com](https://kenisbuilding.com/resources). The guides are written in new words and the code is original.
-- The cabin, boat, trees, laptop, lens, toys, textures and landscapes were made for this repo in [Blender](https://www.blender.org), without outside photos or models. They have the same licence as the code.
+- All models except the robot below, all places, textures and landscapes were made for this repo in [Blender](https://www.blender.org), without outside photos or models. They have the same licence as the code.
 - The robot is "RobotExpressive" by Tomás Laulhé (CC0), loaded from the three.js examples.
+- The sounds are calculated with a script in [scripts/make_sounds](scripts/make_sounds), not recorded. The businesses in the example websites are invented.
 - Built with [three.js](https://threejs.org), [GSAP](https://gsap.com), [Lenis](https://lenis.darkroom.engineering), [Rapier](https://rapier.rs) and [three-html-render](https://github.com/repalash/three-html-render).
 
 ## Licence
