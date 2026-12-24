@@ -67,10 +67,10 @@ const ROOMS = { snow: ['linear-gradient(#5d7c9c,#93adc4)', 1], blizzard: ['linea
 const $ = s => document.querySelector(s), stage = $('.stage'), form = $('form'), cols = [...form.querySelectorAll('[type=color]')], title = n => (TITLES[n] ?? n).replace(/^./, c => c.toUpperCase()); let name, fx;
 for (const [g, list] of Object.entries(GROUPS)) { const d = document.createElement('div'); d.innerHTML = `<h2>${g}</h2><div></div>`; for (const n of list) { const b = Object.assign(document.createElement('button'), { textContent: title(n), onclick: () => pick(n) }); b.dataset.n = n; d.lastChild.append(b); } $('nav').append(d); }
 
-function options() { const i = Particles.info[name], o = {}; if (+form.count.value !== 1) o.count = Math.round(i.count * form.count.value); if (+form.speed.value !== 1) o.speed = +form.speed.value; if (+form.size.value !== 1) o.size = +form.size.value; const c = cols.map(x => x.value); if (c.join() !== i.colors.join()) o.colors = c; return o; }
+function options() { const i = Particles.info[name], o = {}; if (+form.count.value !== 1) o.count = Math.round(i.count * form.count.value); if (+form.speed.value !== 1) o.speed = +form.speed.value; if (+form.size.value !== 1) o.size = +(i.size * form.size.value).toFixed(2); const c = cols.map(x => x.value); if (c.join() !== i.colors.join()) o.colors = c; return o; }
 function run() { const t = fx?.time?.(); fx?.stop(); fx = Particles.play($('.fx'), name, { start: t ?? 9, ...options() }); }
 function pick(n) {
-  if (!Particles.info[n]) n = 'galaxy'; name = n; fx?.stop(); fx = null; history.replaceState(null, '', '#' + n); const [bg, day] = ROOMS[n] ?? ['#0a0d13'];
+  if (!Particles.info[n]) n = 'galaxy'; name = n; fx?.stop(); fx = null; history.replaceState(null, '', '#' + n); const [bg, day] = ROOMS[n] ?? [`linear-gradient(${Particles.info[n].behind})`];
   $('h1').textContent = title(n); document.body.style.background = bg; document.body.classList.toggle('day', !!day); document.body.style.setProperty('--bg', day ? '#f6f3ea' : '#0b0e14');
   for (const k of ['count', 'speed', 'size']) form[k].value = 1; Particles.info[n].colors.forEach((c, i) => cols[i].value = c);
   $('.hint').textContent = Particles.info[n].click ? 'Click anywhere to set it off.' : ['fish', 'magic', 'wave', 'bubbles'].includes(n) ? 'Move your cursor through it.' : '';
