@@ -3,8 +3,8 @@
 "name": "airplane",
 "title": "Airplane",
 "category": "travel",
-"kb": 337,
-"tris": 24444,
+"kb": 954,
+"tris": 40644,
 "parts": [
 "Propeller",
 "Wheel"
@@ -18,8 +18,8 @@
 "name": "alarm_clock",
 "title": "Alarm clock",
 "category": "home",
-"kb": 323,
-"tris": 22488,
+"kb": 718,
+"tris": 37684,
 "parts": [
 "Hammer",
 "Hour_Hand",
@@ -36,8 +36,8 @@
 "name": "armchair",
 "title": "Armchair",
 "category": "home",
-"kb": 647,
-"tris": 30000,
+"kb": 1111,
+"tris": 46000,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -46,8 +46,8 @@
 "name": "astronaut_helmet",
 "title": "Astronaut helmet",
 "category": "space",
-"kb": 350,
-"tris": 26292,
+"kb": 800,
+"tris": 39988,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -56,20 +56,20 @@
 "name": "balloon",
 "title": "Hot-air balloon",
 "category": "travel",
-"kb": 285,
-"tris": 15452,
+"kb": 867,
+"tris": 25168,
 "parts": [
 "Burner"
 ],
 "clips": [],
-"textures": 3
+"textures": 5
 },
 {
 "name": "barrel",
 "title": "Barrel",
 "category": "adventure",
-"kb": 478,
-"tris": 14204,
+"kb": 1091,
+"tris": 28796,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -78,8 +78,8 @@
 "name": "basketball",
 "title": "Basketball",
 "category": "sport",
-"kb": 323,
-"tris": 8800,
+"kb": 785,
+"tris": 13264,
 "parts": [
 "Ball"
 ],
@@ -92,8 +92,8 @@
 "name": "bicycle",
 "title": "Bicycle",
 "category": "travel",
-"kb": 509,
-"tris": 30956,
+"kb": 3862,
+"tris": 120335,
 "parts": [
 "Crank",
 "Wheel_Back",
@@ -118,8 +118,8 @@
 "name": "burger",
 "title": "Burger",
 "category": "food",
-"kb": 505,
-"tris": 30000,
+"kb": 1147,
+"tris": 47008,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -128,8 +128,8 @@
 "name": "cactus",
 "title": "Cactus",
 "category": "home",
-"kb": 478,
-"tris": 13554,
+"kb": 1274,
+"tris": 30210,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -138,8 +138,8 @@
 "name": "camera",
 "title": "Camera",
 "category": "tech",
-"kb": 452,
-"tris": 20846,
+"kb": 1213,
+"tris": 45918,
 "parts": [
 "Lens",
 "Screen"
@@ -151,35 +151,35 @@
 "name": "campfire",
 "title": "Campfire",
 "category": "travel",
-"kb": 804,
-"tris": 24560,
+"kb": 1891,
+"tris": 44040,
 "parts": [
 "Flames"
 ],
 "clips": [
 "Flicker"
 ],
-"textures": 3
+"textures": 5
 },
 {
 "name": "candle",
 "title": "Candle",
 "category": "home",
-"kb": 168,
-"tris": 8820,
+"kb": 576,
+"tris": 16452,
 "parts": [
 "Flame"
 ],
 "clips": [
 "Flicker"
 ],
-"textures": 3
+"textures": 5
 },
 {
 "name": "cassette",
 "title": "Cassette",
 "category": "tech",
-"kb": 192,
+"kb": 392,
 "tris": 13368,
 "parts": [
 "Reel_L",
@@ -194,8 +194,8 @@
 "name": "chess",
 "title": "Chess",
 "category": "home",
-"kb": 390,
-"tris": 14368,
+"kb": 1082,
+"tris": 40860,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -204,8 +204,8 @@
 "name": "coffee",
 "title": "Coffee",
 "category": "food",
-"kb": 174,
-"tris": 9244,
+"kb": 455,
+"tris": 17556,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -214,8 +214,8 @@
 "name": "compass",
 "title": "Compass",
 "category": "travel",
-"kb": 285,
-"tris": 12532,
+"kb": 1057,
+"tris": 46213,
 "parts": [
 "Lid",
 "Needle"
@@ -229,8 +229,8 @@
 "name": "crystals",
 "title": "Crystals",
 "category": "adventure",
-"kb": 378,
-"tris": 6876,
+"kb": 884,
+"tris": 17948,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -239,8 +239,8 @@
 "name": "cupcake",
 "title": "Cupcake",
 "category": "food",
-"kb": 405,
-"tris": 22362,
+"kb": 887,
+"tris": 29206,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -249,8 +249,8 @@
 "name": "desk_lamp",
 "title": "Desk lamp",
 "category": "home",
-"kb": 251,
-"tris": 14308,
+"kb": 661,
+"tris": 23972,
 "parts": [
 "Head"
 ],
@@ -263,8 +263,8 @@
 "name": "dice",
 "title": "Dice",
 "category": "adventure",
-"kb": 272,
-"tris": 25464,
+"kb": 1082,
+"tris": 46000,
 "parts": [
 "Die_1",
 "Die_2"
@@ -276,8 +276,8 @@
 "name": "donut",
 "title": "Donut",
 "category": "food",
-"kb": 421,
-"tris": 30000,
+"kb": 935,
+"tris": 46000,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -286,8 +286,8 @@
 "name": "drone",
 "title": "Drone",
 "category": "tech",
-"kb": 362,
-"tris": 33824,
+"kb": 937,
+"tris": 50184,
 "parts": [
 "Camera",
 "Rotor_BL",
@@ -305,8 +305,8 @@
 "name": "dumbbell",
 "title": "Dumbbell",
 "category": "sport",
-"kb": 207,
-"tris": 9332,
+"kb": 673,
+"tris": 30276,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -315,8 +315,8 @@
 "name": "football",
 "title": "Football",
 "category": "sport",
-"kb": 203,
-"tris": 12096,
+"kb": 668,
+"tris": 21248,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -325,8 +325,8 @@
 "name": "gamepad",
 "title": "Gamepad",
 "category": "tech",
-"kb": 225,
-"tris": 17552,
+"kb": 673,
+"tris": 28862,
 "parts": [
 "Buttons",
 "Stick_L",
@@ -341,8 +341,8 @@
 "name": "gears",
 "title": "Gears",
 "category": "adventure",
-"kb": 405,
-"tris": 17612,
+"kb": 1069,
+"tris": 44724,
 "parts": [
 "Gear_Big",
 "Gear_Mid",
@@ -357,8 +357,8 @@
 "name": "gift",
 "title": "Gift",
 "category": "home",
-"kb": 221,
-"tris": 8700,
+"kb": 1045,
+"tris": 45998,
 "parts": [
 "Lid"
 ],
@@ -371,8 +371,8 @@
 "name": "globe",
 "title": "Globe",
 "category": "home",
-"kb": 319,
-"tris": 21312,
+"kb": 709,
+"tris": 31908,
 "parts": [
 "Sphere"
 ],
@@ -385,8 +385,8 @@
 "name": "guitar",
 "title": "Guitar",
 "category": "home",
-"kb": 401,
-"tris": 18780,
+"kb": 838,
+"tris": 29572,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -395,9 +395,12 @@
 "name": "headphones",
 "title": "Headphones",
 "category": "tech",
-"kb": 333,
-"tris": 13984,
-"parts": [],
+"kb": 2351,
+"tris": 89998,
+"parts": [
+"Cup_Left",
+"Cup_Right"
+],
 "clips": [],
 "textures": 3
 },
@@ -419,8 +422,8 @@
 "name": "icecream",
 "title": "Ice cream",
 "category": "food",
-"kb": 677,
-"tris": 30000,
+"kb": 1339,
+"tris": 46000,
 "parts": [],
 "clips": [],
 "textures": 3
@@ -429,8 +432,8 @@
 "name": "keyboard",
 "title": "Keyboard",
 "category": "tech",
-"kb": 318,
-"tris": 20044,
+"kb": 850,
+"tris": 32922,
 "parts": [],
 "clips": [],
 "textures": 3
