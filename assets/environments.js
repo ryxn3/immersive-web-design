@@ -49,7 +49,7 @@ const LIST = /*LIST*/{
   savanna: ['Savanna', 'Fields', .5, 'dust', ['#6d4c20', '#cb8841', '#eee9e0'], 'crickets'],
   storm_plains: ['Storm over the plains', 'Fields', .5, 'dust', ['#1c2c3c', '#775a0b', '#c5ab86'], 'thunder-far'],
   tropical_beach: ['Tropical beach', 'Water', .5, 'mist', ['#2a3d24', '#acc7dc', '#dce3e5'], 'waves'],
-  karst_islands: ['Limestone islands', 'Water', .5, 'mist', ['#0c1f22', '#2f4249', '#c2d3e2'], 'waves'],
+  karst_islands: ['Limestone islands', 'Water', .5, 'mist', ['#163c37', '#707a6d', '#b7cee6'], 'waves'],
   lagoon: ['Lagoon', 'Water', .5, 'mist', ['#3c453e', '#79bbcb', '#d7e1e8'], 'waves'],
   basalt_coast: ['Basalt coast', 'Water', .5, 'mist', ['#1b191c', '#a79d94', '#fbf9f4'], 'waves'],
   lighthouse_cape: ['Lighthouse', 'Water', .5, 'mist', ['#27310d', '#8c8952', '#f7f3eb'], 'waves'],
