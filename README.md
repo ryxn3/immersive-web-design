@@ -137,9 +137,9 @@ With [Python](https://www.python.org) installed, run this in the folder. The pag
 python play.py
 ```
 
-`python play.py --phone` also makes it reachable from a phone in the same wifi.
+Every part has its own look: places like a park sign, transitions as film strips, models as a blueprint. `python play.py --phone` also makes it reachable from a phone in the same wifi.
 
-![The library as a page of pictures, and below it the same page with the stage switched on](previews/playground.webp)
+![Fifteen parts of the library, each with its own colours, typeface and layout](previews/playground.webp)
 
 Without Python, `node scripts/serve.mjs assets` does the same with [Node.js](https://nodejs.org), then open `templates/playground.html`.
 

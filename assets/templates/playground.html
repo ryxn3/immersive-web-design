@@ -43,7 +43,7 @@
   .rows .it { padding:.5rem .6rem; content-visibility:visible } .rows .it:hover, .small .it:hover { background:var(--hover) } .rows .it[aria-pressed=true], .small .it[aria-pressed=true] { background:var(--ink); color:var(--on) }
   .rows .it > span:last-child { font-size:.9375rem; padding:0 } .rows .it b { display:block; font-size:1.375rem; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
   .small .it { aspect-ratio:1; display:grid; place-items:center; font-size:1.5rem; content-visibility:auto; contain-intrinsic-size:auto 52px }
-  .sw { display:flex } .sw i { flex:1 } .sw i:first-child { flex:2 }
+  .it .sw { display:flex } .sw i { flex:1 } .sw i:first-child { flex:2 }
 
   #stage { grid-area:stage; position:relative; overflow:hidden; isolation:isolate; background:#17181a; container-type:size; min-height:0 }
   #stage:fullscreen { width:100vw; height:100vh }
@@ -53,7 +53,7 @@
   .words { position:absolute; z-index:3; left:5cqw; bottom:7cqh; max-width:84cqw; pointer-events:none; color:var(--c,#fff) }
   .words.half { max-width:52cqw }
   .words.card { background:var(--card); padding:2.5cqh 2.5cqw }
-  .words h1 { font-family:var(--head,inherit); font-weight:var(--hw,700); letter-spacing:var(--tr,-.02em); font-size:calc(var(--fs,9cqw) * var(--big,1)); line-height:1.02; text-wrap:balance; overflow-wrap:break-word }
+  .words h2 { font-family:var(--head,inherit); font-weight:var(--hw,700); letter-spacing:var(--tr,-.02em); font-size:calc(var(--fs,9cqw) * var(--big,1)); line-height:1.02; text-wrap:balance; overflow-wrap:break-word }
   .words p { font-family:var(--body,inherit); font-size:clamp(1rem,1.7cqw,1.6rem); line-height:1.45; margin-top:1.2em; max-width:34em; text-wrap:pretty }
   #stage:has(.shade:not([hidden]))::after { content:''; position:absolute; inset:25% 0 0; z-index:1; pointer-events:none; background:linear-gradient(to top, rgb(8 12 16/.62), rgb(8 12 16/.34) 45%, transparent) }
   #sign { font-size:clamp(3rem,9cqw,8rem); line-height:1; display:block; margin-bottom:.15em }
@@ -93,8 +93,90 @@
     body:not(.on) .find { padding:.5rem .75rem } body:not(.on) .list { padding:.25rem .75rem 2rem } body:not(.on) .grid { grid-template-columns:1fr 1fr; gap:.75rem .625rem } body:not(.on) .grid.small { grid-template-columns:repeat(5,1fr) } body:not(.on) .grid.rows { grid-template-columns:1fr }
     .find { padding:.5rem .75rem; flex-wrap:wrap } .find input { flex:1 0 100% } .find .btn { flex:1; text-align:center } .btn, .chip button { min-height:2.75rem }
   }
+
+  /* every part of the library has its own look: paper, ink, accent, a typeface and a way to lay things out */
+  :root[data-look] { --on:var(--paper); --bar:color-mix(in oklab, var(--ink) 5%, var(--paper)); --line:color-mix(in oklab, var(--ink) 20%, var(--paper)); --field:color-mix(in oklab, var(--ink) 8%, var(--paper)); --hover:color-mix(in oklab, var(--ink) 13%, var(--paper)); --edge:color-mix(in oklab, var(--ink) 62%, var(--paper)); --rim:color-mix(in oklab, var(--ink) 38%, var(--paper)); --hole:color-mix(in oklab, var(--ink) 16%, var(--paper)); --dim:color-mix(in oklab, var(--paper) 82%, var(--ink)); --press:color-mix(in oklab, var(--ink) 85%, var(--paper)); --ring:var(--accent) }
+  :root[data-look=places] { --paper:#e2ecdc; --ink:#17352a; --accent:#a23c0b; --soft:#50685c }
+  :root[data-look=places][data-dark] { --paper:#17352a; --ink:#f4ecc8; --accent:#f2b632; --soft:#a9ae92 }
+  :root[data-look=places] { --show:"Barlow Condensed" }
+  :root[data-look=surfaces] { --paper:#d3d7d5; --ink:#1b1d1c; --accent:#a8230f; --soft:#525554 }
+  :root[data-look=surfaces][data-dark] { --paper:#232625; --ink:#e6e8e5; --accent:#ff8f76; --soft:#a4a6a4 }
+  :root[data-look=surfaces] { --show:"Archivo" }
+  :root[data-look=patterns] { --paper:#ffbdd6; --ink:#1b1a8f; --accent:#b80f2c; --soft:#5644a1 }
+  :root[data-look=patterns][data-dark] { --paper:#1b1a8f; --ink:#ffbdd6; --accent:#ffe14d; --soft:#bf8fc2 }
+  :root[data-look=patterns] { --show:"Dela Gothic One" }
+  :root[data-look=moving] { --paper:#ece5ff; --ink:#1c1336; --accent:#b3145f; --soft:#635a7a }
+  :root[data-look=moving][data-dark] { --paper:#0d0b18; --ink:#eee8ff; --accent:#ff6fae; --soft:#a29db0 }
+  :root[data-look=moving] { --show:"Krona One" }
+  :root[data-look=pictures] { --paper:#ffd60a; --ink:#141210; --accent:#8f1d00; --soft:#64550e }
+  :root[data-look=pictures][data-dark] { --paper:#141210; --ink:#f4f2ea; --accent:#ffd60a; --soft:#a8a6a0 }
+  :root[data-look=pictures] { --show:"League Gothic" }
+  :root[data-look=particles] { --paper:#ff9176; --ink:#12134d; --accent:#12134d; --soft:#4b3157 }
+  :root[data-look=particles][data-dark] { --paper:#12134d; --ink:#ffe873; --accent:#ff7a5c; --soft:#aea066 }
+  :root[data-look=particles] { --show:"Bowlby One" }
+  :root[data-look=models] { --paper:#dfe9f9; --ink:#0f357f; --accent:#b5330d; --soft:#41609c }
+  :root[data-look=models][data-dark] { --paper:#123f9e; --ink:#ffffff; --accent:#ffe27a; --soft:#aebede }
+  :root[data-look=models] { --show:"Saira" }
+  :root[data-look=materials] { --paper:#f3d9dc; --ink:#3b0d1c; --accent:#96380c; --soft:#7a525d }
+  :root[data-look=materials][data-dark] { --paper:#3b0d1c; --ink:#f7ddc8; --accent:#efa85f; --soft:#b7968e }
+  :root[data-look=materials] { --show:"Bodoni Moda" }
+  :root[data-look=text] { --paper:#ff6a3a; --ink:#140a05; --accent:#fff6ef; --soft:#481f11 }
+  :root[data-look=text][data-dark] { --paper:#140a05; --ink:#ff8257; --accent:#fff6ef; --soft:#c76543 }
+  :root[data-look=text] { --show:"Anybody" }
+  :root[data-look=fonts] { --paper:#ffffff; --ink:#111111; --accent:#cf021b; --soft:#626262 }
+  :root[data-look=fonts][data-dark] { --paper:#111111; --ink:#ffffff; --accent:#ff6161; --soft:#aeaeae }
+  :root[data-look=fonts] { --show:"Abril Fatface" }
+  :root[data-look=palettes] { --paper:#ebebeb; --ink:#161616; --accent:#161616; --soft:#5e5e5e }
+  :root[data-look=palettes][data-dark] { --paper:#1e1e1e; --ink:#f1f1f1; --accent:#f1f1f1; --soft:#a9a9a9 }
+  :root[data-look=palettes] { --show:"Lexend" }
+  :root[data-look=icons] { --paper:#ffd928; --ink:#17150a; --accent:#a81d08; --soft:#665814 }
+  :root[data-look=icons][data-dark] { --paper:#1c1a0a; --ink:#ffd928; --accent:#ffffff; --soft:#b2981e }
+  :root[data-look=icons] { --show:"Baloo 2" }
+  :root[data-look=sounds] { --paper:#f6dfb4; --ink:#2a1a0e; --accent:#a83a06; --soft:#6b5943 }
+  :root[data-look=sounds][data-dark] { --paper:#20160f; --ink:#f6dfb4; --accent:#ee6c2d; --soft:#cdb48a }
+  :root[data-look=sounds] { --show:"Bricolage Grotesque" }
+  :root[data-look=sites] { --paper:#bfe8d6; --ink:#07382b; --accent:#a3204f; --soft:#376657 }
+  :root[data-look=sites][data-dark] { --paper:#06302f; --ink:#bff0de; --accent:#ff9ec0; --soft:#80afa2 }
+  :root[data-look=sites] { --show:"Caprasimo" }
+  :root[data-look=pages] { --paper:#cdbcff; --ink:#1d0b4a; --accent:#a60f49; --soft:#524080 }
+  :root[data-look=pages][data-dark] { --paper:#1d0b4a; --ink:#d9ccff; --accent:#7dffb0; --soft:#998ac1 }
+  :root[data-look=pages] { --show:"Darker Grotesque" }
+  .find input::placeholder { color:var(--soft); opacity:1 }
+  .top { display:grid; grid-template-columns:1fr auto; align-items:end; gap:1rem 2rem; padding:clamp(1rem,3vw,2.75rem) 0 clamp(1rem,2vw,1.75rem) } .top h1 { font:400 clamp(3rem,8.5vw,8rem)/.9 var(--show), sans-serif; letter-spacing:-.02em } .top h1 b { font-weight:inherit; color:var(--accent) } .top p { max-width:27ch; padding:0 } .on .top { display:none }
+  .kinds { display:flex; gap:0 1.3rem; overflow-x:auto; scrollbar-width:none; position:sticky; top:-.25rem; z-index:3; background:var(--paper); border-block:1px solid var(--line) } .kinds button { flex:none; min-height:3rem; min-width:2.75rem; white-space:nowrap; color:var(--soft) } .kinds button:hover { color:var(--ink) } .kinds button[aria-pressed=true] { color:var(--ink); font-weight:700; text-decoration:underline 2px; text-underline-offset:.35em } .kinds [data-sound-toggle] { margin-left:auto; text-decoration:none !important } .kinds [data-sound-toggle]::after { content:" off" } .kinds [data-sound-toggle][aria-pressed=true]::after { content:" on" } .on .kinds { display:none }
+  body:not(.on) .list h2 { position:static; background:none; font:400 clamp(1.5rem,2.4vw,2.1rem)/1.1 var(--show), sans-serif; padding:1.75rem 0 .9rem }
+
+  [data-in=places] :is(.top h1, h2) { font-weight:700 !important; letter-spacing:-.01em } [data-in=places] .it { position:relative; aspect-ratio:8/5; border-radius:4px; overflow:hidden } [data-in=places] .pic { height:100%; aspect-ratio:auto; border-radius:0 } body:not(.on) [data-in=places] .it > span:last-child { position:absolute; left:.5rem; bottom:.5rem; max-width:calc(100% - 1rem); padding:.15rem .55rem .2rem; border-radius:3px; background:var(--paper); color:var(--ink); font:700 1.125rem/1.2 var(--show), sans-serif }
+  [data-in=surfaces] :is(.top h1, h2) { font-weight:800 !important; font-stretch:125%; letter-spacing:-.045em } [data-in=surfaces] .top h1 { font-size:clamp(2.2rem,6.4vw,6rem) } [data-in=surfaces] .it { position:relative; border-radius:0 } [data-in=surfaces] .pic { aspect-ratio:1; border-radius:0 } body:not(.on) [data-in=surfaces] .grid { gap:0 } body:not(.on) [data-in=surfaces] .it > span:last-child { position:absolute; left:0; bottom:0; max-width:92%; padding:.3rem .6rem; background:var(--paper); color:var(--ink) }
+  [data-in=patterns] .pic { aspect-ratio:1; border-radius:50% } body:not(.on) [data-in=patterns] .it > span:last-child { text-align:center; padding-top:.6rem; white-space:normal } [data-in=patterns] .top h1 { font-size:clamp(2.4rem,7vw,6.5rem) }
+  [data-in=moving] .pic { aspect-ratio:1/2; border-radius:99rem } [data-in=moving] .pic canvas { border-radius:99rem } [data-in=moving] .it { border-radius:99rem } body:not(.on) [data-in=moving] .it > span:last-child { text-align:center; padding-top:.7rem } [data-in=moving] .top h1 { font-size:clamp(1.9rem,5.4vw,5rem); line-height:1 }
+  [data-in=pictures] .top h1 { font-size:clamp(4.5rem,13vw,12rem); line-height:.82; text-transform:lowercase } [data-in=pictures] h2 { font-size:clamp(2rem,3.4vw,3rem) } body:not(.on) [data-in=pictures] .grid { gap:1.75rem 0 } [data-in=pictures] .it { border-radius:0 } [data-in=pictures] .pic { box-sizing:content-box; border-radius:0; position:relative; background-clip:content-box; background-origin:content-box; padding:0 .3rem; border-block:1.5rem solid #000 } body:not(.on) [data-in=pictures] .it { position:relative; background:#000 } body:not(.on) [data-in=pictures] .it::before, body:not(.on) [data-in=pictures] .it::after { content:""; position:absolute; inset:.45rem 0 auto; height:.6rem; z-index:1; background:repeating-linear-gradient(90deg, transparent 0 .45rem, #f4f2ea .45rem 1.1rem, transparent 1.1rem 1.55rem) } body:not(.on) [data-in=pictures] .it::after { inset:auto 0 2.45rem } body:not(.on) [data-in=pictures] .it > span:last-child { height:2rem; background:var(--paper); color:var(--ink); padding:.35rem .3rem 0 }
+  [data-in=particles] .top h1 { font-size:clamp(2.4rem,7vw,6.6rem) } [data-in=particles] .it { border:3px solid var(--ink); border-radius:0 } [data-in=particles] .pic { border-radius:0; aspect-ratio:4/3 } body:not(.on) [data-in=particles] .it > span:last-child { background:var(--ink); color:var(--paper); padding:.45rem .7rem; font:400 1rem/1.3 var(--show), sans-serif }
+  [data-in=models] { background:linear-gradient(var(--line) 1px, transparent 1px) 0 0/2.5rem 2.5rem local, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/2.5rem 2.5rem local } [data-in=models] :is(.top h1, h2) { font-weight:600 !important; font-stretch:125%; letter-spacing:-.05em } [data-in=models] .top h1 { font-size:clamp(2.2rem,6.4vw,6rem) } body:not(.on) [data-in=models] .grid { gap:1px; } [data-in=models] .it { border-radius:0; outline:1px solid var(--ink); background:var(--paper) } [data-in=models] .pic { border-radius:0 } body:not(.on) [data-in=models] .it > span:last-child { border-top:1px solid var(--ink); padding:.5rem .7rem }
+  [data-in=materials] :is(.top h1, h2) { font-weight:600 !important; letter-spacing:-.035em } body:not(.on) [data-in=materials] .it { overflow:hidden } body:not(.on) [data-in=materials] .pic { width:200%; margin-left:-50%; border-radius:0; clip-path:inset(0 25% round 99rem 99rem 0 0) } body:not(.on) [data-in=materials] .it > span:last-child { text-align:center; padding-top:.6rem }
+  [data-in=text] .top h1 { font-weight:900; font-stretch:60%; font-size:clamp(4rem,13vw,12rem); line-height:.8 } body:not(.on) [data-in=text] .grid { grid-template-columns:1fr; gap:0 } body:not(.on) [data-in=text] h2 { display:none } body:not(.on) [data-in=text] .it { border-top:3px solid var(--ink); border-radius:0; padding:.35rem 0 .5rem } body:not(.on) [data-in=text] .it > span:last-child { font:900 clamp(2rem,5.6vw,5rem)/1.12 var(--show), sans-serif; font-stretch:110%; letter-spacing:-.03em } body:not(.on) [data-in=text] .it:nth-child(3n+2) > span:last-child { font-stretch:60% } body:not(.on) [data-in=text] .it:nth-child(3n) > span:last-child { font-stretch:145% }
+  [data-in=fonts] .top h1 { font-size:clamp(3.4rem,11vw,10rem); line-height:.85 } body:not(.on) [data-in=fonts] .grid { grid-template-columns:1fr; gap:0 } body:not(.on) [data-in=fonts] .it { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:.25rem 2rem; border-top:1px solid var(--ink); border-radius:0; padding:.6rem 0 .8rem } body:not(.on) [data-in=fonts] .it b { font-size:clamp(2rem,5vw,4.2rem); line-height:1.15 } body:not(.on) [data-in=fonts] .it:is(:hover, [aria-pressed=true]) { background:none; color:var(--accent) }
+  [data-in=palettes] :is(.top h1, h2) { font-weight:600 !important; letter-spacing:-.05em } body:not(.on) [data-in=palettes] h2 { display:none } body:not(.on) [data-in=palettes] .it { border-radius:0; background:var(--field) } body:not(.on) [data-in=palettes] .pic { flex-direction:column; aspect-ratio:3/4; border-radius:0 } body:not(.on) [data-in=palettes] .it > span:last-child { padding:.7rem .75rem 1rem; font-weight:600; font-size:1rem }
+  [data-in=icons] :is(.top h1, h2) { font-weight:800 !important; letter-spacing:-.04em; line-height:.8 } body:not(.on) [data-in=icons] .grid { gap:0; padding:1px 0 0 1px } body:not(.on) [data-in=icons] .it { border:1px solid var(--rim); margin:-1px 0 0 -1px; border-radius:0; font-size:2.25rem } body:not(.on) [data-in=icons] .it:hover { background:var(--ink); color:var(--paper) }
+  [data-in=sites] .top h1 { font-size:clamp(2.6rem,8vw,7.5rem) } [data-in=sites] .pic { border-radius:1.25rem } [data-in=sites] .it { border-radius:1.25rem } body:not(.on) [data-in=sites] h2, body:not(.on) [data-in=pages] h2, body:not(.on) [data-in=moving] h2, body:not(.on) [data-in=particles] h2 { display:none } body:not(.on) [data-in=sites] .it > span:last-child { font:400 1.6rem/1.2 var(--show), sans-serif; padding:.7rem .3rem 0 }
+  [data-in=pages] .top h1 { font-weight:900; font-size:clamp(4rem,12vw,11rem); line-height:.68; letter-spacing:-.05em; padding-bottom:.12em } [data-in=pages] .pic { border-radius:0; border:3px solid var(--ink) } body:not(.on) [data-in=pages] .it { border-radius:0 } body:not(.on) [data-in=pages] .it > span:last-child { font:900 1.75rem/1 var(--show), sans-serif; padding:.35rem 0 0; letter-spacing:-.02em }
+
+  [data-look=sounds] .items { font-family:var(--show), system-ui, sans-serif; font-size:1.0625rem } [data-in=sounds] .top h1 { font-weight:300; font-stretch:78%; font-size:clamp(3rem,10vw,9.5rem); line-height:.86; letter-spacing:-.045em } [data-in=sounds] .top h1 b { font-weight:800 } body:not(.on) [data-in=sounds] h2 { font-weight:700; font-stretch:85%; letter-spacing:-.02em; padding-top:clamp(1.75rem,3vw,3rem) }
+  .snd { display:grid; grid-template-columns:minmax(0,1fr) 48px; border-top:1px solid var(--line) } .rows .snd .it { display:grid; grid-template-columns:6.4rem minmax(0,1fr); gap:.9rem; align-items:center; min-height:64px; padding:.3rem 0 !important; content-visibility:auto; contain-intrinsic-size:auto 64px; border-radius:0 } .rows .snd .it, .rows .snd .it:is(:hover, [aria-pressed=true]) { background:none; color:var(--ink) }
+  .snd svg.wav { height:38px; width:100%; overflow:visible } .wav path { stroke:var(--soft); stroke-width:2; stroke-linecap:round; fill:none } .it:hover .wav path { stroke:var(--ink) } .it .wav .run { stroke:var(--accent); clip-path:inset(-10% 100% -10% 0) } .it.go .wav .run { clip-path:inset(-10% 0 -10% 0); transition:clip-path var(--ms) linear }
+  .rows .snd .it > span:last-child { white-space:normal; padding:0 } .rows .snd .it b { font:600 1.0625rem/1.2 inherit; font-family:inherit; font-size:1.0625rem !important; font-weight:600; line-height:1.2; white-space:normal } .snd small { display:block; font-size:.9rem; line-height:1.25; color:var(--soft) } .snd .cp { display:grid; place-items:center; color:var(--soft) } .snd .cp:hover, .snd .cp.ok { color:var(--accent) } .cp svg { width:20px } .on .snd { grid-template-columns:minmax(0,1fr) } .on .cp { display:none } .on .rows .snd .it { grid-template-columns:4rem minmax(0,1fr) }
+  .mixer { flex:none; background:var(--accent); color:var(--paper); display:flex; gap:1.6rem; align-items:center; padding:.35rem 1.25rem; overflow-x:auto } .mixer label { display:flex; align-items:center; gap:.6rem; white-space:nowrap; font-weight:650; min-height:3rem } .mixer input { width:7rem; accent-color:var(--paper) } .mixer button { min-height:3rem; margin-left:auto; white-space:nowrap; font-weight:700; text-decoration:underline; text-underline-offset:.25em }
+
+  @media (min-width:47.01rem) {
+    body:not(.on) [data-in=places] .grid { grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr)); gap:.6rem; grid-auto-flow:dense } body:not(.on) [data-in=places] .it:first-child { grid-area:span 2/span 2; aspect-ratio:auto } body:not(.on) [data-in=places] .it:first-child > span:last-child { font-size:1.75rem }
+    body:not(.on) [data-in=surfaces] .grid { grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr)) } body:not(.on) [data-in=patterns] .grid { grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr)); gap:1.75rem 1.25rem } body:not(.on) [data-in=moving] .grid { grid-template-columns:repeat(auto-fill,minmax(8.25rem,1fr)); gap:2rem 1.1rem }
+    body:not(.on) [data-in=pictures] .grid { grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)) } body:not(.on) [data-in=particles] .grid { grid-template-columns:repeat(auto-fill,minmax(16rem,1fr)); gap:1rem } body:not(.on) [data-in=materials] .grid { grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr)); gap:1.75rem 1.25rem }
+    body:not(.on) [data-in=palettes] .grid { grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr)); gap:1.25rem } body:not(.on) [data-in=sounds] .grid { grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:0 2.5rem } body:not(.on) [data-in=sites] .grid { grid-template-columns:1fr 1fr; gap:2.5rem 1.75rem } body:not(.on) [data-in=pages] .grid { grid-template-columns:repeat(auto-fill,minmax(18rem,1fr)); gap:2rem 1.25rem }
+  }
+  @media (max-width:47rem) { .top { grid-template-columns:1fr } body:not(.on) [data-in=fonts] .it { grid-template-columns:minmax(0,1fr); gap:0 } body:not(.on) [data-in=fonts] .it b { font-size:clamp(1.8rem,9vw,3rem) } body:not(.on) [data-in=text] .it > span:last-child { font-size:clamp(1.6rem,7.6vw,3rem) } body:not(.on) [data-in=sites] .grid { grid-template-columns:1fr; gap:1.5rem } body:not(.on) [data-in=pages] .it > span:last-child { font-size:1.35rem } body:not(.on) [data-in=palettes] .it > span:last-child { white-space:normal } body:not(.on) [data-in=sounds] .grid { grid-template-columns:1fr } }
+  @media (prefers-reduced-motion:no-preference) { ::view-transition-old(root) { animation:none } ::view-transition-new(root) { animation:look .5s cubic-bezier(.2,.8,.2,1) } @keyframes look { from { clip-path:inset(0 0 100% 0) } to { clip-path:inset(0) } } }
 </style>
-<script>try { const d = localStorage.getItem('playground-dark') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'on' : 'off'); if (d === 'on') document.documentElement.dataset.dark = ''; } catch {}</script>
+<script>{ const r = document.documentElement, k = r.dataset.look = /^#(\w+)\//.exec(location.hash)?.[1] ?? 'places'; let d = null; try { d = localStorage.getItem('playground-dark'); } catch {} if (d === 'on' || d !== 'light' && 'places moving pictures particles models materials sounds'.split(' ').includes(k)) r.dataset.dark = ''; }</script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }</script>
 </head>
 <body>
@@ -107,7 +189,7 @@
   <div id="ground"></div>
   <div id="three"></div>
   <div id="fx" aria-hidden="true"></div>
-  <div class="words"><span id="sign"></span><h1></h1><p></p></div>
+  <div class="words"><span id="sign"></span><h2></h2><p></p></div>
   <div id="page" hidden><div><strong></strong><a class="btn" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Open in its own tab</a><button class="btn main">Close this page</button></div><iframe title="Example page"></iframe></div>
 </main>
 <section class="desk" aria-label="What is on the stage">
@@ -128,6 +210,7 @@ const PAGES = ['components', 'sections', 'design-techniques', 'ten-directions', 
 const MAT = await fetch(A + 'materials.js').then(r => r.text()).then(t => [...t.matchAll(/(?:^  |, )(\w+): \['([^']+)', '([^']+)'/gm)].map(m => ({ id: m[1], title: m[2], group: m[3] })).filter(m => !/^(find|paint|bump)$/.test(m.id))).catch(() => []);
 
 // ---------- everything there is
+const KINDS = { buttons: 'Buttons and controls', messages: 'Messages and rewards', objects: 'Everyday objects', movement: 'Movement', impact: 'Impact', nature: 'Nature', places: 'Rooms and places', magic: 'Magic and machines', games: 'Games', music: 'Music and instruments' }, order = Object.keys(KINDS);
 const from = (info, f = x => x) => Object.entries(info).map(([id, i]) => f({ id, title: i.title ?? nice(id), group: i.group ?? '' }));
 const PARTS = {
   places: { title: 'Places', layer: 'ground', all: from(PLACES), pic: i => img(`environments/${i.id}-thumb.webp`) },
@@ -142,7 +225,7 @@ const PARTS = {
   fonts: { title: 'Fonts', layer: 'font', all: fonts.map(f => ({ id: f.name, title: f.head + ' + ' + f.text, group: nice(f.mood), more: f.name + ' ' + f.fits })), grid: 'rows', pic: i => { const f = fonts.find(x => x.name === i.id), b = el('b', { textContent: f.name }); b.style.fontWeight = f.headWeight; b.dataset.font = f.head; b.dataset.w = f.headWeight; seen.observe(b); return b; } },
   palettes: { title: 'Colours', layer: 'palette', all: PALETTES.map(p => ({ id: p.name, title: p.name, group: '', more: p.mood.join(' ') })), pic: i => { const d = el('span', { className: 'pic sw' }); d.innerHTML = PALETTES.find(p => p.name === i.id).colors.map(c => `<i style="background:${c}"></i>`).join(''); return d; } },
   icons: { title: 'Icons', layer: 'icon', all: from(Icons.info), grid: 'small', pic: i => { const s = el('i'); s.dataset.icon = i.id; return s; } },
-  sounds: { title: 'Sounds', layer: 'sound', all: sounds.map(s => ({ id: s.name, title: s.title, group: nice(s.category), more: s.use })), grid: 'rows' },
+  sounds: { title: 'Sounds', layer: 'sound', all: [...sounds].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category)).map(s => ({ id: s.name, title: s.title, group: KINDS[s.category] ?? nice(s.category), more: s.use })), grid: 'rows' },
   sites: { title: 'Whole websites', all: SITES.map(id => ({ id, title: nice(id), group: '', url: `sites/${id}.html` })), pic: i => sheet('sites', i.id) },
   pages: { title: 'Demo pages', all: PAGES.map(id => ({ id, title: nice(id), group: '', url: `templates/${id}.html` })), pic: i => sheet('pages', i.id) },
 };
@@ -192,7 +275,7 @@ const DRAW = {
     const go = way; way = 0; live.three.pause(false); await live.three.show(S.model, { ...S.o, way: go, words: !!(S.head || S.line) }); if (open === 'model') settings();
   },
   words() {
-    const w = $('.words'), h = $('.words h1'), f = fonts.find(x => x.name === S.font), p = pal(), k = S.ground?.[0], fresh = el('h1');
+    const w = $('.words'), h = $('.words h2'), f = fonts.find(x => x.name === S.font), p = pal(), k = S.ground?.[0], fresh = el('h2');
     if (f) { link(f.head, f.headWeight); link(f.text, f.textWeight); w.style.setProperty('--head', `"${f.head}"`); w.style.setProperty('--hw', f.headWeight); w.style.setProperty('--tr', f.tracking + 'em'); w.style.setProperty('--body', `"${f.text}"`); }
     fresh.textContent = S.head; h.replaceWith(fresh); $('.words p').textContent = S.line; w.hidden = !S.head && !S.line && !S.icon; if (!$('#stage').clientWidth) return;
     const longest = Math.max(4, ...S.head.split(' ').map(x => x.length)); w.style.setProperty('--fs', `min(${Math.min(9, (S.model ? 78 : 125) / longest, 150 / Math.sqrt(S.head.length * 12))}cqw, 19cqh)`); w.style.setProperty('--big', opt('big', 1));
@@ -204,7 +287,7 @@ const DRAW = {
   },
 };
 function fit() { // some effects do not break lines, and a small stage is quickly full
-  const w = $('.words'), h = $('.words h1'), box = $('#stage').getBoundingClientRect(); if (w.hidden || !h.textContent) return; const r = document.createRange(); r.selectNodeContents(h); const a = r.getBoundingClientRect(), k = Math.min(1, box.width * .95 / (a.right - box.left), box.height * .86 / w.offsetHeight);
+  const w = $('.words'), h = $('.words h2'), box = $('#stage').getBoundingClientRect(); if (w.hidden || !h.textContent) return; const r = document.createRange(); r.selectNodeContents(h); const a = r.getBoundingClientRect(), k = Math.min(1, box.width * .95 / (a.right - box.left), box.height * .86 / w.offsetHeight);
   if (k < .98) w.style.setProperty('--fs', `calc((${w.style.getPropertyValue('--fs')}) * ${k.toFixed(3)})`);
 }
 let fitting; new ResizeObserver(() => { clearTimeout(fitting); fitting = setTimeout(() => DRAW.words(), 250); }).observe($('#stage'));
@@ -250,16 +333,52 @@ async function draw(which = ['ground', 'fx', 'model', 'words'], quiet = false) {
   await Promise.all(which.map(k => DRAW[k]?.()));
 }
 
+// ---------- every part has its own look. The colours are in the style sheet
+const LOOKS = {
+  places: { dark: true, name: 'places', font: 'Barlow+Condensed:wght@700', say: 'Stand in one and look around. The arrow keys walk you to the next.' },
+  surfaces: { dark: false, name: 'surfaces', font: 'Archivo:wdth,wght@125,800', say: 'Paper, stone, wood and cloth. All of it is code, so it stays sharp at any size.' },
+  patterns: { dark: false, name: 'patterns', font: 'Dela+Gothic+One', say: 'They repeat without a seam. Click one to change its size and angle.' },
+  moving: { dark: true, name: 'moving colours', font: 'Krona+One', say: 'Slow colour for behind your words. Rest the mouse on one to wake it.' },
+  pictures: { dark: true, name: 'transitions', font: 'League+Gothic', say: 'Ways to get from one picture to the next.' },
+  particles: { dark: true, name: 'particles', font: 'Bowlby+One', say: 'Rest the mouse on one to set it off.' },
+  models: { dark: true, name: '3D models', font: 'Saira:wdth,wght@125,600', say: 'Turn them, pull them apart, change the light.' },
+  materials: { dark: true, name: 'materials', font: 'Bodoni+Moda:opsz,wght@11..96,600', say: 'Put them on your own shapes.' },
+  text: { dark: false, name: 'text effects', font: 'Anybody:wdth,wght@50..150,900', say: 'Rest the mouse on a name and it shows you what it does.' },
+  fonts: { dark: false, name: 'font pairs', font: 'Abril+Fatface', say: 'Every name is set in its own headline font.' },
+  palettes: { dark: false, name: 'palettes', font: 'Lexend:wght@600', say: 'Click one to try it, then copy the colours you like.' },
+  icons: { dark: false, name: 'icons', font: 'Baloo+2:wght@800', say: 'They move when you touch them. Click one to copy its code.' },
+  sounds: { dark: true, name: 'sounds', font: 'Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800', say: 'Click one to hear it. The background sounds keep playing, so you can mix a few.' },
+  sites: { dark: false, name: 'websites', font: 'Caprasimo', say: 'Six invented businesses, each with a finished site.' },
+  pages: { dark: false, name: 'demo pages', font: 'Darker+Grotesque:wght@900', say: 'Finished pages to take apart and reuse.' },
+};
+let kind = null, wish = null; try { wish = localStorage.getItem('playground-dark'); } catch {} // wish: on, light, or nothing: every part as it was drawn
+const dress = () => { const l = LOOKS[part]; document.documentElement.dataset.look = part; if (!document.getElementById('look-' + part)) document.head.append(el('link', { id: 'look-' + part, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${l.font}&display=swap` })); shade(wish === 'on' || wish !== 'light' && l.dark); };
+const visit = k => { const go = () => { part = k; kind = null; $('.find input').value = ''; dress(); list(); }; if (document.startViewTransition && !reduced && k !== part && !stageOn) document.startViewTransition(go); else go(); };
+const loops = new Map(), wave = p => p.map((v, i) => { const h = Math.max(.6, v ** .7 * 18), x = 2 + i * 3.1; return `M${x.toFixed(1)} ${(19 - h).toFixed(1)}V${(19 + h).toFixed(1)}`; }).join('');
+const soundTile = i => { const s = sounds.find(x => x.name === i.id), w = wave(s.peak), d = el('div', { className: 'snd' }), b = el('button', { className: 'it' }), c = el('button', { className: 'cp', title: 'Copy code' }); Object.assign(b.dataset, { part: 'sounds', id: i.id }); b.setAttribute('aria-pressed', isOn('sounds', i.id)); b.style.setProperty('--ms', s.ms + 'ms'); if (loops.has(i.id)) b.classList.add('go');
+  b.innerHTML = `<svg class="wav" viewBox="0 0 115 38" aria-hidden="true" preserveAspectRatio="none"><path d="${w}"/><path class="run" d="${w}"/></svg><span><b>${s.title}</b><small>${s.use}${s.loop ? '. Keeps going' : ''}</small></span>`; b.onclick = () => take('sounds', i);
+  c.setAttribute('aria-label', 'Copy the code for ' + s.title); c.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5"/><path d="M13.5 4V2.5h-10v11H5"/></svg>'; c.onclick = async () => { if (!await clip(s.loop ? `<section data-sound-loop="${s.name}" data-volume=".35">` : s.name.startsWith('hover') ? `<a data-sound-hover="${s.name}">` : `<button data-sound="${s.name}">`)) return; c.classList.add('ok'); say(s.title + ': the code is copied'); setTimeout(() => c.classList.remove('ok'), 1200); };
+  d.append(b, c); return d; };
+const mixer = () => { let m = $('.mixer'); if (!loops.size) return m?.remove(); if (!m) { m = el('div', { className: 'mixer' }); m.setAttribute('aria-label', 'Playing in the background'); const x = el('button', { textContent: 'Stop all' }); x.onclick = hush; m.append(x); $('.items').append(m); } for (const [id, o] of loops) if (!o.row.isConnected) m.lastChild.before(o.row); };
+const drop = id => { const o = loops.get(id); if (!o) return; o.l?.stop(); o.row.remove(); loops.delete(id); document.querySelector(`.it[data-part=sounds][data-id="${id}"]`)?.classList.remove('go'); mixer(); }, hush = () => [...loops.keys()].forEach(drop);
+function hear(id) { // in the library: short sounds play once, background sounds go on and off
+  const s = sounds.find(x => x.name === id), b = document.querySelector(`.it[data-part=sounds][data-id="${id}"]`); if (loops.has(id)) return drop(id); b?.classList.remove('go'); b?.offsetWidth;
+  if (s.loop) { const l = Sounds.loop(id, { volume: .6 }), row = el('label', { textContent: s.title }), v = el('input', { type: 'range', min: 0, max: 1.2, step: .02, value: .6 }); v.oninput = () => l.volume = +v.value; row.append(v); loops.set(id, { l, row }); mixer(); b?.classList.add('go'); return; }
+  Promise.resolve(Sounds.play(id, { vary: 0 })).then(ok => { if (!ok) return; b?.classList.add('go'); clearTimeout(b?.t); if (b) b.t = setTimeout(() => b.classList.remove('go'), s.ms + 150); }).catch(console.error);
+}
+function head() { const l = LOOKS[part], a = PARTS[part].all, gs = [...new Set(a.map(i => i.group))], h = el('header', { className: 'top' }), out = [h]; h.innerHTML = `<h1><b>${a.length}</b> ${l.name}</h1><p>${l.say}</p>`;
+  if (gs.length > 1) { const n = el('nav', { className: 'kinds' }); n.setAttribute('aria-label', 'Kinds'); n.append(...[null, ...gs].map(g => { const b = el('button', { textContent: g ? part === 'sounds' ? g.split(' and ')[0] : g : 'All' }); b.setAttribute('aria-pressed', kind === g); b.onclick = () => { kind = g; const y = n.offsetTop, x = n.scrollLeft, was = $('.list').scrollTop; list(); $('.list').scrollTop = Math.min(was, y); $('.kinds').scrollLeft = x; $('.kinds [aria-pressed=true]').focus({ preventScroll: true }); }; return b; })); if (part === 'sounds') { const t = el('button', { textContent: 'Sound' }); t.dataset.soundToggle = ''; t.setAttribute('aria-pressed', Sounds.on ?? true); n.append(t); } out.push(n); } return out; }
+
 // ---------- the list
 const isOn = (k, id) => { const l = PARTS[k].layer; if (!l) return false; const v = S[l]; return Array.isArray(v) ? v[0] === k && v[1] === id : v === id; };
 const marks = () => document.querySelectorAll('.it').forEach(b => b.setAttribute('aria-pressed', isOn(b.dataset.part, b.dataset.id)));
-const tile = (k, i) => { const P = PARTS[k], b = el('button', { className: 'it ' + (P.cls ?? '') }); Object.assign(b.dataset, { part: k, id: i.id }); b.setAttribute('aria-pressed', isOn(k, i.id)); if (P.pic) b.append(P.pic(i)); if (P.grid === 'small') { b.title = i.title; b.setAttribute('aria-label', i.title); } else b.append(el('span', { textContent: i.title })); b.onclick = () => take(k, i); return b; };
+const tile = (k, i) => { if (k === 'sounds') return soundTile(i); const P = PARTS[k], b = el('button', { className: 'it ' + (P.cls ?? '') }); Object.assign(b.dataset, { part: k, id: i.id }); b.setAttribute('aria-pressed', isOn(k, i.id)); if (P.pic) b.append(P.pic(i)); if (P.grid === 'small') { b.title = i.title; b.setAttribute('aria-label', i.title); } else b.append(el('span', { textContent: i.title })); b.onclick = () => take(k, i); return b; };
 const block = (title, k, items) => { const g = el('div', { className: 'grid ' + (PARTS[k].grid ?? '') }); g.append(...items.map(i => tile(k, i))); return title ? [el('h2', { textContent: title }), g] : [g]; };
 function list() {
-  const q = $('.find input').value.trim().toLowerCase(), box = $('.list'), out = []; box.scrollTop = 0;
-  document.querySelectorAll('.parts button').forEach(b => b.toggleAttribute('aria-current', !q && b.dataset.k === part)); document.querySelectorAll('.parts [aria-current]').forEach(b => b.setAttribute('aria-current', 'true'));
+  const q = $('.find input').value.trim().toLowerCase(), box = $('.list'), out = []; box.scrollTop = 0; if (q) delete box.dataset.in; else box.dataset.in = part;
+  document.querySelectorAll('.parts button').forEach(b => b.toggleAttribute('aria-current', !q && b.dataset.k === part)); document.querySelectorAll('.parts [aria-current]').forEach(b => { b.setAttribute('aria-current', 'true'); const n = b.parentNode; if (n.scrollWidth > n.clientWidth) n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; });
   if (q) { for (const k in PARTS) { const hit = PARTS[k].all.filter(i => `${i.title} ${i.id} ${i.group} ${i.more ?? ''}`.toLowerCase().includes(q)); if (hit.length) out.push(...block(`${PARTS[k].title} (${hit.length})`, k, hit.slice(0, 40))); } if (!out.length) out.push(el('p', { textContent: `Nothing is called “${q}”. Try a shorter word, like wood, rain or star.` })); }
-  else { const a = PARTS[part].all, gs = [...new Set(a.map(i => i.group))]; if (gs.length < 2) out.push(el('h2', { textContent: PARTS[part].title }), ...block('', part, a)); else gs.forEach(g => out.push(...block(g, part, a.filter(i => i.group === g)))); if (!a.length) out.push(el('p', { textContent: 'This part did not load. Start the page with python play.py.' })); }
+  else { const a = PARTS[part].all, gs = [...new Set(a.map(i => i.group))].filter(g => kind === null || g === kind); out.push(...head()); if (gs.length < 2 && kind === null) out.push(el('h2', { textContent: PARTS[part].title }), ...block('', part, a)); else gs.forEach(g => out.push(...block(g, part, a.filter(i => i.group === g)))); if (!a.length) out.push(el('p', { textContent: 'This part did not load. Start the page with python play.py.' })); }
   box.replaceChildren(...out); if (globalThis.Icons) Icons.scan(box);
 }
 function take(k, i) {
@@ -275,7 +394,7 @@ function take(k, i) {
 const EMPTY = { ground: null, fx: null, model: null, text: null, font: null, palette: null, icon: null, sound: null, head: '', line: '', o: {} };
 let mixed = S, at = 0;
 function solo(k, i) {
-  if (k === 'sounds') { S = { ...EMPTY, sound: i.id }; marks(); noise(); return; }
+  if (k === 'sounds') { S = { ...EMPTY, sound: i.id }; marks(); hear(i.id); return; }
   if (k === 'icons') { const b = document.querySelector(`.it[data-part=icons][data-id="${i.id}"] [data-icon]`); if (b) Icons.play(b); clip(`<i data-icon="${i.id}"></i>`).then(ok => ok && say(`${i.title}: the code is copied`)); return; }
   if (!one) at = $('.list').scrollTop; one = { k, i: PARTS[k].all.find(x => x.id === i.id) ?? i }; document.body.classList.add('one'); const l = PARTS[k].layer; open = l; own = false;
   if (!$('#page').hidden) { $('#page').hidden = true; $('#page iframe').src = 'about:blank'; }
@@ -289,10 +408,10 @@ function leave() { if (!one) return; one = null; document.body.classList.remove(
 const step = d => { if (!one) return; way = d; const a = PARTS[one.k].all, n = a.findIndex(x => x.id === one.i.id); solo(one.k, a[(n + d + a.length) % a.length]); const far = a[(n + 2 * d + 2 * a.length) % a.length].id; if (one.k === 'models') setTimeout(() => live.three?.early(far), 1500); if (one.k === 'places') live.ground?.api?.load?.(a[(n + 2 * d + 2 * a.length) % a.length].id).catch(() => {}); way = 0; };
 $('#back').onclick = leave; $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
 addEventListener('keydown', e => { if (!one || e.target.matches('input, select')) return; if (e.key === 'Escape') leave(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-function preview(on) { const from = one; leave(); stageOn = on; try { localStorage.setItem('playground-preview', on ? 'on' : 'off'); } catch {} document.body.classList.toggle('on', on); $('#show').textContent = on ? 'Hide preview' : 'Show preview'; $('#show').setAttribute('aria-pressed', on); if (on) { S = mixed; open = 'ground'; draw(); } else { mixed = S; one = {}; leave(); live.loop?.stop(); live.loop = null; } }
+function preview(on) { const from = one; leave(); hush(); stageOn = on; try { localStorage.setItem('playground-preview', on ? 'on' : 'off'); } catch {} document.body.classList.toggle('on', on); $('#show').textContent = on ? 'Hide preview' : 'Show preview'; $('#show').setAttribute('aria-pressed', on); if (on) { S = mixed; open = 'ground'; draw(); } else { mixed = S; one = {}; leave(); live.loop?.stop(); live.loop = null; } }
 $('#show').onclick = () => preview(!stageOn);
 const shade = on => { document.documentElement.toggleAttribute('data-dark', on); $('#dark').setAttribute('aria-pressed', on); if (one && S.model && ['#d8d9d5', '#212326'].includes(S.plain)) { S.plain = on ? '#212326' : '#d8d9d5'; draw(['ground', 'words'], true); } };
-shade('dark' in document.documentElement.dataset); $('#dark').onclick = () => { const on = !('dark' in document.documentElement.dataset); shade(on); try { localStorage.setItem('playground-dark', on ? 'on' : 'off'); } catch {} };
+dress(); $('#dark').onclick = () => { const on = !('dark' in document.documentElement.dataset); shade(on); wish = on ? 'on' : 'light'; try { localStorage.setItem('playground-dark', wish); } catch {} };
 // moving things play in their own tile while the mouse is on them
 let playing = null, soon; const still = () => { clearTimeout(soon); if (!playing) return; playing.stop(); playing = null; };
 $('.list').addEventListener('pointerover', e => { const b = e.target.closest?.('.it'); if (!b || b === playing?.b || e.pointerType === 'touch' || reduced) return; still(); const { part: k, id } = b.dataset, pic = b.querySelector('.pic'); if (!['particles', 'moving', 'text'].includes(k)) return;
@@ -301,7 +420,7 @@ $('.list').addEventListener('pointerleave', still); $('.list').addEventListener(
 function showPage(i) { const p = $('#page'); p.hidden = false; $('#page strong').textContent = i.title; $('#page a').href = $('#page iframe').src = A + i.url; $('#three').hidden = true; live.three?.pause(true); live.fx?.stop(); live.fx = null; }
 function closePage() { $('#page').hidden = true; $('#page iframe').src = 'about:blank'; draw(['fx', 'model']); }
 $('#page button').onclick = () => one ? leave() : closePage();
-for (const k in PARTS) { const b = el('button', { textContent: PARTS[k].title }); b.dataset.k = k; b.append(el('span', { textContent: PARTS[k].all.length })); b.onclick = () => { leave(); part = k; $('.find input').value = ''; list(); $('.list').scrollTop = 0; }; $('.parts').append(b); }
+for (const k in PARTS) { const b = el('button', { textContent: PARTS[k].title }); b.dataset.k = k; b.append(el('span', { textContent: PARTS[k].all.length })); b.onclick = () => { leave(); visit(k); }; $('.parts').append(b); }
 $('.find input').oninput = list;
 $('#stage').addEventListener('click', e => { if (!S.fx || !Particles.info[S.fx[1]]?.click) return; const b = e.currentTarget.getBoundingClientRect(); live.fx?.burst((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); });
 
@@ -362,7 +481,7 @@ ${[...js].map(n => `<script src="${CDN}${n}.js"><\/script>`).join('\n')}
 ${module}</html>\n`;
 }
 globalThis.Playground = { get state() { return S; }, code, take, PARTS, live };
-const deep = location.hash.match(/^#(\w+)\/(.+)$/); if (deep) stageOn = false; if (PARTS[deep?.[1]]) part = deep[1];
+const deep = location.hash.match(/^#(\w+)\/(.+)$/); if (deep) stageOn = false; if (PARTS[deep?.[1]]) { part = deep[1]; dress(); }
 list(); if (stageOn) preview(true); else { S = { ...EMPTY }; if (deep) { const i = PARTS[deep[1]]?.all.find(x => x.id === decodeURIComponent(deep[2])); if (i) solo(deep[1], i); } }
 </script>
 </body>
