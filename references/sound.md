@@ -1,6 +1,6 @@
 # Sound
 
-153 effects in `assets/sounds/*.mp3` (5.6 MB together, most under 30 KB), a player in `assets/sounds.js`, and a page to listen and mix in `assets/templates/sound-library.html`. All were made by script for this skill, so they are free to use. `scripts/make_sounds/` builds them again.
+548 effects in `assets/sounds/*.mp3` (20 MB together, but most are under 30 KB and only the ones you use travel with the page), a player in `assets/sounds.js`, and a page to listen and mix in `assets/templates/sound-library.html`. All were made by script for this skill, so they are free to use. `scripts/make_sounds/` builds them again.
 
 ## Use
 
@@ -41,6 +41,30 @@ Yes for games, music, stories, product films, installations, kids. Rarely for sh
 | Something heavy lands | `boom-short`, `stone-drop` | Once per page |
 | Build-up to a reveal | `rise-short`, then `hit-soft` exactly at the end | |
 | A place | `rain`, `waves`, `fire`, `crickets`, `wind-trees` | Two layers at most three |
+
+## Sets that belong together
+
+One material for every control, so the whole page feels like one object. Each has five: `tick-` (pointing), `click-`, `on-`, `off-`, `drop-`.
+
+`wood` `glass` `metal` `ceramic` `rubber` `stone` `brass` `tin` `bamboo` `felt` `card` `shell` `leather`
+
+One instrument for every message. Each has five: `notify-`, `success-`, `reminder-`, `error-`, `finish-`.
+
+`piano` `epiano` `vibes` `musicbox` `harp` `tone` `hang` `flute` `koto`
+
+| Page | Controls | Messages | Behind it |
+|---|---|---|---|
+| Furniture, joinery | `wood` | `vibes` | `room-workshop` |
+| Jewellery, watches | `glass` or `brass` | `harp` | nothing |
+| Pottery, cafe | `ceramic` | `epiano` | `rain-tent`, very soft |
+| Fashion, bags | `leather` or `felt` | `piano` | nothing |
+| Outdoor, travel | `stone` | `flute` | `river`, `breeze`, `harbour` |
+| Tea, Japan | `bamboo` | `koto` | `brook` |
+| Kids, toys | `rubber` | `musicbox` | `bees` |
+| Games, retro | `game-select`, `game-confirm`, `game-back` | `game-level`, `game-over` | |
+| Technology | `metal` | `tone` | `room-server`, `room-space` |
+
+Weather, water and rooms are loops: 57 of them, in `nature` and `places`. Trailers have their own set: `braam`, `rise-strings`, `hit-taiko`, `reverse-cymbal`.
 
 Stay in one material. Wooden clicks with wooden knocks, glass with bells. A mix of laser, coin and harp sounds like a toy box.
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>153 sounds for websites</title>
-<meta name="description" content="153 sound effects for websites. Listen, mix and copy the code.">
+<title>548 sounds for websites</title>
+<meta name="description" content="548 sound effects for websites. Listen, mix and copy the code.">
 <!--
   TEMPLATE: listen to every sound in ../sounds, mix the background ones, copy the code. Made from scratch for this skill, free to use.
   On your own page: <button data-sound="click-soft">, <a data-sound-hover="hover-tick">, <section data-sound-loop="waves">, plus sounds.js.
@@ -28,12 +28,12 @@
 <script src="../sounds/index.js"></script><script src="../sounds.js"></script>
 </head>
 <body>
-<header><h1><b>153</b> sounds</h1><p>Click one to hear it. The background sounds keep playing, so you can mix a few.</p></header>
+<header><h1><b>548</b> sounds</h1><p>Click one to hear it. The background sounds keep playing, so you can mix a few.</p></header>
 <nav class="bar" aria-label="Kinds of sound"><button data-c="all" aria-pressed="true">All</button><input type="search" placeholder="Search" aria-label="Search sounds"><button data-sound-toggle aria-label="Sound">Sound</button></nav>
 <main></main>
 <div class="mix" hidden aria-label="Playing in the background"><button>Stop all</button></div>
 <script>
-const list = window.SOUND_LIST, $ = s => document.querySelector(s), TITLES = { buttons: 'Buttons and controls', messages: 'Messages and rewards', objects: 'Everyday objects', movement: 'Movement', impact: 'Impact', nature: 'Nature', magic: 'Magic and machines', music: 'Music' }, live = new Map(); let cat = 'all';
+const list = window.SOUND_LIST, $ = s => document.querySelector(s), TITLES = { buttons: 'Buttons and controls', messages: 'Messages and rewards', objects: 'Everyday objects', movement: 'Movement', impact: 'Impact', nature: 'Nature', places: 'Rooms and places', magic: 'Magic and machines', games: 'Games', music: 'Music and instruments' }, live = new Map(); let cat = 'all';
 for (const c of Object.keys(TITLES)) { const b = document.createElement('button'); b.dataset.c = c; b.textContent = TITLES[c].split(' and ')[0]; b.setAttribute('aria-pressed', false); $('.bar input').before(b); }
 const wave = p => p.map((v, i) => { const h = Math.max(.6, v ** .7 * 18), x = 2 + i * 3.1; return `M${x.toFixed(1)} ${(19 - h).toFixed(1)}V${(19 + h).toFixed(1)}`; }).join('');
 function draw() {

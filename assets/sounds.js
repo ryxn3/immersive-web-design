@@ -1,4 +1,4 @@
-/* Sounds: plays the 153 effects in sounds/. No dependencies, plain script.
+/* Sounds: plays the 548 effects in sounds/. No dependencies, plain script.
    <button data-sound="click-soft">        on click          <a data-sound-hover="hover-tick">     when pointed at (mouse only)
    <h2 data-sound-view="boom-short">       once, when it scrolls into view
    <section data-sound-loop="waves">       plays softly while the section is on screen

@@ -25,7 +25,7 @@ Each belongs to an invented business and has one thing you can only do there: fl
 | [Patterns](assets/patterns.js) | 75 | Tiles, cloth, stripes, little pictures, in any colours |
 | [Palettes](assets/palettes.json) | 80 | Two to five colours, with readable text checked |
 | [Font pairings](assets/font-pairings.json) | 50 | Each with sizes, a palette and what it is good for |
-| [Sounds](assets/sounds) | 153 | Clicks, whooshes, chimes, rain, waves, machines |
+| [Sounds](assets/sounds) | 548 | Clicks, whooshes, chimes, rain, waves, machines |
 | [Particle effects](assets/particles.js) | 49 | Snow, sparks, fish, galaxies, confetti, one line each |
 | [Transitions](assets/transitions.js) | 41 + 16 | Between pictures (burning, ink, glass) and between pages |
 | [Page sections](assets/templates/sections.html) | 26 | Openings, prices, menus, bookings, footers that take any palette |
