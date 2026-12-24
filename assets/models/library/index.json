@@ -325,8 +325,8 @@
 "name": "gamepad",
 "title": "Gamepad",
 "category": "tech",
-"kb": 673,
-"tris": 28862,
+"kb": 786,
+"tris": 37522,
 "parts": [
 "Buttons",
 "Stick_L",
