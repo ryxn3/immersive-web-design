@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns made of code</title>
+<meta name="description" content="Stripes, checks, tiles, cloth and little pictures that repeat without a seam, in any colours and at any size.">
+<!--
+  TEMPLATE: all patterns in ../patterns.js as a swatch book. Link to one with #azulejo.
+  On your own page:  <section data-pattern="scales" data-colors="#12355b,#f4ead5"> ... </section>  <script src="patterns.js"></script>
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1b1a17; --paper:#fff } * { box-sizing:border-box; margin:0 } html,body { height:100% } body { font:450 1rem/1.35 "Familjen Grotesk",system-ui,sans-serif; color:var(--ink); background:var(--paper); display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); height:100svh; overflow:hidden }
+  button,input { font:inherit; color:inherit } button { cursor:pointer; border:0; background:none } :focus-visible { outline:3px solid #1d63ff; outline-offset:2px }
+  #cloth { position:relative; min-height:0 } .tag { position:absolute; left:clamp(.75rem,2.4vw,2.2rem); bottom:clamp(.75rem,2.4vw,2.2rem); width:min(23rem,calc(100% - 1.5rem)); background:var(--paper); padding:1.3rem 1.4rem 1.4rem; border-radius:2px; box-shadow:0 1px 1px #0003,0 12px 30px #0004 } .tag::before { content:""; position:absolute; right:1.2rem; top:1.2rem; width:.8rem; height:.8rem; border-radius:50%; box-shadow:inset 0 1px 3px #0009; background:#d9d6cd }
+  h1 { font-size:clamp(1.8rem,3vw,2.7rem); line-height:1; letter-spacing:-.04em; padding-right:2rem; margin-bottom:.9rem }
+  .row { display:grid; grid-template-columns:5rem 1fr; align-items:center; min-height:44px; border-top:1px solid #1b1a1722 } .row input[type=range] { width:100%; height:44px; accent-color:var(--ink) } .cols { display:flex; gap:.35rem } .cols input { width:100%; height:34px; padding:0; border:1px solid #1b1a1733; border-radius:2px; background:none } input::-webkit-color-swatch-wrapper { padding:0 } input::-webkit-color-swatch { border:0 }
+  .do { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin-top:.8rem } .do button { min-height:46px; font-weight:700; border-radius:2px; background:#ece9e0 } .do button:first-child { background:var(--ink); color:var(--paper) }
+  .book { overflow-y:auto; padding:0 clamp(.75rem,1.6vw,1.6rem) 3rem; scrollbar-width:thin } .book h2 { position:sticky; top:0; z-index:1; background:var(--paper); font-size:1.15rem; padding:1.1rem 0 .5rem; letter-spacing:-.01em } .wall { display:grid; grid-template-columns:repeat(auto-fill,minmax(7.4rem,1fr)); gap:.9rem .6rem }
+  .wall button { text-align:left; font-size:.95rem; line-height:1.2 } .wall i { display:block; aspect-ratio:1; margin-bottom:.35rem; border-radius:2px } .wall button:hover i { scale:1.03 } .wall [aria-current=true] { font-weight:700 } .wall [aria-current=true] i { outline:3px solid var(--ink); outline-offset:2px }
+  @media (max-width:800px) { body { grid-template-columns:1fr; grid-template-rows:62svh 1fr } .tag { padding:.9rem 1rem } .row.less { display:none } h1 { margin-bottom:.5rem; font-size:1.5rem } }
+</style>
+<script src="../patterns.js"></script>
+<script src="../palettes.js"></script>
+</head>
+<body>
+<section id="cloth"><form class="tag" onsubmit="return false"><h1></h1>
+  <div class="row">Colours<div class="cols"></div></div>
+  <label class="row">Size<input type="range" name="size" min="8" max="420"></label>
+  <label class="row less">Turned<input type="range" name="angle" min="0" max="90" step="5" value="0"></label>
+  <label class="row less">Drifting<input type="range" name="move" min="0" max="60" step="5" value="0"></label>
+  <div class="do"><button type="button" id="copy">Copy code</button><button type="button" id="save">Save as SVG</button><button type="button" id="mix">Other colours</button><button type="button" id="seed">Another version</button></div>
+</form></section>
+<nav class="book" aria-label="Patterns"></nav>
+<script>
+const $ = s => document.querySelector(s), form = $('form'), cloth = $('#cloth'), info = Patterns.info; let name, colors, seed = 1, palettes;
+palettes = PALETTES.map(p => p.colors);
+for (const g of [...new Set(Object.values(info).map(i => i.group))]) { const h = Object.assign(document.createElement('h2'), { textContent: g }), w = document.createElement('div'); w.className = 'wall'; for (const n of Patterns.names.filter(n => info[n].group === g)) { const b = document.createElement('button'); b.dataset.n = n; b.innerHTML = `<i></i>${info[n].title}`; b.firstChild.style.background = Patterns.css(n, { size: Math.max(14, info[n].size * .5) }); b.onclick = () => pick(n); w.append(b); } $('.book').append(h, w); }
+const options = () => { const o = { colors: colors.join(','), size: +form.size.value }; if (+form.angle.value) o.angle = +form.angle.value; if (+form.move.value) o.move = `${form.move.value} 0`; if (seed > 1) o.seed = seed; return o; };
+function draw() { cloth._pattern?.remove(); cloth.style.background = 'none'; const box = document.createElement('div'); box.style.cssText = 'position:absolute;inset:0'; cloth.querySelector(':scope > div')?.remove(); cloth.prepend(box); Patterns.put(box, name, options()); }
+function swatches() { $('.cols').replaceChildren(...colors.map((c, i) => { const e = Object.assign(document.createElement('input'), { type: 'color', value: c }); e.setAttribute('aria-label', `Colour ${i + 1}`); e.oninput = () => { colors[i] = e.value; draw(); }; return e; })); }
+function pick(n) { name = n; colors = [...info[n].colors]; seed = 1; form.size.value = info[n].size; $('h1').textContent = info[n].title; $('#seed').disabled = !info[n].random; $('#seed').style.opacity = info[n].random ? 1 : .45; history.replaceState(null, '', '#' + n); document.querySelectorAll('.wall button').forEach(b => b.setAttribute('aria-current', b.dataset.n === n)); $(`[data-n=${n}]`).scrollIntoView({ block: 'nearest' }); swatches(); draw(); }
+form.oninput = e => e.target.name && draw(); const say = (b, t) => { const old = b.textContent; b.textContent = t; setTimeout(() => b.textContent = old, 1400); };
+$('#mix').onclick = () => { const p = palettes[Math.floor(Math.random() * palettes.length)]; colors = colors.map((_, i) => p[i % p.length]); if (colors.length > p.length) colors[colors.length - 1] = p[1]; swatches(); draw(); };
+$('#seed').onclick = () => { seed++; draw(); };
+$('#copy').onclick = async e => { const o = options(), a = Object.entries(o).map(([k, v]) => ` data-${k}="${v}"`).join(''), b = e.currentTarget; try { await navigator.clipboard.writeText(`<section data-pattern="${name}"${a}>\n  Your content\n</section>\n<script src="patterns.js"><\/script>`); say(b, 'Copied'); } catch { say(b, 'Blocked'); } };
+$('#save').onclick = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([Patterns.svg(name, { ...options(), seed })], { type: 'image/svg+xml' })), download: name + '.svg' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+addEventListener('hashchange', () => info[location.hash.slice(1)] && location.hash.slice(1) !== name && pick(location.hash.slice(1))); pick(info[location.hash.slice(1)] ? location.hash.slice(1) : 'azulejo');
+</script>
+</body>
+</html>

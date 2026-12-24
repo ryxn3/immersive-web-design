@@ -1,0 +1,86 @@
+/* Page transitions: 16 ways to go from one page of a website to the next. Only CSS, no script.
+   1. Load this file on every page of the site.
+   2. Pick one:  <html data-page="cover">      Set --page-time and --page-color on html if you like.
+   Works for normal links between pages of the same site (Chrome, Edge, Safari). Other browsers simply change the page.
+   Inside one page:  document.startViewTransition(() => changeTheContent())
+   Something that should fly from page to page, such as a picture that becomes the next page's header, gets the same name on both:
+     style="view-transition-name: boat"
+   Parts that should stay put, such as the menu, get a name too:  header { view-transition-name: menu } */
+@view-transition { navigation: auto }
+html { --page-time: .6s; --page-ease: cubic-bezier(.7, 0, .2, 1); --page-color: #111 }
+html[data-page]::view-transition { background: var(--page-color) }
+html[data-page]::view-transition-old(root), html[data-page]::view-transition-new(root) { animation-duration: var(--page-time); animation-timing-function: var(--page-ease); animation-fill-mode: both; mix-blend-mode: normal; height: 100%; overflow: clip }
+html[data-page]::view-transition-new(root) { z-index: 1 }
+
+/* fade: the old page goes first, then the new one comes, so the two never mix */
+html[data-page=fade]::view-transition { background: none }
+html[data-page=fade]::view-transition-old(root) { animation-name: pt-out; animation-duration: calc(var(--page-time) * .4); animation-timing-function: ease-in }
+html[data-page=fade]::view-transition-new(root) { animation-name: pt-in; animation-duration: calc(var(--page-time) * .6); animation-delay: calc(var(--page-time) * .35); animation-timing-function: ease-out }
+/* rise: the new page comes up a little */
+html[data-page=rise]::view-transition-old(root) { animation-name: pt-out }
+html[data-page=rise]::view-transition-new(root) { animation-name: pt-rise; animation-timing-function: cubic-bezier(.2, .8, .2, 1) }
+/* push: both move to the left */
+html[data-page=push]::view-transition-old(root) { animation-name: pt-to-left }
+html[data-page=push]::view-transition-new(root) { animation-name: pt-from-right }
+/* cover: the new page slides over the old one, which moves more slowly and gets darker */
+html[data-page=cover]::view-transition-old(root) { animation-name: pt-behind }
+html[data-page=cover]::view-transition-new(root) { animation-name: pt-from-right; box-shadow: 0 0 60px #0008 }
+/* uncover: the old page is pulled away and the new one lies beneath */
+html[data-page=uncover]::view-transition-old(root) { animation-name: pt-to-left; z-index: 2; box-shadow: 0 0 60px #0008 }
+html[data-page=uncover]::view-transition-new(root) { animation-name: pt-beneath; z-index: 1 }
+/* sheet: the new page comes up from below like a sheet of paper */
+html[data-page=sheet]::view-transition-old(root) { animation-name: pt-sink }
+html[data-page=sheet]::view-transition-new(root) { animation-name: pt-from-below; animation-timing-function: cubic-bezier(.2, .85, .2, 1) }
+/* circle: opens from the middle, or from --page-x and --page-y */
+html[data-page=circle]::view-transition-old(root) { animation-name: pt-stay }
+html[data-page=circle]::view-transition-new(root) { animation-name: pt-circle }
+/* wipe, diagonal, doors, blinds: cut edges */
+html[data-page=wipe]::view-transition-old(root), html[data-page=diagonal]::view-transition-old(root), html[data-page=blinds]::view-transition-old(root), html[data-page=soft]::view-transition-old(root) { animation-name: pt-stay }
+html[data-page=wipe]::view-transition-new(root) { animation-name: pt-wipe }
+html[data-page=diagonal]::view-transition-new(root) { animation-name: pt-diagonal }
+html[data-page=doors]::view-transition-old(root) { animation-name: pt-doors; z-index: 2 }
+html[data-page=doors]::view-transition-new(root) { animation-name: pt-near; z-index: 1 }
+html[data-page=blinds]::view-transition-new(root) { mask: linear-gradient(#000 0 0) 0 0 / 100% 12.5%; animation-name: pt-blinds }
+/* soft: a blurred edge travels across */
+html[data-page=soft]::view-transition-new(root) { mask: linear-gradient(100deg, #000 45%, #0000 55%) 100% 0 / 320% 100% no-repeat; animation-name: pt-soft }
+/* zoom: into the old page, out of which the new one appears */
+html[data-page=zoom]::view-transition-old(root) { animation-name: pt-closer }
+html[data-page=zoom]::view-transition-new(root) { animation-name: pt-near-in }
+/* turn: like a card */
+html[data-page=turn]::view-transition-image-pair(root) { perspective: 1800px }
+html[data-page=turn]::view-transition-old(root) { animation-name: pt-turn-out; animation-timing-function: cubic-bezier(.6, 0, 1, .6); animation-duration: calc(var(--page-time) * .5) }
+html[data-page=turn]::view-transition-new(root) { animation-name: pt-turn-in; animation-timing-function: cubic-bezier(0, .4, .3, 1); animation-duration: calc(var(--page-time) * .5); animation-delay: calc(var(--page-time) * .5) }
+/* stack: the old page shrinks into the background, the new one lands on it */
+html[data-page=stack]::view-transition-old(root) { animation-name: pt-shrink }
+html[data-page=stack]::view-transition-new(root) { animation-name: pt-land; animation-timing-function: cubic-bezier(.2, .85, .2, 1) }
+/* flash: a short bright moment, for photographers */
+html[data-page=flash]::view-transition { background: #fff }
+html[data-page=flash]::view-transition-old(root) { animation-name: pt-out; animation-duration: calc(var(--page-time) * .15) }
+html[data-page=flash]::view-transition-new(root) { animation-name: pt-in; animation-delay: calc(var(--page-time) * .2); animation-timing-function: ease-out }
+
+@keyframes pt-in { from { opacity: 0 } }
+@keyframes pt-out { to { opacity: 0 } }
+@keyframes pt-stay { from, to { opacity: 1; transform: none } }
+@keyframes pt-rise { from { opacity: 0; transform: translateY(28px) } }
+@keyframes pt-to-left { from { opacity: 1 } to { opacity: 1; transform: translateX(-100%) } }
+@keyframes pt-from-right { from { opacity: 1; transform: translateX(100%) } to { opacity: 1 } }
+@keyframes pt-from-below { from { opacity: 1; transform: translateY(100%) } to { opacity: 1 } }
+@keyframes pt-behind { from { opacity: 1 } to { opacity: 1; transform: translateX(-28%); filter: brightness(.5) } }
+@keyframes pt-beneath { from { opacity: 1; transform: translateX(28%); filter: brightness(.5) } to { opacity: 1 } }
+@keyframes pt-sink { from { opacity: 1 } to { opacity: 1; transform: scale(.94); filter: brightness(.45) } }
+@keyframes pt-circle { from { opacity: 1; clip-path: circle(0 at var(--page-x, 50%) var(--page-y, 50%)) } to { opacity: 1; clip-path: circle(150vmax at var(--page-x, 50%) var(--page-y, 50%)) } }
+@keyframes pt-wipe { from { opacity: 1; clip-path: inset(0 0 0 100%) } to { opacity: 1; clip-path: inset(0) } }
+@keyframes pt-diagonal { from { opacity: 1; clip-path: polygon(0 0, 0 0, -60% 100%, -60% 100%) } to { opacity: 1; clip-path: polygon(0 0, 160% 0, 100% 100%, -60% 100%) } }
+@keyframes pt-doors { from { opacity: 1; clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%, 0 0, 100% 0, 100% 100%, 50% 100%, 50% 0, 100% 0) } to { opacity: 1; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%, 0 0, 100% 0, 100% 100%, 100% 100%, 100% 0, 100% 0) } }
+@keyframes pt-near { from { opacity: 1; transform: scale(1.12); filter: brightness(.5) } to { opacity: 1 } }
+@keyframes pt-blinds { from { opacity: 1; mask-image: linear-gradient(#000 0%, #0000 0%) } 0% { mask-image: linear-gradient(#000 0%, #0000 0%) } 20% { mask-image: linear-gradient(#000 20%, #0000 20%) } 40% { mask-image: linear-gradient(#000 40%, #0000 40%) } 60% { mask-image: linear-gradient(#000 60%, #0000 60%) } 80% { mask-image: linear-gradient(#000 80%, #0000 80%) } to { opacity: 1; mask-image: linear-gradient(#000 100%, #0000 100%) } }
+@keyframes pt-soft { from { opacity: 1; mask-position: 100% 0 } to { opacity: 1; mask-position: 0 0 } }
+@keyframes pt-closer { to { opacity: 0; transform: scale(1.5) } }
+@keyframes pt-near-in { from { opacity: 0; transform: scale(.8) } }
+@keyframes pt-turn-out { from { opacity: 1 } to { opacity: 1; transform: rotateY(90deg) } }
+@keyframes pt-turn-in { from { opacity: 1; transform: rotateY(-90deg) } to { opacity: 1 } }
+@keyframes pt-shrink { from { opacity: 1 } to { opacity: 0; transform: scale(.82) } }
+@keyframes pt-land { from { opacity: 0; transform: scale(1.12) } }
+
+/* people who asked for less movement get a short fade */
+@media (prefers-reduced-motion: reduce) { html[data-page]::view-transition-group(*), html[data-page]::view-transition-old(*), html[data-page]::view-transition-new(*) { animation-name: pt-stay !important; animation-duration: 1ms !important; animation-delay: 0s !important } }

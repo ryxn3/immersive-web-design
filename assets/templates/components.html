@@ -18,6 +18,7 @@
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px; padding:0 1.1rem; border:1.5px solid var(--ink); border-radius:var(--r); background:none; color:inherit; font-weight:650; text-decoration:none; transition:background .15s, translate .1s } .btn:hover { background:var(--soft) } .btn:active { translate:0 1px } .btn.main { background:var(--accent); border-color:var(--accent); color:var(--on-accent) } .btn.main:hover { background:color-mix(in oklab,var(--accent),#000 16%) } .btn:disabled { opacity:.5; cursor:not-allowed }
 .icon { width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:var(--r); background:none; color:inherit } .icon:hover { background:var(--soft) } .icon svg { width:20px } svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
 @media (prefers-reduced-motion:reduce) { *, ::before, ::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important } }
+  @media (pointer:coarse),(max-width:700px) { .top .logo { display:inline-flex; align-items:center; min-height:44px } }
 </style>
 <style>
   body { margin:0; background:#d7e2db; color:var(--ink); font:400 1rem/1.5 "Schibsted Grotesk",system-ui,sans-serif } html { scroll-behavior:smooth; scroll-padding-top:4.5rem }

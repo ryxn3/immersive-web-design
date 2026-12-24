@@ -1,0 +1,1002 @@
+[
+ {
+  "name": "Bakery window",
+  "head": "Young Serif",
+  "headWeight": 400,
+  "tracking": -0.02,
+  "text": "Figtree",
+  "textWeight": 400,
+  "mood": "warm",
+  "fits": "Bakeries, cafés, small shops",
+  "sample": [
+   "Sourdough at seven, gone by ten",
+   "We bake one batch a day. When the shelf is empty, we sweep the floor and go home."
+  ],
+  "palette": "Rust and ice",
+  "colors": [
+   "#7b2d14",
+   "#dcecf2",
+   "#dcecf2"
+  ]
+ },
+ {
+  "name": "Court report",
+  "head": "Newsreader",
+  "headWeight": 600,
+  "tracking": -0.025,
+  "text": "Public Sans",
+  "textWeight": 400,
+  "mood": "serious",
+  "fits": "Newspapers, law, research",
+  "sample": [
+   "The bridge nobody wanted to pay for",
+   "Three councils, eleven years and one very patient engineer. A story about concrete and signatures."
+  ],
+  "palette": "Winter coat",
+  "colors": [
+   "#e9e8ea",
+   "#23283a",
+   "#8a2f3f"
+  ]
+ },
+ {
+  "name": "Record sleeve",
+  "head": "Big Shoulders",
+  "headWeight": 900,
+  "tracking": -0.02,
+  "text": "Instrument Sans",
+  "textWeight": 400,
+  "mood": "loud",
+  "fits": "Music, events, sport",
+  "sample": [
+   "Three nights in the old depot",
+   "Doors at nine, first band at ten. Bring earplugs and a friend who can drive."
+  ],
+  "palette": "Signal",
+  "colors": [
+   "#ffd400",
+   "#111111",
+   "#b81619"
+  ]
+ },
+ {
+  "name": "Museum label",
+  "head": "Instrument Serif",
+  "headWeight": 400,
+  "tracking": -0.02,
+  "text": "Instrument Sans",
+  "textWeight": 400,
+  "mood": "calm",
+  "fits": "Museums, galleries, ceramics",
+  "sample": [
+   "Bowls made to be held",
+   "Forty pieces of everyday pottery from the river towns, shown without glass."
+  ],
+  "palette": "Film noir",
+  "colors": [
+   "#0f0e0d",
+   "#ece7dd",
+   "#d4a017"
+  ]
+ },
+ {
+  "name": "Night school",
+  "head": "Bricolage Grotesque",
+  "headWeight": 700,
+  "tracking": -0.035,
+  "text": "Bricolage Grotesque",
+  "textWeight": 400,
+  "mood": "friendly",
+  "fits": "Courses, clubs, communities",
+  "sample": [
+   "Learn to weld on Tuesdays",
+   "Eight evenings, six people, one very loud room. No experience needed."
+  ],
+  "palette": "Skate zine",
+  "colors": [
+   "#e8ff52",
+   "#131313",
+   "#d02056"
+  ]
+ },
+ {
+  "name": "Seed packet",
+  "head": "Gloock",
+  "headWeight": 400,
+  "tracking": -0.02,
+  "text": "Karla",
+  "textWeight": 400,
+  "mood": "warm",
+  "fits": "Gardening, food, farms",
+  "sample": [
+   "Tomatoes that taste of August",
+   "Old varieties, grown and dried on our own field. Sow from the middle of March."
+  ],
+  "palette": "Oxblood and sand",
+  "colors": [
+   "#5a0f18",
+   "#ecd9b8",
+   "#ecd9b8"
+  ]
+ },
+ {
+  "name": "Race number",
+  "head": "Anton",
+  "headWeight": 400,
+  "tracking": -0.01,
+  "text": "Archivo",
+  "textWeight": 400,
+  "mood": "loud",
+  "fits": "Sport, cycling, gyms",
+  "sample": [
+   "Forty kilometres before lunch",
+   "One loop around the lake, three water stops and a cake at the end."
+  ],
+  "palette": "Desert road",
+  "colors": [
+   "#f2dcc0",
+   "#3a2016",
+   "#a63c1f"
+  ]
+ },
+ {
+  "name": "Swiss desk",
+  "head": "Schibsted Grotesk",
+  "headWeight": 800,
+  "tracking": -0.045,
+  "text": "Schibsted Grotesk",
+  "textWeight": 400,
+  "mood": "clear",
+  "fits": "Software, agencies, offices",
+  "sample": [
+   "Invoices that write themselves",
+   "Take a photo of the receipt. We do the rest and tell you when it is paid."
+  ],
+  "palette": "Tropical night",
+  "colors": [
+   "#0c211c",
+   "#f4efda",
+   "#ff7f51"
+  ]
+ },
+ {
+  "name": "Fairy tale",
+  "head": "Fraunces",
+  "headWeight": 600,
+  "tracking": -0.03,
+  "text": "Nunito Sans",
+  "textWeight": 400,
+  "mood": "warm",
+  "fits": "Children's books, toys, theatre",
+  "sample": [
+   "The goose who kept a diary",
+   "A story in twelve short evenings, best read under a blanket."
+  ],
+  "palette": "Seventies kitchen",
+  "colors": [
+   "#f7e7c6",
+   "#3d2314",
+   "#b53f0e"
+  ]
+ },
+ {
+  "name": "Ship's log",
+  "head": "Libre Caslon Condensed",
+  "headWeight": 700,
+  "tracking": -0.02,
+  "text": "Libre Franklin",
+  "textWeight": 400,
+  "mood": "serious",
+  "fits": "Travel writing, history, sailing",
+  "sample": [
+   "Nine days to the outer islands",
+   "The wind turned on the third morning. After that nobody talked much."
+  ],
+  "palette": "Racing",
+  "colors": [
+   "#121416",
+   "#f4f4f2",
+   "#ff4326"
+  ]
+ },
+ {
+  "name": "Control room",
+  "head": "IBM Plex Sans Condensed",
+  "headWeight": 600,
+  "tracking": -0.015,
+  "text": "IBM Plex Sans",
+  "textWeight": 400,
+  "mood": "clear",
+  "fits": "Industry, energy, data",
+  "sample": [
+   "Every pump on one screen",
+   "See pressure, flow and faults for all 214 stations, and who is on duty tonight."
+  ],
+  "palette": "Old map",
+  "colors": [
+   "#efe2c4",
+   "#3a2c1c",
+   "#93402a"
+  ]
+ },
+ {
+  "name": "Perfume counter",
+  "head": "Bodoni Moda",
+  "headWeight": 500,
+  "tracking": -0.03,
+  "text": "Jost",
+  "textWeight": 400,
+  "mood": "elegant",
+  "fits": "Fashion, perfume, jewellery",
+  "sample": [
+   "Rain on warm stone",
+   "Three notes, nothing hidden. Made in batches of two hundred."
+  ],
+  "palette": "Porcelain",
+  "colors": [
+   "#f6f8fa",
+   "#162a56",
+   "#2f5bb0"
+  ]
+ },
+ {
+  "name": "Comic shop",
+  "head": "Bangers",
+  "headWeight": 400,
+  "tracking": 0.01,
+  "text": "Balsamiq Sans",
+  "textWeight": 400,
+  "mood": "playful",
+  "fits": "Comics, games, kids",
+  "sample": [
+   "Free comics while it rains",
+   "Come in, sit down, read something. The kettle is on until six."
+  ],
+  "palette": "Cobalt and butter",
+  "colors": [
+   "#1d3fbb",
+   "#ffe99a",
+   "#ffe99a"
+  ]
+ },
+ {
+  "name": "Hotel key",
+  "head": "Cormorant Garamond",
+  "headWeight": 500,
+  "tracking": -0.02,
+  "text": "Mulish",
+  "textWeight": 400,
+  "mood": "elegant",
+  "fits": "Hotels, weddings, wine",
+  "sample": [
+   "Eleven rooms and one long table",
+   "Dinner is at eight, for everybody, at the same time. It was like that in 1911 too."
+  ],
+  "palette": "Gallery wall",
+  "colors": [
+   "#ecebe8",
+   "#1b1b1b",
+   "#c1121f"
+  ]
+ },
+ {
+  "name": "Repair manual",
+  "head": "Barlow Condensed",
+  "headWeight": 700,
+  "tracking": -0.01,
+  "text": "Barlow",
+  "textWeight": 400,
+  "mood": "clear",
+  "fits": "Workshops, cars, tools",
+  "sample": [
+   "Brakes done by Thursday",
+   "Drop it off before nine. We call you once, with one price, before we start."
+  ],
+  "palette": "Moss and copper",
+  "colors": [
+   "#1b2419",
+   "#ebe6d3",
+   "#d98046"
+  ]
+ },
+ {
+  "name": "Poetry evening",
+  "head": "Gilda Display",
+  "headWeight": 400,
+  "tracking": -0.015,
+  "text": "Lora",
+  "textWeight": 400,
+  "mood": "calm",
+  "fits": "Poetry, literature, tea",
+  "sample": [
+   "Words for small rooms",
+   "Five poets, twenty chairs, no microphone."
+  ],
+  "palette": "Harbour",
+  "colors": [
+   "#eef2f1",
+   "#10263a",
+   "#bb4724"
+  ]
+ },
+ {
+  "name": "Arcade",
+  "head": "Rubik Mono One",
+  "headWeight": 400,
+  "tracking": -0.05,
+  "text": "Rubik",
+  "textWeight": 400,
+  "mood": "loud",
+  "fits": "Games, streaming, snacks",
+  "sample": [
+   "Insert one more coin",
+   "Forty machines from 1981 to 1994, all of them working, most of them sticky."
+  ],
+  "palette": "Violet and cream",
+  "colors": [
+   "#4b1fa8",
+   "#fdf3d8",
+   "#fdf3d8"
+  ]
+ },
+ {
+  "name": "Mountain hut",
+  "head": "Zilla Slab",
+  "headWeight": 700,
+  "tracking": -0.03,
+  "text": "Zilla Slab",
+  "textWeight": 400,
+  "mood": "warm",
+  "fits": "Hiking, outdoor, breweries",
+  "sample": [
+   "Soup until the last hiker",
+   "The hut is open from June to October. Take cash and a dry pair of socks."
+  ],
+  "palette": "Marrakesh",
+  "colors": [
+   "#f6e3cb",
+   "#3b1620",
+   "#b23a1e"
+  ]
+ },
+ {
+  "name": "Letterpress",
+  "head": "Libre Caslon Text",
+  "headWeight": 700,
+  "tracking": -0.025,
+  "text": "Libre Caslon Text",
+  "textWeight": 400,
+  "mood": "serious",
+  "fits": "Books, essays, printers",
+  "sample": [
+   "Set by hand, one line an hour",
+   "We print slowly, on a machine from 1932, and we like it that way."
+  ],
+  "palette": "Data room",
+  "colors": [
+   "#f5f7fa",
+   "#17202e",
+   "#2456c7"
+  ]
+ },
+ {
+  "name": "Neighbours",
+  "head": "Familjen Grotesk",
+  "headWeight": 700,
+  "tracking": -0.035,
+  "text": "Familjen Grotesk",
+  "textWeight": 400,
+  "mood": "friendly",
+  "fits": "Local projects, co-ops, tools",
+  "sample": [
+   "Borrow a drill from number 12",
+   "A shelf of tools for the whole street. Bring it back clean, that is the only rule."
+  ],
+  "palette": "Tomato and cream",
+  "colors": [
+   "#9f2318",
+   "#fff3e0",
+   "#fff3e0"
+  ]
+ },
+ {
+  "name": "Observatory",
+  "head": "Unbounded",
+  "headWeight": 500,
+  "tracking": -0.05,
+  "text": "Sora",
+  "textWeight": 400,
+  "mood": "futuristic",
+  "fits": "Science, space, technology",
+  "sample": [
+   "Saturn is up at nine",
+   "We open the dome on every clear Friday. Children stand on the box."
+  ],
+  "palette": "Jazz club",
+  "colors": [
+   "#170d14",
+   "#f7e6d0",
+   "#e0533d"
+  ]
+ },
+ {
+  "name": "Tailor",
+  "head": "Marcellus",
+  "headWeight": 400,
+  "tracking": -0.01,
+  "text": "Hanken Grotesk",
+  "textWeight": 400,
+  "mood": "elegant",
+  "fits": "Tailors, architects, watches",
+  "sample": [
+   "A jacket takes six weeks",
+   "Two fittings, forty hours by hand and one honest conversation about trousers."
+  ],
+  "palette": "Concrete and moss",
+  "colors": [
+   "#d9d8d4",
+   "#22231f",
+   "#526329"
+  ]
+ },
+ {
+  "name": "Market day",
+  "head": "Chivo",
+  "headWeight": 900,
+  "tracking": -0.045,
+  "text": "Chivo",
+  "textWeight": 400,
+  "mood": "loud",
+  "fits": "Food markets, delivery, print",
+  "sample": [
+   "Fish. Bread. Flowers. Saturday.",
+   "Forty stalls between the church and the canal, from seven until it is sold."
+  ],
+  "palette": "Blueprint",
+  "colors": [
+   "#0b3d91",
+   "#eef3ff",
+   "#eef3ff"
+  ]
+ },
+ {
+  "name": "Greenhouse",
+  "head": "DM Serif Display",
+  "headWeight": 400,
+  "tracking": -0.02,
+  "text": "DM Sans",
+  "textWeight": 400,
+  "mood": "warm",
+  "fits": "Plants, interiors, magazines",
+  "sample": [
+   "Plants for people who forget",
+   "Twelve kinds that survive holidays, dark halls and good intentions."
+  ],
+  "palette": "Festival",
+  "colors": [
+   "#fdf1d5",
+   "#20123a",
+   "#cc226a"
+  ]
+ },
+ {
+  "name": "Skate park",
+  "head": "Dela Gothic One",
+  "headWeight": 400,
+  "tracking": -0.03,
+  "text": "M PLUS 1",
+  "textWeight": 400,
+  "mood": "loud",
+  "fits": "Streetwear, skating, music",
+  "sample": [
+   "Concrete is a good teacher",
+   "Lessons for beginners of every age. Helmets are free, courage is not."
+  ],
+  "palette": "Teal and peach",
+  "colors": [
+   "#0b4749",
+   "#ffc9a3",
+   "#ffc9a3"
+  ]
+ },
+ {
+  "name": "Laboratory",
+  "head": "Red Hat Display",
+  "headWeight": 700,
+  "tracking": -0.035,
+  "text": "Red Hat Text",
+  "textWeight": 400,
+  "mood": "clear",
+  "fits": "Medicine, science, start-ups",
+  "sample": [
+   "A blood test without the needle",
+   "One drop, four minutes and a result your doctor can read."
+  ],
+  "palette": "Tidepool",
+  "colors": [
+   "#dfeceb",
+   "#14323a",
+   "#a4402f"
+  ]
+ },
+ {
+  "name": "Radio play",
+  "head": "Special Elite",
+  "headWeight": 400,
+  "tracking": -0.01,
+  "text": "Courier Prime",
+  "textWeight": 400,
+  "mood": "quirky",
+  "fits": "Podcasts, crime, stories",
+  "sample": [
+   "The caller did not hang up",
+   "A series in eight parts. Listen with the lights on."
+  ],
+  "palette": "Clinic",
+  "colors": [
+   "#f4faf9",
+   "#12353b",
+   "#0f766e"
+  ]
+ },
+ {
+  "name": "Fishing village",
+  "head": "Alfa Slab One",
+  "headWeight": 400,
+  "tracking": -0.02,
+  "text": "Source Sans 3",
+  "textWeight": 400,
+  "mood": "loud",
+  "fits": "Harbours, beer, burgers",
+  "sample": [
+   "Smoked this morning",
+   "Eel, mackerel and trout from the boats behind the shop."
+  ],
+  "palette": "Cinema lobby",
+  "colors": [
+   "#3b0a12",
+   "#f8e7cf",
+   "#e9b44c"
+  ]
+ },
+ {
+  "name": "Chess club",
+  "head": "Playfair",
+  "headWeight": 700,
+  "tracking": -0.02,
+  "text": "Work Sans",
+  "textWeight": 400,
+  "mood": "serious",
+  "fits": "Clubs, wine, whisky",
+  "sample": [
+   "Mondays are for losing well",
+   "Forty boards, one clock each, and nobody cares about your rating."
+  ],
+  "palette": "Workshop",
+  "colors": [
+   "#f0efe9",
+   "#20262b",
+   "#b64710"
+  ]
+ },
+ {
+  "name": "Yoga loft",
+  "head": "Tenor Sans",
+  "headWeight": 400,
+  "tracking": -0.02,
+  "text": "Mulish",
+  "textWeight": 400,
+  "mood": "calm",
+  "fits": "Yoga, spa, skin care",
+  "sample": [
+   "An hour without a screen",
+   "Phones stay in the basket by the door. The kettle stays on."
+  ],
+  "palette": "Graphite",
+  "colors": [
+   "#1c1e21",
+   "#eceff1",
+   "#58c4dd"
+  ]
+ },
+ {
+  "name": "Science fair",
+  "head": "Outfit",
+  "headWeight": 700,
+  "tracking": -0.04,
+  "text": "Outfit",
+  "textWeight": 400,
+  "mood": "friendly",
+  "fits": "Schools, apps, health",
+  "sample": [
+   "Build a volcano that works",
+   "Twenty experiments with things from the kitchen, sorted by how messy they get."
+  ],
+  "palette": "Honey",
+  "colors": [
+   "#fff4d9",
+   "#3b2607",
+   "#a35a00"
+  ]
+ },
+ {
+  "name": "Blueprint",
+  "head": "Sometype Mono",
+  "headWeight": 600,
+  "tracking": -0.05,
+  "text": "Sometype Mono",
+  "textWeight": 400,
+  "mood": "clear",
+  "fits": "Architecture, code, engineering",
+  "sample": [
+   "House on a steep slope",
+   "140 square metres on four levels. Timber above, concrete below."
+  ],
+  "palette": "Olive and paper",
+  "colors": [
+   "#3f4a1c",
+   "#f4f0df",
+   "#f4f0df"
+  ]
+ },
+ {
+  "name": "Cinema",
+  "head": "Limelight",
+  "headWeight": 400,
+  "tracking": -0.01,
+  "text": "Josefin Sans",
+  "textWeight": 400,
+  "mood": "retro",
+  "fits": "Cinemas, bars, theatres",
+  "sample": [
+   "Late show with live piano",
+   "Silent films every first Sunday, with somebody who has never played the same thing twice."
+  ],
+  "palette": "Lemon market",
+  "colors": [
+   "#fff9db",
+   "#1f2a1c",
+   "#c54800"
+  ]
+ },
+ {
+  "name": "Diner",
+  "head": "Lobster Two",
+  "headWeight": 700,
+  "tracking": -0.01,
+  "text": "Cabin",
+  "textWeight": 400,
+  "mood": "retro",
+  "fits": "Diners, ice cream, barbers",
+  "sample": [
+   "Pancakes all night long",
+   "Coffee gets refilled until you ask us to stop."
+  ],
+  "palette": "Ocean floor",
+  "colors": [
+   "#05262e",
+   "#dff3ee",
+   "#ff8a5b"
+  ]
+ },
+ {
+  "name": "Surf camp",
+  "head": "Rammetto One",
+  "headWeight": 400,
+  "tracking": -0.03,
+  "text": "Quicksand",
+  "textWeight": 500,
+  "mood": "playful",
+  "fits": "Surfing, holidays, ice cream",
+  "sample": [
+   "Salt in your hair by eight",
+   "A week of waves for complete beginners. Boards and breakfast are included."
+  ],
+  "palette": "Spice market",
+  "colors": [
+   "#fcefd9",
+   "#3a1a0a",
+   "#b03a0b"
+  ]
+ },
+ {
+  "name": "Old maps",
+  "head": "IM Fell English",
+  "headWeight": 400,
+  "tracking": -0.01,
+  "text": "EB Garamond",
+  "textWeight": 400,
+  "mood": "quirky",
+  "fits": "History, maps, antiques",
+  "sample": [
+   "Here the paper simply ends",
+   "Two hundred maps from people who had never been there."
+  ],
+  "palette": "Radio",
+  "colors": [
+   "#20160f",
+   "#f6dfb4",
+   "#ee6c2d"
+  ]
+ },
+ {
+  "name": "Typing pool",
+  "head": "Syne Mono",
+  "headWeight": 400,
+  "tracking": -0.04,
+  "text": "Space Mono",
+  "textWeight": 400,
+  "mood": "quirky",
+  "fits": "Art, code, events",
+  "sample": [
+   "Machines that write postcards",
+   "Tell one your secret. It will spell it wrong and post it anyway."
+  ],
+  "palette": "Bauhaus",
+  "colors": [
+   "#f2ead8",
+   "#141414",
+   "#c9281c"
+  ]
+ },
+ {
+  "name": "Gallery night",
+  "head": "Syne",
+  "headWeight": 800,
+  "tracking": -0.045,
+  "text": "Syne",
+  "textWeight": 400,
+  "mood": "quirky",
+  "fits": "Art, fashion, design schools",
+  "sample": [
+   "Nothing here is finished",
+   "Thirty students show what they are stuck on. Bring opinions."
+  ],
+  "palette": "Chalkboard",
+  "colors": [
+   "#22332b",
+   "#f3f1e6",
+   "#ffcf56"
+  ]
+ },
+ {
+  "name": "Farm shop",
+  "head": "Bitter",
+  "headWeight": 800,
+  "tracking": -0.035,
+  "text": "Bitter",
+  "textWeight": 400,
+  "mood": "warm",
+  "fits": "Farms, groceries, crafts",
+  "sample": [
+   "Eggs from birds with names",
+   "Six dozen a day. Gerda lays the blue ones."
+  ],
+  "palette": "Mexico City",
+  "colors": [
+   "#fff0dc",
+   "#2b1140",
+   "#c81d6b"
+  ]
+ },
+ {
+  "name": "Wedding tent",
+  "head": "Italiana",
+  "headWeight": 400,
+  "tracking": -0.01,
+  "text": "Raleway",
+  "textWeight": 400,
+  "mood": "elegant",
+  "fits": "Weddings, beauty, events",
+  "sample": [
+   "Under the walnut tree at four",
+   "Ceremony, cake, long shadows. Then we push the tables aside."
+  ],
+  "palette": "Night train",
+  "colors": [
+   "#10131f",
+   "#e9e4d6",
+   "#f2a65a"
+  ]
+ },
+ {
+  "name": "Toy box",
+  "head": "Baloo 2",
+  "headWeight": 800,
+  "tracking": -0.035,
+  "text": "Baloo 2",
+  "textWeight": 500,
+  "mood": "playful",
+  "fits": "Toys, kindergartens, pets",
+  "sample": [
+   "Blocks that never get old",
+   "Made from beech, sanded by hand and chewed by thousands."
+  ],
+  "palette": "Paper lantern",
+  "colors": [
+   "#fff1dd",
+   "#43121c",
+   "#c62a1d"
+  ]
+ },
+ {
+  "name": "Bank for people",
+  "head": "Onest",
+  "headWeight": 800,
+  "tracking": -0.045,
+  "text": "Onest",
+  "textWeight": 400,
+  "mood": "clear",
+  "fits": "Finance, insurance, apps",
+  "sample": [
+   "See where the month went",
+   "Every payment sorted, no advice unless you ask for it."
+  ],
+  "palette": "Midnight and moss",
+  "colors": [
+   "#14192b",
+   "#c6d6a4",
+   "#c6d6a4"
+  ]
+ },
+ {
+  "name": "Whisky label",
+  "head": "Playfair Display SC",
+  "headWeight": 700,
+  "tracking": -0.01,
+  "text": "Crimson Pro",
+  "textWeight": 400,
+  "mood": "serious",
+  "fits": "Distilleries, cigars, books",
+  "sample": [
+   "Twelve winters in one barrel",
+   "Cask 41 gave 218 bottles. We kept two."
+  ],
+  "palette": "Wetland",
+  "colors": [
+   "#e5e9e0",
+   "#233036",
+   "#46664a"
+  ]
+ },
+ {
+  "name": "Metro line",
+  "head": "Overpass",
+  "headWeight": 900,
+  "tracking": -0.045,
+  "text": "Overpass",
+  "textWeight": 400,
+  "mood": "clear",
+  "fits": "Transport, cities, signs",
+  "sample": [
+   "Line 4 runs all night",
+   "Every ten minutes until six. Mind the step at Harbour Street."
+  ],
+  "palette": "Sailcloth",
+  "colors": [
+   "#fbf8ef",
+   "#1b2f5b",
+   "#1c62b5"
+  ]
+ },
+ {
+  "name": "Robot lab",
+  "head": "Chakra Petch",
+  "headWeight": 700,
+  "tracking": -0.03,
+  "text": "Chakra Petch",
+  "textWeight": 400,
+  "mood": "futuristic",
+  "fits": "Robotics, games, hardware",
+  "sample": [
+   "It walks. Mostly.",
+   "Version nine can climb stairs and has only fallen on one professor."
+  ],
+  "palette": "Aurora night",
+  "colors": [
+   "#08111f",
+   "#e6f4ef",
+   "#37d69a"
+  ]
+ },
+ {
+  "name": "Desert motel",
+  "head": "Bowlby One",
+  "headWeight": 400,
+  "tracking": -0.03,
+  "text": "Karla",
+  "textWeight": 400,
+  "mood": "retro",
+  "fits": "Road trips, bars, records",
+  "sample": [
+   "Pool, ice, no questions",
+   "Twelve rooms on the old highway. The sign has been blinking since 1968."
+  ],
+  "palette": "Bakery",
+  "colors": [
+   "#fbeedd",
+   "#4a2414",
+   "#a8431a"
+  ]
+ },
+ {
+  "name": "Silent retreat",
+  "head": "Spectral",
+  "headWeight": 300,
+  "tracking": -0.025,
+  "text": "Spectral",
+  "textWeight": 400,
+  "mood": "calm",
+  "fits": "Retreats, essays, tea",
+  "sample": [
+   "Say nothing until Sunday",
+   "Three days in the hills. Your voice will be here when you want it back."
+  ],
+  "palette": "Late diner",
+  "colors": [
+   "#1a1026",
+   "#ffeedd",
+   "#ff5d73"
+  ]
+ },
+ {
+  "name": "Street food",
+  "head": "Bungee",
+  "headWeight": 400,
+  "tracking": -0.02,
+  "text": "Hind",
+  "textWeight": 400,
+  "mood": "loud",
+  "fits": "Food trucks, festivals, stickers",
+  "sample": [
+   "Noodles worth the queue",
+   "Pulled by hand in front of you. Hot means hot."
+  ],
+  "palette": "Swimming pool",
+  "colors": [
+   "#d9f3f7",
+   "#0a2f5a",
+   "#c5331c"
+  ]
+ },
+ {
+  "name": "Watchmaker",
+  "head": "Cinzel",
+  "headWeight": 600,
+  "tracking": -0.02,
+  "text": "Alegreya Sans",
+  "textWeight": 400,
+  "mood": "elegant",
+  "fits": "Watches, antiques, law",
+  "sample": [
+   "Made to be repaired",
+   "Every part has a number, and we still have a drawer for each of them."
+  ],
+  "palette": "Vinyl shop",
+  "colors": [
+   "#26190f",
+   "#f5e4c8",
+   "#f08a24"
+  ]
+ },
+ {
+  "name": "Weather station",
+  "head": "Martian Mono",
+  "headWeight": 600,
+  "tracking": -0.07,
+  "text": "Archivo",
+  "textWeight": 400,
+  "mood": "futuristic",
+  "fits": "Data, science, climate",
+  "sample": [
+   "Fog by six, gone by nine",
+   "Readings from 340 roofs, sent every minute by people who like clouds."
+  ],
+  "palette": "Arcade",
+  "colors": [
+   "#120b2e",
+   "#f3efff",
+   "#ff3d81"
+  ]
+ }
+]

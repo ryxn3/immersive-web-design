@@ -54,6 +54,7 @@ Anything that moves by itself for more than five seconds needs a way to pause it
 - One `h1`, headings in order, real `main`, `nav` and `footer`.
 - Don't convey meaning by colour alone.
 - Sound is off until someone turns it on.
+- In the EU this is also a law for many shops and services sold to consumers: the European Accessibility Act, in Germany the BFSG, in force since 28 June 2025. Very small service companies are exempt. The usual yardstick is WCAG 2.1 AA. For a client project, say so early and let a lawyer decide whether it applies.
 
 ## No WebGL
 

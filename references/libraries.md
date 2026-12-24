@@ -23,6 +23,10 @@ Use one animation library per page. GSAP and Motion both writing to the same ele
 | @google/model-viewer | 4.4.0 | Apache-2.0 | One HTML tag that shows a model, with AR on phones |
 | @splinetool/runtime | 2.0.259 | none stated on npm | Showing scenes made in the Spline editor. Heavy, check their terms |
 | babylonjs | 9.40.0 | Apache-2.0 | Full engine with physics, GUI and inspector. Good for games |
+| @babylonjs/core | 9.40.0 | Apache-2.0 | The same engine in pieces, so a page only loads what it uses |
+| playcanvas | 2.25.0 | MIT | Game engine with an online editor. Good on phones |
+| aframe | 1.8.0 | MIT | 3D and VR written as HTML tags. Quick for headsets |
+| zdog | 1.1.3 | MIT | Round, flat-coloured pseudo 3D. No release since 2022 |
 | ogl | 1.0.11 | Unlicense | Very small WebGL layer when one shader is all you need |
 | three-mesh-bvh | 0.10.1 | MIT | Fast raycasting on heavy models |
 | troika-three-text | 0.54.0 | MIT | Sharp text inside a 3D scene |
@@ -48,6 +52,7 @@ Use one animation library per page. GSAP and Motion both writing to the same ele
 | pixi.js | 8.24.0 | MIT | Fast 2D: sprites, filters, thousands of images |
 | postprocessing | 6.39.6 | Zlib | Merged effects such as bloom and depth of field. Needs three below 0.188 |
 | @react-three/postprocessing | 3.2.2 | MIT | The same for React |
+| vanta | 0.5.24 | MIT | Animated backgrounds. No release since 2022 and seen on many sites, `backgrounds.js` is fresher |
 | p5 | 2.4.0 | LGPL-2.1 | Sketches and generative art |
 
 Skip `vanta` and `curtainsjs` for new work. They have had no release since 2022 and 2024.
@@ -62,6 +67,15 @@ Skip `vanta` and `curtainsjs` for new work. They have had no release since 2022 
 | animejs | 5.1.0 | MIT | Small framework-free timelines, SVG, draggable, scroll |
 | @lottiefiles/dotlottie-web | 0.85.0 | MIT | Playing After Effects animations |
 | @rive-app/canvas | 2.61.0 | MIT | Interactive animations with states, made in Rive |
+| @react-spring/web | 10.1.2 | MIT | Spring movement for React |
+| locomotive-scroll | 5.1.2 | MIT | Smooth scroll with parallax attributes, built on Lenis |
+| swup | 4.10.0 | MIT | Page transitions for normal multi-page sites. The browser's own View Transitions often do the job, see `design-techniques.md` |
+| @barba/core | 2.10.3 | MIT | The same, older, usually paired with GSAP |
+| lottie-web | 5.13.0 | MIT | Older Lottie player. Prefer dotlottie-web, whose files are smaller |
+| splitting | 1.1.0 | MIT | Splits text into letters for CSS. GSAP SplitText does more |
+| aos | 2.3.4 | MIT | Fade in on scroll. No release since 2022, and CSS scroll animation replaces it |
+| typed.js | 3.0.0 | GPL-3.0 | Typing text. The licence doesn't suit closed projects, `text-effects.js` has the same effect |
+| fullpage.js | 4.0.41 | GPL-3.0 or paid | Full-screen snapping. CSS `scroll-snap` does it for free |
 | @theatre/core | 0.7.2 | Apache-2.0 | Visual timeline editor. No release since 2024 |
 
 The GSAP licence is not MIT. It is free on commercial sites, but read it before building a competing animation tool: https://gsap.com/standard-license
@@ -70,7 +84,7 @@ motion and animejs had major releases recently. Read their current docs instead 
 
 ## 5. UI pieces
 
-`embla-carousel` 8.6.0 (MIT, small carousel), `swiper` 14.5.0 (MIT, feature-heavy carousel), `@floating-ui/react` 0.27.20 (MIT, menus and tooltips), `sonner` 2.0.8 (MIT, toasts), `vaul` 1.1.2 (MIT, bottom sheet, no release since 2024), `@number-flow/react` 0.6.2 (MIT, rolling numbers).
+`photoswipe` 5.4.4 (MIT, picture viewer with pinch zoom), `embla-carousel` 8.6.0 (MIT, small carousel), `swiper` 14.5.0 (MIT, feature-heavy carousel), `@floating-ui/react` 0.27.20 (MIT, menus and tooltips), `sonner` 2.0.8 (MIT, toasts), `vaul` 1.1.2 (MIT, bottom sheet, no release since 2024), `@number-flow/react` 0.6.2 (MIT, rolling numbers).
 
 ## 6. Charts
 

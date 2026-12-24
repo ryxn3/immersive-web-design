@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barro Azul, painted tiles from Porto</title>
+<meta name="description" content="A small workshop that paints wall tiles by hand. Lay your own wall on this page and see what it costs.">
+<!--
+  EXAMPLE SITE: a tile workshop (invented). Idea: the page itself is a tiled wall. Every panel is as wide as a whole number of
+  tiles, and choosing another tile turns the whole wall over, one tile after another, from where you clicked.
+  Uses ../patterns.js and ../sounds.js. The calculator is real: change PRICE, BOX and SPARE below.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --t:120px; --blue:#1b3f8f; --ink:#13203f; --glaze:#f7f8f4; --yolk:#f2b226; --joint:#cfd3cf } * { box-sizing:border-box; margin:0 } html { scroll-behavior:smooth; scroll-padding-top:1rem }
+  body { font:400 1.0625rem/1.55 Onest,system-ui,sans-serif; color:var(--ink); background:var(--glaze) } h1,h2,h3 { font-family:Caprasimo,serif; font-weight:400; line-height:1.02; letter-spacing:-.015em; text-wrap:balance; color:var(--blue) }
+  a { color:inherit } button,input,select { font:inherit; color:inherit } :focus-visible { outline:3px solid var(--yolk); outline-offset:3px } .btn { display:inline-flex; align-items:center; min-height:52px; padding:0 1.4rem; background:var(--blue); color:#fff; font-weight:700; text-decoration:none; border:0; cursor:pointer } .btn:hover { background:var(--ink) }
+  /* the wall */
+  #hero { position:relative; height:max(calc(var(--t)*6),100svh); overflow:hidden; background:var(--joint) } #hero canvas { position:absolute; inset:0; cursor:pointer } #hero::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(105deg,#fff0 30%,#ffffff2e 42%,#fff0 47%,#ffffff24 52%,#fff0 60%),linear-gradient(200deg,#0000 55%,#13203f3d) }
+  .panel { position:absolute; left:var(--t); top:var(--t); width:calc(var(--t)*5); height:calc(var(--t)*4); background:var(--glaze); padding:calc(var(--t)*.32); display:flex; flex-direction:column; z-index:1; box-shadow:0 0 0 3px var(--joint) } .panel h1 { font-size:calc(var(--t)*.62) } .panel p { max-width:27rem; margin:1rem 0 auto } .brand { font:400 1.35rem Caprasimo,serif; color:var(--blue); margin-bottom:auto }
+  #hero nav { position:absolute; right:0; top:0; z-index:1; display:flex; background:var(--ink); color:#fff; font-weight:500 } #hero nav a { padding:0 1.2rem; min-height:52px; display:flex; align-items:center; text-decoration:none } #hero nav a:hover { background:var(--yolk); color:var(--ink) }
+  .turn { position:absolute; right:calc(var(--t)*.5); bottom:calc(var(--t)*.5); z-index:1; width:calc(var(--t)*1); height:var(--t); border:0; border-radius:50%; background:var(--yolk); font-weight:700; line-height:1.15; cursor:pointer; rotate:-8deg } .turn:hover { rotate:8deg } @media (prefers-reduced-motion:no-preference) { .turn { transition:rotate .3s } }
+  /* build */
+  #build { display:grid; grid-template-columns:minmax(0,1fr) 26rem; background:#dfe4e6 } .room { position:relative; min-height:42rem; overflow:hidden; background:linear-gradient(#e9e6df,#dcd8cf) } .room canvas { position:absolute; box-shadow:0 2px 0 #0002,0 0 0 2px var(--joint) } .floor { position:absolute; inset:auto 0 0; height:15%; background:linear-gradient(#7c5a3c,#a57a50); border-top:10px solid #f4f2ec } .her { position:absolute; bottom:9%; fill:#13203f } .meas { position:absolute; font-weight:700; background:var(--yolk); padding:.1rem .5rem; font-size:.95rem }
+  .plan { background:var(--glaze); padding:2.2rem 2rem } .plan h2 { font-size:2.5rem; margin-bottom:1.3rem } fieldset { border:0; padding:0; margin:0 0 1.3rem } legend { font-weight:700; padding:0; margin-bottom:.5rem } .pick { display:grid; grid-template-columns:repeat(5,1fr); gap:.5rem } .pick button { aspect-ratio:1; border:0; cursor:pointer; padding:0; min-width:44px } .pick [aria-pressed=true] { outline:4px solid var(--ink); outline-offset:2px } .glz { grid-template-columns:repeat(6,1fr) } .glz button { display:grid; grid-template-rows:1fr 1fr; overflow:hidden; box-shadow:inset 0 0 0 1px #13203f33 }
+  .plan label { display:grid; grid-template-columns:4rem 1fr 5rem; align-items:center; min-height:46px } .plan label output { text-align:right; font-weight:700; font-variant-numeric:tabular-nums } input[type=range] { accent-color:var(--blue); width:100%; height:44px }
+  .bill { border-top:3px solid var(--blue); margin:1rem 0 1.2rem; padding-top:.8rem; display:grid; grid-template-columns:1fr auto; row-gap:.25rem; font-variant-numeric:tabular-nums } .bill dd { margin:0; text-align:right } .bill .sum { font:400 2.2rem/1.2 Caprasimo,serif; color:var(--blue) }
+  /* how */
+  .how { padding:clamp(4rem,9vw,8rem) clamp(1.25rem,6vw,6rem) } .how>h2 { font-size:clamp(2.4rem,5vw,4.5rem); max-width:16ch; margin-bottom:clamp(2rem,5vw,4rem) } .how ol { list-style:none; padding:0; display:grid; grid-template-columns:repeat(5,1fr) } .how li { border-top:14px solid var(--c); padding:1rem 1.4rem 0 0 } .how h3 { font-size:1.55rem; margin:.1rem 0 .5rem } .how b { display:block; font-weight:700 }
+  /* samples */
+  .try { background:var(--blue); color:#fff; display:grid; grid-template-columns:1fr 1fr } .try h2 { color:#fff; font-size:clamp(2.4rem,4.6vw,4.2rem) } .try>div { padding:clamp(2.5rem,6vw,6rem) } .try p { max-width:32rem; margin:1.1rem 0 1.6rem } .three { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; max-width:30rem } .three i { aspect-ratio:1; box-shadow:0 10px 20px #0005,inset 0 2px 1px #ffffff88,inset 0 -3px 3px #0002 }
+  form.buy { display:grid; gap:1rem; max-width:27rem } form.buy label { font-weight:700; display:grid; gap:.35rem } form.buy input,form.buy textarea { min-height:50px; border:0; padding:.6rem .9rem; background:#fff; color:var(--ink); font:inherit; font-weight:400 } .try .btn { background:var(--yolk); color:var(--ink); justify-self:start } .try .btn:hover { background:#fff } #said { min-height:1.6rem; font-weight:700 }
+  footer { padding:clamp(3rem,6vw,5rem) clamp(1.25rem,6vw,6rem) 2rem; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2.5rem } footer h2 { font-size:2rem; margin-bottom:.8rem } footer dl { display:grid; grid-template-columns:auto 1fr; gap:.2rem 1.2rem } footer dd { margin:0; font-variant-numeric:tabular-nums } footer small { grid-column:1/-1; font-size:.95rem; border-top:3px solid var(--joint); padding-top:1rem }
+  @media (max-width:1000px) { #build,.try { grid-template-columns:minmax(0,1fr) } .room { min-height:26rem } .how ol { grid-template-columns:1fr } .how li { border-top:0; border-left:14px solid var(--c); padding:.2rem 0 1.8rem 1.2rem } footer { grid-template-columns:1fr } }
+  @media (max-width:760px) { :root { --t:25vw } #hero { height:max(calc(var(--t)*7),100svh) } .panel { left:0; top:calc(var(--t)*2); width:100%; height:auto; min-height:calc(var(--t)*4); padding:1.4rem 1.25rem 1.6rem; gap:.3rem } .panel h1 { font-size:2.7rem } .panel p { margin:.7rem 0 1.2rem } .brand { margin-bottom:.8rem } #hero nav { left:0; justify-content:space-between } #hero nav a { padding:0 .9rem } .turn { right:1rem; bottom:.6rem; width:88px; height:88px } .plan { padding:1.8rem 1.25rem } }
+</style>
+<script src="../patterns.js"></script>
+<script src="../sounds.js"></script>
+</head>
+<body>
+<header id="hero"><canvas aria-hidden="true"></canvas>
+  <nav aria-label="Main"><a href="#build">Your wall</a><a href="#how">How we work</a><a href="#samples">Samples</a><a href="#visit">Visit</a></nav>
+  <div class="panel"><span class="brand">Barro Azul</span><h1>We paint walls, 14 centimetres at a time.</h1><p>Hand-painted tiles for kitchens, bathrooms and stairwells, made in a former bakery in Porto.</p><a class="btn" href="#build">Lay your own wall</a></div>
+  <button class="turn">Turn the wall over</button>
+</header>
+<main>
+<section id="build"><div class="room" aria-label="Your wall, drawn to scale beside a person"><canvas aria-hidden="true"></canvas><div class="floor"></div>
+    <svg class="her" viewBox="0 0 60 170" aria-hidden="true"><path d="M30 1c7 0 11 5 11 12 0 5-2 9-5 11l1 5c8 2 13 5 14 13l3 34c.3 3-4 4-5 1l-6-27-1 22 5 26-6 3-1 66c0 4-9 4-9 0l-2-58-2 58c0 4-9 4-9 0l-1-66-6-3 5-26-1-22-6 27c-1 3-5.300 2-5-1l3-34c1-8 6-11 14-13l1-5c-3-2-5-6-5-11C18 6 23 1 30 1z"/></svg><span class="meas w"></span><span class="meas h"></span></div>
+  <form class="plan" onsubmit="return false"><h2>Lay your own wall</h2>
+    <fieldset><legend>Design: <span id="dn"></span></legend><div class="pick" id="designs"></div></fieldset>
+    <fieldset><legend>Glazes: <span id="gn"></span></legend><div class="pick glz" id="glazes"></div></fieldset>
+    <label>Width<input type="range" name="w" min="56" max="420" step="14" value="224"><output></output></label><label>Height<input type="range" name="h" min="28" max="252" step="14" value="168"><output></output></label>
+    <dl class="bill" aria-live="polite"><dt>Tiles, with a tenth to spare</dt><dd id="n"></dd><dt>Boxes</dt><dd id="b"></dd><dt>Weight</dt><dd id="kg"></dd><dt class="sum">Price</dt><dd class="sum" id="eur"></dd></dl><a class="btn" href="#samples">Order three samples first</a></form></section>
+<section class="how" id="how"><h2>Eleven days from clay to crate</h2><ol>
+  <li style="--c:#b0633c"><h3>Press</h3><b>Day 1</b>Red clay from Aveiro, pressed into steel frames and cut with a wire.</li>
+  <li style="--c:#d8b48f"><h3>Dry</h3><b>Days 2 to 6</b>On wooden racks above the old bread oven. Faster would bend them.</li>
+  <li style="--c:#e9e4d6"><h3>Fire</h3><b>Day 7, 1,040 °C</b>The first firing turns clay into a biscuit that drinks glaze.</li>
+  <li style="--c:var(--blue)"><h3>Paint</h3><b>Days 8 and 9</b>The outline is dusted through pricked paper, the brush does the rest.</li>
+  <li style="--c:var(--yolk)"><h3>Fire again</h3><b>Days 10 and 11, 980 °C</b>Now the colours melt into the glass. No tile comes out like its neighbour.</li></ol></section>
+<section class="try" id="samples"><div><h2>Hold three in your hand first</h2><p>Colours look different under your lamp than on this screen. Three tiles of your design cost 9 euros, and we take that off your order.</p><div class="three" id="three"></div></div>
+  <div><form class="buy"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Where should they go?<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label><button class="btn">Ask for samples</button><p id="said" role="status"></p></form></div></section>
+</main>
+<footer id="visit"><div><h2>Come and break one</h2><p>Every visitor may throw one failed tile against the back wall. We keep a crate of them by the door.</p></div>
+  <dl><dt>Tue to Fri</dt><dd>9:00 to 17:30</dd><dt>Saturday</dt><dd>10:00 to 14:00</dd><dt>Firing days</dt><dd>closed</dd></dl><address style="font-style:normal">Barro Azul<br>Rua do Forno 14<br>Porto</address><small>Barro Azul is an invented workshop. This page is an example from the immersive web design skill.</small></footer>
+<script>
+const $ = s => document.querySelector(s), PRICE = 3.2, BOX = 36, SPARE = .1, KG = .34, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DESIGNS = ['azulejo', 'zellige', 'petals', 'stars8', 'bauhaus', 'truchet', 'scales', 'leaves4', 'pinwheels', 'checker'];
+const GLAZES = { 'Cobalt and yolk': ['#f7f8f4', '#1b3f8f', '#7f9fd6', '#f2b226'], 'Bottle and moss': ['#f1f0e2', '#0f4f3c', '#7d9a4a', '#d9a62e'], 'Oxblood': ['#f6ece2', '#7c1f22', '#cf6a54', '#e2b469'], 'Manganese': ['#efe9f0', '#4a2a57', '#a07fb0', '#d9784c'], 'Midnight': ['#13203f', '#e9e2cb', '#6f8fc7', '#f2b226'], 'Clay': ['#b85f3c', '#fbeedd', '#40271d', '#eab45f'] };
+const state = { design: 'azulejo', glaze: 'Cobalt and yolk' };
+// a wall of tiles on a canvas: the pattern is cut into squares, each one glazed a little differently, and they turn over one by one
+function wall(cv, tilesPerRepeat = 1) {
+  const g = cv.getContext('2d'); let W, H, T, now, old, t0 = 0, from = [0, 0], raf, run = 0;
+  const cut = async () => { const px = Math.round(T * tilesPerRepeat) , im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(Patterns.svg(state.design, { colors: GLAZES[state.glaze], size: px })); await im.decode(); const f = document.createElement('canvas'); f.width = W; f.height = H; const c = f.getContext('2d'); c.fillStyle = c.createPattern(im, 'repeat'); c.fillRect(0, 0, W, H); return f; };
+  const rnd = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const paint = time => { const q = time - t0; let busy = false; g.fillStyle = '#c3c8c5'; g.fillRect(0, 0, W, H); const j = Math.max(1, T * .018);
+    for (let y = 0; y * T < H; y++) for (let x = 0; x * T < W; x++) { const wait = Math.hypot((x + .5) * T - from[0], (y + .5) * T - from[1]) / T * 55 + rnd(x, y) * 90, k = old ? Math.min(Math.max((q - wait) / 420, 0), 1) : 1; if (k < 1) busy = true; const s = Math.abs(Math.cos(k * Math.PI)), src = k < .5 ? old : now, w = (T - j) * Math.max(s, .02), cx = x * T + T / 2; g.drawImage(src, x * T + j / 2, y * T + j / 2, T - j, T - j, cx - w / 2, y * T + j / 2, w, T - j); const l = rnd(x + 9, y + 3) * .12 - .06 - (1 - s) * .35; g.fillStyle = l > 0 ? `rgba(255,255,255,${l})` : `rgba(10,20,45,${-l})`; g.fillRect(cx - w / 2, y * T + j / 2, w, T - j); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(cx - w / 2, y * T + j / 2, w, Math.max(1, j * .5)); g.fillStyle = 'rgba(10,20,45,.16)'; g.fillRect(cx - w / 2, (y + 1) * T - j * 1.2, w, Math.max(1, j * .7)); }
+    if (busy) raf = requestAnimationFrame(paint); else old = null; };
+  return async function lay(w, h, t, point) { const id = ++run, r = Math.min(devicePixelRatio, 2), size = [Math.round(w * r), Math.round(h * r)], same = size[0] === W && size[1] === H && T === t * r; [W, H] = size; T = t * r; if (!same) { cv.width = W; cv.height = H; cv.style.width = w + 'px'; cv.style.height = h + 'px'; } const next = await cut(); if (id !== run) return; cancelAnimationFrame(raf); old = same && point && !calm ? now : null; now = next; from = (point ?? [0, 0]).map(v => v * r); t0 = performance.now(); paint(t0); };
+}
+const hero = wall($('#hero canvas')), mine = wall($('.room canvas')), tile = () => parseFloat(getComputedStyle($('.panel')).left) || innerWidth / 4;
+const layHero = p => hero($('#hero').clientWidth, $('#hero').clientHeight, tile(), p);
+function layMine(p) { const f = $('.plan'), w = +f.w.value, h = +f.h.value, room = $('.room'), W = room.clientWidth, H = room.clientHeight, k = Math.min((W - 40) / (w + 90), H * .84 / 262), her = $('.her'), x = Math.max(16, (W - (w + 80) * k) / 2 + 74 * k), y = H * .85 - h * k - 10; const c = $('.room canvas'); c.style.left = x + 'px'; c.style.top = y + 'px'; her.style.height = 170 * k + 'px'; her.style.left = x - 70 * k + 'px'; $('.meas.w').textContent = w + ' cm'; $('.meas.h').textContent = h + ' cm'; $('.meas.w').style.cssText = `left:${x}px;top:${Math.max(0, y - 34)}px`; $('.meas.h').style.cssText = `left:${x + w * k + 8}px;top:${y + h * k / 2}px`; mine(w * k, h * k, 14 * k, p);
+  const n = Math.ceil(w / 14 * h / 14 * (1 + SPARE)), eur = v => v.toLocaleString('en', { style: 'currency', currency: 'EUR' }); f.w.nextElementSibling.textContent = w + ' cm'; f.h.nextElementSibling.textContent = h + ' cm'; $('#n').textContent = n; $('#b').textContent = Math.ceil(n / BOX); $('#kg').textContent = Math.round(n * KG) + ' kg'; $('#eur').textContent = eur(n * PRICE); }
+const thumb = (d, g, s) => Patterns.css(d, { colors: GLAZES[g], size: s });
+function panel() { $('#dn').textContent = Patterns.info[state.design].title; $('#gn').textContent = state.glaze; $('#designs').replaceChildren(...DESIGNS.map(d => { const b = document.createElement('button'); b.type = 'button'; b.style.background = thumb(d, state.glaze, 58); b.setAttribute('aria-label', Patterns.info[d].title); b.setAttribute('aria-pressed', d === state.design); b.onclick = () => choose({ design: d }); return b; }));
+  $('#glazes').replaceChildren(...Object.entries(GLAZES).map(([n, c]) => { const b = document.createElement('button'); b.type = 'button'; b.style.background = `conic-gradient(from 45deg,${c[1]} 0 25%,${c[2]} 0 50%,${c[0]} 0 75%,${c[3]} 0)`; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', n === state.glaze); b.onclick = () => choose({ glaze: n }); return b; })); $('#three').replaceChildren(...[0, 1, 2].map(i => { const e = document.createElement('i'); e.style.background = thumb(state.design, state.glaze, 150); e.style.rotate = [-3, 2, -1][i] + 'deg'; return e; })); }
+function choose(o, p) { const focus = [document.activeElement?.parentElement?.id, document.activeElement?.getAttribute('aria-label')]; Object.assign(state, o); panel(); if (focus[0]) document.querySelector(`#${CSS.escape(focus[0])} [aria-label="${focus[1]}"]`)?.focus(); layHero(p ?? [innerWidth, innerHeight]); layMine([0, 0]); }
+const flip = p => { const i = DESIGNS.indexOf(state.design), g = Object.keys(GLAZES); choose({ design: DESIGNS[(i + 1) % DESIGNS.length], glaze: g[(g.indexOf(state.glaze) + 1) % g.length] }, p); Sounds.play('drop-in-place', { volume: .5 }).catch(() => {}); };
+$('#hero canvas').onclick = e => flip([e.offsetX, e.offsetY]); $('.turn').onclick = () => flip([innerWidth, $('#hero').clientHeight]);
+$('.plan').oninput = () => layMine(); let late; new ResizeObserver(() => { clearTimeout(late); late = setTimeout(() => { layHero(); layMine(); }, 60); }).observe(document.body);
+$('.buy').onsubmit = e => { e.preventDefault(); $('#said').textContent = `Thank you, ${e.target.name.value.trim()}. (Example page: nothing was sent.)`; e.target.reset(); };
+panel(); layHero(); layMine();
+</script>
+</body>
+</html>

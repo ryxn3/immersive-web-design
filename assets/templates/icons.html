@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icons that move</title>
+<meta name="description" content="177 line icons for websites, each with its own small movement, in any colour, size and thickness.">
+<!--
+  TEMPLATE: every icon in ../icons.js. Point at one to see it move, click to take it. Link to one with #rocket.
+  On your own page:  <button><i data-icon="bell"></i> Notifications</button>  <script src="icons.js"></script>
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --y:#ffcc00; --k:#17150c; --icon-line:1.75 } * { box-sizing:border-box; margin:0 } html,body { height:100% } body { font:500 1rem/1.3 "Instrument Sans",system-ui,sans-serif; background:var(--y); color:var(--k); display:grid; grid-template-columns:minmax(20rem,27vw) minmax(0,1fr); height:100svh; overflow:hidden }
+  button,input { font:inherit; color:inherit } button { cursor:pointer; border:0; background:none } :focus-visible { outline:3px solid var(--k); outline-offset:2px }
+  aside { background:var(--k); color:var(--y); padding:clamp(1rem,2vw,2rem); display:flex; flex-direction:column; overflow-y:auto; scrollbar-width:none } aside :focus-visible { outline-color:var(--y) } #big { flex:1; min-height:9rem; display:grid; place-items:center; width:100%; font-size:clamp(8rem,17vw,17rem); --icon-back:var(--k) }
+  h1 { font-size:clamp(2rem,3.2vw,3.2rem); line-height:1; letter-spacing:-.035em; font-weight:700; margin:.6rem 0 1.1rem } label { display:grid; grid-template-columns:6.5rem 1fr; align-items:center; min-height:44px } input[type=range] { width:100%; accent-color:var(--y); height:44px }
+  .take { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.8rem } .take button { min-height:48px; font-weight:700; border:2px solid var(--y) } .take button:first-child { grid-column:1/-1; background:var(--y); color:var(--k) }
+  main { overflow-y:auto; padding:0 clamp(.75rem,2vw,2rem) 3rem; scrollbar-width:thin; scrollbar-color:var(--k) transparent; --icon-back:var(--y) } .find { position:sticky; top:0; z-index:2; background:var(--y); display:flex; align-items:center; gap:.7rem; font-size:clamp(1.5rem,2.6vw,2.4rem); font-weight:700; letter-spacing:-.02em; border-bottom:4px solid; padding:1rem 0 .7rem } .find input { flex:1; min-width:0; border:0; background:none; outline:0; min-height:44px; letter-spacing:inherit } .find input::placeholder { color:var(--k); opacity:.62 }
+  h2 { font-size:1.15rem; margin:1.6rem 0 .5rem } .wall { display:grid; grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr)) } .wall button { padding:1rem .3rem .7rem; display:grid; justify-items:center; gap:.6rem; font-size:.93rem; line-height:1.15; text-align:center } .wall i { font-size:2.9rem } .wall button:hover,.wall .here { background:var(--k); color:var(--y); --icon-back:var(--k) } #none { padding:2rem 0; font-size:1.2rem }
+  @media (max-width:800px) { body { grid-template-columns:1fr; grid-template-rows:auto 1fr } aside { display:grid; grid-template-columns:7.5rem 1fr; column-gap:1rem; padding:.8rem 1rem; overflow:visible } #big { font-size:6.5rem; min-height:0; grid-row:1/3 } h1 { font-size:1.6rem; margin:.4rem 0 } aside label { grid-template-columns:5.6rem 1fr } .take { grid-column:1/-1; grid-template-columns:1fr 1fr 1fr; margin-top:.4rem } .take button,.take button:first-child { grid-column:auto; font-size:.95rem; padding:0 .2rem } .wall { grid-template-columns:repeat(3,1fr) } }
+</style>
+<script src="../icons.js"></script>
+</head>
+<body>
+<aside><button id="big" aria-label="Play it again"></button><h1></h1><label>Thickness<input type="range" min=".75" max="3" step=".25" value="1.75"></label>
+  <div class="take"><button id="html">Copy code</button><button id="copy">Copy SVG</button><button id="save">Save SVG</button></div></aside>
+<main><div class="find"><i data-icon="search"></i><input type="search" placeholder="Find an icon" aria-label="Find an icon"></div><div id="all"></div><p id="none" hidden>No icon has that name. Try a simpler word.</p></main>
+<script>
+const $ = s => document.querySelector(s), info = Icons.info, big = $('#big'), line = $('input[type=range]'); let name, timer;
+for (const g of ['Two states', ...new Set(Icons.names.map(n => info[n].group).filter(g => g !== 'Two states'))]) { const box = document.createElement('section'), h = Object.assign(document.createElement('h2'), { textContent: g === 'Two states' ? 'Two states: click to flip' : g }), w = document.createElement('div'); w.className = 'wall'; for (const n of Icons.names.filter(n => info[n].group === g)) { const b = document.createElement('button'); b.dataset.n = n; b.innerHTML = `<i data-icon="${n}"></i>${info[n].title}`; b.addEventListener('click', () => pick(n)); w.append(b); } box.append(h, w); $('#all').append(box); }
+function pick(n) { name = n; history.replaceState(null, '', '#' + n); $('h1').textContent = info[n].title; document.querySelectorAll('.wall button').forEach(b => b.classList.toggle('here', b.dataset.n === n)); big.removeAttribute('aria-pressed'); big.dataset.icon = n; Icons.put(big); clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const go = () => info[n].group === 'Two states' ? big.setAttribute('aria-pressed', big.getAttribute('aria-pressed') !== 'true') : Icons.play(big); setTimeout(go, 150); timer = setInterval(go, 2200); } }
+big.addEventListener('click', () => info[name].group === 'Two states' || Icons.play(big)); line.oninput = () => document.documentElement.style.setProperty('--icon-line', line.value);
+$('.find input').oninput = e => { const q = e.target.value.trim().toLowerCase(); let any = false; document.querySelectorAll('#all section').forEach(s => { let c = 0; s.querySelectorAll('.wall button').forEach(b => { const ok = (b.dataset.n + ' ' + b.textContent + ' ' + s.firstChild.textContent).toLowerCase().includes(q); b.hidden = !ok; b.style.display = ok ? '' : 'none'; c += ok; }); s.hidden = !c; any ||= c > 0; }); $('#none').hidden = any; };
+const say = (b, t) => { const o = b.dataset.o ??= b.textContent; b.textContent = t; setTimeout(() => b.textContent = o, 1400); }, take = async (b, t) => { try { await navigator.clipboard.writeText(t); say(b, 'Copied'); } catch { say(b, 'Blocked'); } }, two = () => info[name].group === 'Two states', w = () => line.value === '1.75' ? '' : ` style="--icon-line:${line.value}"`;
+$('#html').onclick = e => take(e.currentTarget, `${two() ? `<button data-icon="${name}" aria-label="${info[name].title}"${w()}></button>` : `<button><i data-icon="${name}"${w()}></i> ${info[name].title}</button>`}\n<script src="icons.js"><\/script>`); $('#copy').onclick = e => take(e.currentTarget, Icons.svg(name, { alone: true, line: line.value }));
+$('#save').onclick = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([Icons.svg(name, { alone: true, size: 96, line: line.value })], { type: 'image/svg+xml' })), download: name + '.svg' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+pick(info[location.hash.slice(1)] ? location.hash.slice(1) : 'rocket');
+</script>
+</body>
+</html>

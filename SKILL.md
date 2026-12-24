@@ -1,6 +1,6 @@
 ---
 name: immersive-web-design
-description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics toys, landscapes, animated text, sound, SEO and publishing. Brings its own library: 74 3D models, 48 materials, 49 particle effects, 30 moving backgrounds, 132 photo-like surfaces made of code, 153 sounds, 80 palettes, 50 interface components, 26 page sections, 36 CSS techniques and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
+description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 74 3D models, 36 places with depth, 48 materials, 49 particle effects, 132 photo-like surfaces, 75 patterns, 177 moving icons, 41 picture transitions, 153 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
 ---
 
 # Immersive web design
@@ -30,6 +30,11 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | A moving background | `assets/backgrounds.js`, `data-bg="aurora"` | `assets/templates/backgrounds.html` |
 | Paper, concrete, wood, stone, fabric or a sky that looks like a 4K photo, without image files | `assets/surfaces.js`, `data-surface="oak"` | `assets/templates/surfaces.html`, `references/surfaces.md` |
 | Colours that match | 80 checked palettes | `assets/palettes.json`, `assets/templates/color-palettes.html` |
+| Typefaces that match | 50 pairings, each with a palette and sizes | `assets/font-pairings.json`, `assets/templates/font-pairings.html` |
+| A repeating pattern: tiles, cloth, stripes, little pictures | `assets/patterns.js`, `data-pattern="azulejo"` | `assets/templates/patterns.html`, `references/patterns.md` |
+| Icons that move, menu and play buttons that change | `assets/icons.js`, `data-icon="bell"` | `assets/templates/icons.html`, `references/icons.md` |
+| One picture turning into the next: burning, ink, glass, page | `assets/transitions.js`, `data-transition="ink"` | `assets/templates/transitions.html`, `references/transitions.md` |
+| Moving from page to page | `assets/page-transitions.css`, `data-page="cover"` | `references/transitions.md` |
 | Sound effects | `assets/sounds.js`, `data-sound="click-soft"` | `assets/templates/sound-library.html` |
 | An unusual layout, type or picture treatment | Plain CSS | `assets/templates/design-techniques.html` |
 | A 3D model people can turn | three.js + GLTFLoader | `assets/templates/model-viewer.html` |
@@ -43,6 +48,7 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | Things that fall, stack and can be thrown | three.js + Rapier physics | `assets/templates/physics-playground.html` |
 | Visuals that follow a song or the microphone | Web Audio analyser + instanced bars | `assets/templates/music-visualiser.html` |
 | Photos that change like water, breaking glass, fire, paint, dust, a page, a dive or ink | Shaders, simulated waves, real shards | `assets/templates/image-effects.html` |
+| One of 36 places with depth: fjord, jungle, reef, Mars, city, studio | `assets/environments.js`, `data-place="fjord"` | `assets/templates/environments.html`, `references/environments.md` |
 | A photoreal place as a hero: dunes, forest, winter, coast | Blender picture + depth map in a shader | `assets/templates/landscapes.html` |
 | Flying through a world as you scroll, day to night | Camera path, textured terrain, Blender models | `assets/templates/fly-through.html` |
 | Magnetic buttons, trail, spotlight, tilting cards | Plain JS and CSS, no libraries | `assets/templates/cursor-effects.html` |
@@ -65,12 +71,17 @@ Read only what the task needs.
 - `references/ui-components.md`: which control for which job, forms, navigation, states.
 - `references/design-techniques.md`: 36 CSS techniques, what lasts from the 2026 trends, and a browser support table.
 - `references/color-palettes.md`: choosing and using the 80 palettes, and why colours match.
+- `references/font-pairings.md`: the 50 pairings by subject, how to pair and how to load fonts quickly.
+- `references/patterns.md`: the 75 patterns, colours, size, where they belong.
+- `references/icons.md`: the 177 icons, two-state buttons, when an icon helps.
+- `references/transitions.md`: changing pictures and pages, which one for which subject.
 - `references/surfaces.md`: the 132 surfaces, which fits which subject, text on top, and how to add one.
 - `references/sound.md`: when a page may make sound, which effect for which moment, timing.
 - `references/materials-and-lighting.md`: the 48 materials and 6 lightings, and what makes a surface believable.
 - `references/seo-and-sharing.md`: content and structure for search engines and AI answers.
 - `references/libraries.md`: every library with version, licence, when to use it, and which ones clash. Read before adding a dependency.
 - `references/3d-models.md`: loading, lighting, framing, animating, shrinking and finding models, plus making realistic ones in Blender and why a scene is black.
+- `references/environments.md`: the 36 places, choosing one, text on top, weight, using your own picture.
 - `references/landscapes.md`: realistic places, as a picture with depth or as real 3D. Read before building any scenery.
 - `references/particles-and-shaders.md`: particle systems, morphing, cursor forces, backgrounds, post-processing.
 - `references/scroll-and-motion.md`: GSAP, Lenis, CSS scroll timelines, springs, page transitions.
