@@ -57,6 +57,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { clearGlass } from '../materials.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const CDN = 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/models/library/', LIB = location.protocol === 'file:' ? CDN : new URL('../models/library/', location.href).href;
@@ -114,6 +115,7 @@ function makeView() {
   return { async show(m, before) {
     const mine = ++ticket; let g = cache.get(m.name);
     if (!g) { try { g = await loader.loadAsync(LIB + m.name + '.glb'); } catch (e) { console.error(e); if (mine === ticket) info.textContent = 'This model did not load. Check your connection and pick it again.'; return; }
+      clearGlass(g.scene);
       const box = new THREE.Box3().setFromObject(g.scene), s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()), k = 1 / Math.max(s.x, s.y, s.z); g.half = tallest(g, box) * k / 2; g.wide = Math.hypot(s.x, s.z) * k / 2; g.scene.scale.setScalar(k); g.scene.position.set(-c.x * k, -box.min.y * k, -c.z * k);
       g.scene.traverse(o => { if (o.isMesh) { const see = o.material.transparent; o.castShadow = !see; o.receiveShadow = !see; if (o.material.map) o.material.map.anisotropy = 8; if (/Flame|Ember|Glow|LED|Lamp|Bulb/.test(o.material.name)) { o.material.toneMapped = false; o.material.emissiveIntensity = 1; o.material.color.multiplyScalar(.15); } } }); /* glowing parts keep their full colour */ cache.set(m.name, g); }
     if (mine !== ticket) return; holder.clear(); holder.add(g.scene); half = g.half; wide = g.wide; pop = reduced ? 1 : .86; camera.position.copy(controls.target).add(new THREE.Vector3(-1.1, .75, 2.2)); size(); mixer = new THREE.AnimationMixer(g.scene);

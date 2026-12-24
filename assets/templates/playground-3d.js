@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { material, studio, xray, explode, MATERIALS } from '../materials.js';
+import { material, studio, xray, explode, clearGlass, MATERIALS } from '../materials.js';
 import { fallApart } from '../fall-apart.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,6 +41,7 @@ export function make(box, assets, say) {
     if (cache.has(name)) return cache.get(name); const g = await loader.loadAsync(`${assets}models/library/${name}.glb`), b = new THREE.Box3().setFromObject(g.scene), s = b.getSize(V()), c = b.getCenter(V()), k = 1 / Math.max(s.x, s.y, s.z); let top = b.max.y;
     const mix = new THREE.AnimationMixer(g.scene), q = new THREE.Box3(); for (const clip of g.animations) { const a = mix.clipAction(clip).play(); for (let i = 0; i < 6; i++) { mix.setTime(clip.duration * i / 5.01); g.scene.updateMatrixWorld(true); top = Math.max(top, q.setFromObject(g.scene).max.y); } a.stop(); } // a lid that opens needs more room
     g.half = (top - b.min.y) * k / 2; g.wide = Math.hypot(s.x, s.z) * k / 2; g.scene.scale.setScalar(k); g.scene.position.set(-c.x * k, -b.min.y * k, -c.z * k);
+    clearGlass(g.scene);
     g.scene.traverse(o => { if (!o.isMesh) return; const see = o.material.transparent; o.castShadow = o.receiveShadow = !see; if (o.material.map) o.material.map.anisotropy = 8; if (/Flame|Ember|Glow|LED|Lamp|Bulb/.test(o.material.name)) { o.material.toneMapped = false; o.material.emissiveIntensity = 1; o.material.color.multiplyScalar(.15); } });
     const out = { root: g.scene, half: g.half, wide: g.wide, clips: g.animations }; cache.set(name, out); return out;
   };

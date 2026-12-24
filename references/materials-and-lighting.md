@@ -3,13 +3,15 @@
 `assets/materials.js` has 50 materials, 6 studio lightings, an X-ray look and an exploded view for three.js. No picture files: patterns are drawn when needed. Try them in `assets/templates/material-studio.html`.
 
 ```js
-import { material, studio, xray, explode } from './materials.js';
+import { material, studio, xray, explode, clearGlass } from './materials.js';
 const light = studio(renderer, scene, 'window');       // softbox rim window neon sunset overcast
 mesh.material = material('walnut', { repeat: 2 });     // any MeshPhysicalMaterial setting may follow: { color: '#…' }
 light.set('sunset');
 const off = xray(model); off();
 const ex = explode(model, { amount: .4, axis: 'y' }); ex(progress);   // 0 to 1, for example from scrolling
 ```
+
+**Glass in a loaded model looks like grey fog?** See-through materials in a GLB fade their reflections together with their colour. Call `clearGlass(gltf.scene)` once after loading: the middle clears, the edges and reflections stay bright. Do this for every library model with glass in it (wine, candle, perfume, potion, hourglass, snow_globe, lantern, camera and others). For your own shapes use `material('glass')`, which bends the light too but costs more.
 
 - **Metal** chrome steel aluminium gold rosegold copper brass patina hammered iron blackmetal anodised
 - **Glass** glass frosted bottle amber crystal soapfilm ice

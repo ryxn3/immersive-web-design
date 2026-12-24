@@ -75,6 +75,18 @@ export function studio(renderer, scene, name = 'softbox', { background = true } 
 }
 
 // ---------- X-ray: only the edges show, inner parts shine through
+/* Glass in a GLB is only see-through paint: its reflections fade along with its colour and it looks like grey fog.
+   clearGlass(gltf.scene) keeps the reflections at full strength, clears the middle and lets the edges show. */
+export function clearGlass(root) {
+  const seen = new Set();
+  root.traverse(o => { for (const m of [o.material].flat()) { if (!m?.isMeshStandardMaterial || !m.transparent || m.map || m.emissiveMap || m.opacity >= .97 || seen.has(m)) continue; seen.add(m); m.depthWrite = false;
+    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', /* glsl */`
+      float edge = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 3.), thin = 1. - smoothstep(.4, .7, diffuseColor.a);
+      float body = clamp(diffuseColor.a * mix(1., .3 + edge, thin) + .16 * edge * thin, 0., 1.), shine = clamp(max(totalSpecular.r, max(totalSpecular.g, totalSpecular.b)), 0., 1.);
+      diffuseColor.a = body + shine * (1. - body); outgoingLight = (totalDiffuse * body + totalSpecular) / max(diffuseColor.a, .001) + totalEmissiveRadiance;
+      #include <opaque_fragment>`); }; m.customProgramCacheKey = () => 'clear-glass'; m.needsUpdate = true; } });
+  return root;
+}
 export function xray(root, { color = '#7fc4ff', power = 2.2 } = {}) {
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { c: { value: new THREE.Color(color) }, k: { value: power } }, vertexShader: 'varying vec3 n,v; void main(){ vec4 p = modelViewMatrix*vec4(position,1.); n = normalize(normalMatrix*normal); v = normalize(-p.xyz); gl_Position = projectionMatrix*p; }', fragmentShader: 'uniform vec3 c; uniform float k; varying vec3 n,v; void main(){ float f = pow(1. - abs(dot(normalize(n),normalize(v))), k); gl_FragColor = vec4(c*(f*.9 + .035), 1.); }' }), keep = [];
   root.traverse(o => { if (o.isMesh) { keep.push([o, o.material, o.castShadow]); o.material = m; o.castShadow = false; } }); return () => { keep.forEach(([o, a, s]) => { o.material = a; o.castShadow = s; }); m.dispose(); };
