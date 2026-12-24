@@ -174,6 +174,8 @@
     body:not(.on) [data-in=palettes] .grid { grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr)); gap:1.25rem } body:not(.on) [data-in=sounds] .grid { grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:0 2.5rem } body:not(.on) [data-in=sites] .grid { grid-template-columns:1fr 1fr; gap:2.5rem 1.75rem } body:not(.on) [data-in=pages] .grid { grid-template-columns:repeat(auto-fill,minmax(18rem,1fr)); gap:2rem 1.25rem }
   }
   @media (max-width:47rem) { .top { grid-template-columns:1fr } body:not(.on) [data-in=fonts] .it { grid-template-columns:minmax(0,1fr); gap:0 } body:not(.on) [data-in=fonts] .it b { font-size:clamp(1.8rem,9vw,3rem) } body:not(.on) [data-in=text] .it > span:last-child { font-size:clamp(1.6rem,7.6vw,3rem) } body:not(.on) [data-in=sites] .grid { grid-template-columns:1fr; gap:1.5rem } body:not(.on) [data-in=pages] .it > span:last-child { font-size:1.35rem } body:not(.on) [data-in=palettes] .it > span:last-child { white-space:normal } body:not(.on) [data-in=sounds] .grid { grid-template-columns:1fr } }
+  @media (max-width:47rem) { .desk .row:first-child { row-gap:.5rem } .desk .row .layers:not(:has(> :nth-child(2))) { flex:1 1 calc(100% - 12rem) !important; min-width:0; max-width:calc(100% - 11.5rem) } .desk .btn { padding-inline:.8rem } }
+  @media (pointer:coarse) { .set select, .set input[type=text], .set input[type=range] { min-height:44px } .set input[type=checkbox] { width:1.4rem; height:1.4rem } }
   @media (prefers-reduced-motion:no-preference) { ::view-transition-old(root) { animation:none } ::view-transition-new(root) { animation:look .5s cubic-bezier(.2,.8,.2,1) } @keyframes look { from { clip-path:inset(0 0 100% 0) } to { clip-path:inset(0) } } }
 </style>
 <script>{ const r = document.documentElement, k = r.dataset.look = /^#(\w+)\//.exec(location.hash)?.[1] ?? 'places'; let d = null; try { d = localStorage.getItem('playground-dark'); } catch {} if (d === 'on' || d !== 'light' && 'places moving pictures particles models materials sounds'.split(' ').includes(k)) r.dataset.dark = ''; }</script>
@@ -310,7 +312,7 @@ const write = (name, k) => { const l = el('label', { textContent: name }), i = e
 function settings() {
   const k = S.ground?.[0], out = [];
   if (open === 'ground') out.push(...({
-    places: () => [el('span', { textContent: 'Move the mouse over the stage to look around.' })],
+    places: () => [el('span', { textContent: 'Move over the picture to look around.' })],
     surfaces: () => [slide('Size', 'scale', .4, 3, 1, ['ground']), slide('Quieter', 'calm', 0, .9, .15, ['ground']), choose('Shadow', 'cast', [['', 'None'], ['window', 'Window'], ['leaves', 'Leaves'], ['blinds', 'Blinds'], ['palm', 'Palm']], ['ground']), tick('Light follows the mouse', 'follow', ['ground'])],
     patterns: () => [slide('Size', 'size', .4, 3, 1, ['ground']), slide('Turn', 'angle', 0, 90, 0, ['ground'], 5), tick('Drift', 'drift', ['ground'])],
     moving: () => [slide('Speed', 'bspeed', 0, 3, 1, ['ground']), slide('Size', 'bscale', .4, 3, 1, ['ground'])],
