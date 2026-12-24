@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isbanen, the railway from the ice to the fjord</title>
+<meta name="description" content="58 minutes from a glacier at 1,610 metres down to the sea. Timetable, stations and tickets.">
+<!--
+  EXAMPLE SITE: a mountain railway (invented). Idea: scrolling is the way down. The height on the red board, the temperature and
+  the train on the line all follow the scroll position, and at each station the landscape behind changes.
+  Uses ../environments.js and ../sounds.js. Stations are the list STOPS below, prices are PRICE, departures are FROM_TOP.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@700;850&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#c4161c; --ink:#1a1c1e; --snow:#fff; --big:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif } * { box-sizing:border-box; margin:0 } html { scroll-behavior:smooth } @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+  body { font:400 1.125rem/1.5 "Sofia Sans",system-ui,sans-serif; color:var(--ink); background:var(--snow) } h1,h2,h3 { font-family:var(--big); font-weight:850; line-height:.86; letter-spacing:-.01em; text-wrap:balance } a { color:inherit } button { font:inherit; color:inherit; cursor:pointer } :focus-visible { outline:3px solid var(--ink); outline-offset:3px }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 1.6rem; background:var(--ink); color:#fff; border:0; font-weight:700; font-size:1.15rem; text-decoration:none } .btn:hover { background:#fff; color:var(--ink) }
+  #view { position:sticky; top:0; height:100svh; overflow:hidden; background:#9fb3c4; z-index:0 } #ride { position:relative } #down { position:relative; z-index:1; margin-top:-100svh; pointer-events:none } #down>* { pointer-events:none } #down a,#down button,.sign,.slab { pointer-events:auto }
+  header.top { height:100svh; display:flex; align-items:flex-end } .slab { width:100%; background:var(--red); color:#fff; padding:clamp(1.2rem,2.4vw,2.4rem) clamp(1.1rem,3.4vw,3.5rem); display:grid; grid-template-columns:1fr auto; align-items:end; gap:1rem 3rem } .slab h1 { font-size:clamp(4rem,11.6vw,12.5rem); grid-column:1/-1 } @media (min-width:861px) { .slab h1 { white-space:nowrap } } .slab p { max-width:36rem; font-size:1.25rem }
+  .stop { min-height:135svh; display:flex; align-items:center; padding:0 clamp(1rem,3.4vw,3.5rem) } .sign { width:min(29rem,100%); background:#fff; border:7px solid #fff; outline:4px solid var(--ink); outline-offset:-10px; padding:2rem 2.1rem 2.1rem; box-shadow:0 24px 50px #0006 } .sign h2 { font-size:clamp(3.4rem,6vw,5.4rem); margin-bottom:.7rem } .sign p+p { margin-top:.7rem; font-weight:700 }
+  /* height board and line */
+  #board { position:absolute; right:clamp(1rem,3.4vw,3.5rem); top:0; background:var(--red); color:#fff; padding:1.1rem 1.4rem 1rem; text-align:right; font-family:var(--big); font-weight:850; font-variant-numeric:tabular-nums; line-height:.8; width:clamp(9.5rem,21vw,21rem) } #board b { display:block; font-size:clamp(4.2rem,9.6vw,10rem); letter-spacing:-.03em } #board span { font:700 1.1rem/1.3 "Sofia Sans",sans-serif; display:flex; justify-content:space-between; margin-top:.8rem }
+  #line { position:absolute; left:0; right:0; bottom:0; height:21svh; width:100%; display:block; opacity:0; transition:opacity .4s } .riding #line { opacity:1 } #line .fill { fill:#1a1c1ecc } #line .way { fill:none; stroke:#fff; stroke-width:3; vector-effect:non-scaling-stroke } #train { position:absolute; bottom:0; left:0; width:2.6rem; height:1.15rem; margin:0 0 0 -1.3rem; background:var(--red); border:2px solid #fff; border-radius:3px 9px 3px 3px; opacity:0 } .riding #train { opacity:1 }
+  #hear { position:absolute; left:clamp(1rem,3.4vw,3.5rem); top:1.1rem; min-height:46px; padding:0 1.1rem; background:#fff; border:0; font-weight:700 } #hear:hover { background:var(--ink); color:#fff }
+  main section { padding:clamp(4rem,8vw,7.5rem) clamp(1.1rem,3.4vw,3.5rem) } main h2 { font-size:clamp(3.6rem,8.5vw,8.5rem) } main { position:relative; z-index:2; background:#fff }
+  .times { display:grid; grid-template-columns:minmax(15rem,1fr) minmax(0,2.4fr); gap:2rem 4rem } .scroll { overflow-x:auto } table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; min-width:44rem } th { text-align:left; font-weight:700; padding:.5rem .6rem; border-bottom:4px solid var(--ink); vertical-align:bottom; line-height:1.15 } td { padding:.62rem .6rem; border-bottom:1px solid #1a1c1e2e; font-size:1.2rem } tr.next td { background:var(--red); color:#fff; font-weight:700 } .times p { margin-top:1rem }
+  .seat { background:#dfe7ec; display:grid; grid-template-columns:1fr 1fr; gap:2rem 4rem; align-items:center } .seat p { max-width:34rem; margin-top:1.1rem; font-size:1.25rem } .seat svg { width:100%; height:auto }
+  .buy { background:var(--ink); color:#fff; display:grid; grid-template-columns:1fr minmax(0,34rem); gap:2.5rem 4rem } .buy :focus-visible { outline-color:#fff } .row { display:grid; grid-template-columns:1fr auto; align-items:center; border-bottom:1px solid #ffffff3d; min-height:78px } .row small { display:block; font-size:1rem; opacity:.8 } .count { display:grid; grid-template-columns:48px 3rem 48px; align-items:center; text-align:center } .count button { height:48px; border:2px solid #fff; background:none; font-size:1.5rem; line-height:1 } .count button:hover:not(:disabled) { background:#fff; color:var(--ink) } .count button:disabled { opacity:.35; cursor:default } .count output { font:850 2.1rem/1 var(--big) }
+  .way2 { display:grid; grid-template-columns:1fr 1fr; margin-bottom:.8rem } .way2 label { position:relative } .way2 input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer } .way2 span { display:grid; place-items:center; min-height:54px; border:2px solid #fff; font-weight:700 } .way2 input:checked+span { background:#fff; color:var(--ink) } .way2 input:focus-visible+span { outline:3px solid #fff; outline-offset:3px }
+  .total { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-top:1.4rem } .total b { font:850 clamp(3.2rem,6vw,5rem)/.9 var(--big); font-variant-numeric:tabular-nums } .total .btn { background:var(--red) } .total .btn:hover { background:#fff } #said { min-height:1.6em; margin-top:.8rem }
+  footer { background:var(--ink); color:#fff; padding:0 clamp(1.1rem,3.4vw,3.5rem) 2rem; position:relative; z-index:2 } footer p { border-top:1px solid #ffffff3d; padding-top:1.2rem }
+  @media (max-width:860px) { .times,.seat,.buy { grid-template-columns:minmax(0,1fr) } .slab { grid-template-columns:1fr } .slab h1 { font-size:21vw } .slab p { font-size:1.125rem } .stop { align-items:center; padding-top:36svh } .sign { padding:1.5rem 1.4rem } #line { height:13svh } #board { width:auto; min-width:9rem; padding:.8rem 1rem } #board b { font-size:4rem } #board span { gap:1rem; font-size:1rem } }
+</style>
+<script src="../sounds.js"></script>
+</head>
+<body>
+<div id="ride"><div id="view" data-stay><div id="board" aria-hidden="true"><b>1,610</b><span><i style="font-style:normal">metres</i><i style="font-style:normal" id="deg">-6 °C</i></span></div><button id="hear" aria-pressed="false">Listen to the way</button><svg id="line" preserveAspectRatio="none" aria-hidden="true"><path class="fill"/><path class="way"/></svg><i id="train"></i></div>
+  <div id="down"><header class="top"><div class="slab"><h1>From the ice to the sea</h1><p>Isbanen drops 1,610 metres in 58 minutes. You board above the clouds and get off beside the boats.</p><a class="btn" href="#tickets">Buy a ticket</a></div></header></div></div>
+<main>
+<section class="times" id="times"><div><h2>Every day, every season</h2><p id="when"></p><p>In winter a snow plough drives ahead of the first train. If it cannot get through, we call everyone who has a ticket.</p></div><div class="scroll" tabindex="0" role="region" aria-label="Timetable"><table><thead></thead><tbody></tbody></table></div></section>
+<section class="seat"><div><h2>Sit on the right</h2><p>Going down, the glacier, the falls and the fjord are all on the right-hand side. Coming back up, take the left. Seats cannot be reserved, so be on the platform ten minutes early.</p></div>
+  <svg viewBox="0 0 600 260" role="img" aria-label="Plan of the carriage: the right-hand seats have the view"><rect x="6" y="40" width="588" height="180" rx="26" fill="#fff" stroke="#1a1c1e" stroke-width="7"/><path d="M590 95v70" stroke="#1a1c1e" stroke-width="16"/><g id="seats"></g><text x="300" y="253" text-anchor="middle" font-weight="700" font-size="22" fill="#c4161c">glacier, falls, fjord</text><text x="300" y="26" text-anchor="middle" font-size="22" fill="#1a1c1e">rock</text></svg></section>
+<section class="buy" id="tickets"><div><h2>Tickets</h2><p style="margin-top:1.1rem;max-width:26rem">Valid on any train that day. Get off wherever you like and take a later one.</p></div>
+  <form><div class="way2"><label><input type="radio" name="way" value="1" checked><span>Down only</span></label><label><input type="radio" name="way" value="1.7"><span>Down and back up</span></label></div><div id="rows"></div><div class="total"><b id="sum"></b><button class="btn">Buy</button></div><p id="said" role="status"></p></form></section>
+</main>
+<footer><p>Isbanen is an invented railway. This page is an example from the immersive web design skill.</p></footer>
+<script type="module">
+const $ = s => document.querySelector(s), local = location.protocol !== 'file:', CDN = 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/';
+// name, metres above the sea, minutes from the top, degrees, place in environments.js, sound, what to do there, a hint
+const STOPS = [
+  ['Skytopp', 1610, 0, -6, 'above_clouds', 'wind', '', ''],
+  ['Bretunga', 1340, 9, -2, 'glacier', 'wind-snow', 'The platform ends where the ice begins. In 1931 it reached the second lamp post; today it is an eleven-minute walk.', 'Crampons to borrow at the ticket window.'],
+  ['Vidda', 910, 22, 3, 'tundra', 'wind', 'Nothing here is taller than your knee, except the reindeer. They cross the track when they please, and the train waits.', 'Request stop. Tell the guard before Bretunga.'],
+  ['Kvitfoss', 420, 37, 8, 'waterfall', 'stream', 'Five minutes of stopping time, because everybody gets off anyway. Bring a jacket, the spray reaches the third carriage.', 'The train whistles twice before it leaves.'],
+  ['Bjørkli', 180, 47, 11, 'birch_wood', 'birds', 'A path through the birches leads down to the harbour in an hour and a half. Mushrooms in September, wild strawberries in July.', 'Send your bags ahead on the train, free of charge.'],
+  ['Fjordhavn', 0, 58, 14, 'fjord', 'waves', 'The last buffer stop is four steps from the water. The boat to the islands waits for the train, never the other way round.', 'Showers and a sauna in the old engine shed.'],
+], FROM_TOP = ['06:40', '08:10', '09:40', '11:10', '12:40', '14:10', '15:40', '17:10', '19:00', '21:30'], PRICE = { adult: 420, child: 190, bike: 90 };
+const down = $('#down'); STOPS.slice(1).forEach(([n, m, t, , , , text, hint]) => down.insertAdjacentHTML('beforeend', `<section class="stop"><div class="sign"><h2>${n}</h2><p>${text}</p><p>${hint}</p></div></section>`));
+const marks = [$('.top'), ...document.querySelectorAll('.stop')], view = $('#view'), svg = $('#line'), train = $('#train'); let scene, at = -1, hum = null, listening = false;
+// the line: minutes to the right, metres up
+const point = i => [STOPS[i][2] / 58, STOPS[i][1] / 1610], between = (a, b, k) => a + (b - a) * k, height = x => { let i = 0; while (i < STOPS.length - 2 && x > point(i + 1)[0]) i++; const [a, b] = [point(i), point(i + 1)], k = (x - a[0]) / (b[0] - a[0]); return between(a[1], b[1], k * k * (3 - 2 * k)); };
+function drawLine() { const W = view.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const p = Array.from({ length: 121 }, (_, i) => { const x = i / 120; return `${(x * W).toFixed(1)} ${(H - 8 - height(x) * (H - 34)).toFixed(1)}`; }).join('L'); svg.querySelector('.way').setAttribute('d', 'M' + p); svg.querySelector('.fill').setAttribute('d', `M0 ${H}L${p}L${W} ${H}z`); }
+function onScroll() { const mid = innerHeight / 2, c = marks.map(e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2 - mid; }); let i = 0; while (i < c.length - 2 && c[i + 1] < 0) i++; const k = Math.min(Math.max(-c[i] / (c[i + 1] - c[i]), 0), 1), x = between(point(i)[0], point(i + 1)[0], k), y = height(x), W = view.clientWidth, H = svg.clientHeight, d = .004, slope = (height(Math.min(x + d, 1)) - height(Math.max(x - d, 0))) * (H - 34) / (2 * d * W);
+  $('#board b').textContent = Math.round(y * 1610).toLocaleString('en'); $('#deg').textContent = Math.round(between(STOPS[i][3], STOPS[i + 1][3], k)) + ' °C'; train.style.transform = `translate(${22 + x * (W - 44)}px,${-(7 + y * (H - 34))}px) rotate(${-Math.atan(slope)}rad)`; view.classList.toggle('riding', scrollY > innerHeight * .35);
+  const n = k > .55 ? i + 1 : i; if (n !== at) { at = n; scene?.to(STOPS[n][4]); scene?.load?.(STOPS[Math.min(n + 1, 5)][4]).catch(() => {}); if (listening) sing(); } }
+function sing() { hum?.stop(); hum = listening ? Sounds.loop(STOPS[Math.max(at, 0)][5], { volume: .5 }) : null; }
+$('#hear').onclick = e => { listening = !listening; e.currentTarget.setAttribute('aria-pressed', listening); e.currentTarget.textContent = listening ? 'Quiet again' : 'Listen to the way'; sing(); };
+addEventListener('scroll', onScroll, { passive: true }); new ResizeObserver(() => { drawLine(); onScroll(); }).observe(view);
+import(local ? '../environments.js' : CDN + 'environments.js').then(async m => { scene = await m.place(view, STOPS[Math.max(at, 0)][4]); scene?.load?.(STOPS[1][4]); if (at > 0) scene.to(STOPS[at][4]); }).catch(e => console.warn(e.message));
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && hum) { hum.stop(); hum = null; } else if (e.isIntersecting && listening && !hum) sing(); }).observe($('#ride'));
+// timetable: the next train is marked
+const min = t => +t.slice(0, 2) * 60 + +t.slice(3), clock = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, now = new Date(), minute = now.getHours() * 60 + now.getMinutes(), next = FROM_TOP.findIndex(t => min(t) > minute);
+$('thead').innerHTML = `<tr>${STOPS.map(s => `<th scope="col">${s[0]}</th>`).join('')}</tr>`; $('tbody').innerHTML = FROM_TOP.map((t, i) => `<tr${i === next ? ' class="next" aria-current="true"' : ''}>${STOPS.map(s => `<td>${clock(min(t) + s[2])}</td>`).join('')}</tr>`).join('');
+$('#when').textContent = next < 0 ? `The last train has left. The first one tomorrow goes at ${FROM_TOP[0]}.` : `The next train leaves Skytopp at ${FROM_TOP[next]}.`;
+$('#seats').innerHTML = Array.from({ length: 10 }, (_, i) => [0, 1, 2, 3].map(r => `<rect x="${42 + i * 51}" y="${56 + r * 36 + (r > 1 ? 16 : 0)}" width="36" height="28" rx="5" fill="${r > 1 ? '#c4161c' : '#dfe7ec'}"/>`).join('')).join('');
+// tickets
+const KINDS = [['adult', 'Adults', ''], ['child', 'Children', '6 to 15, younger ones ride free'], ['bike', 'Bicycles', 'eight fit on each train']], many = { adult: 2, child: 0, bike: 0 }, form = $('.buy form');
+$('#rows').innerHTML = KINDS.map(([k, n, s]) => `<div class="row"><div>${n}, ${PRICE[k]} kr<small>${s}</small></div><div class="count"><button type="button" data-k="${k}" data-d="-1" aria-label="One fewer: ${n}">−</button><output data-o="${k}"></output><button type="button" data-k="${k}" data-d="1" aria-label="One more: ${n}">+</button></div></div>`).join('');
+const sum = () => { const w = +form.way.value, s = KINDS.reduce((a, [k]) => a + many[k] * PRICE[k] * w, 0); $('#sum').textContent = `${Math.round(s).toLocaleString('en')} kr`; KINDS.forEach(([k]) => { $(`[data-o=${k}]`).textContent = many[k]; $(`[data-k=${k}][data-d="-1"]`).disabled = !many[k]; $(`[data-k=${k}][data-d="1"]`).disabled = many[k] >= (k === 'bike' ? 8 : 20); }); $('.total .btn').disabled = !s; };
+form.onclick = e => { const b = e.target.closest('[data-k]'); if (b) { many[b.dataset.k] += +b.dataset.d; sum(); } }; form.onchange = sum; form.onsubmit = e => { e.preventDefault(); $('#said').textContent = 'Example page: nothing was bought.'; }; sum(); drawLine(); onScroll();
+</script>
+</body>
+</html>
