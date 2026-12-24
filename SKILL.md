@@ -1,6 +1,6 @@
 ---
 name: immersive-web-design
-description: Design and build striking websites, including working 3D models (GLB/GLTF), three.js and React Three Fiber scenes, particle effects, shaders, scroll-driven stories, draggable galleries, physics toys, photoreal landscapes, music visualisers, animated text and charts, and getting the site online. Use this whenever someone wants to make, redesign or polish a website, landing page, portfolio, product page or hero section, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
+description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics toys, landscapes, animated text, charts, sound, SEO and publishing. Brings its own library: 74 3D models, 48 materials, 49 particle effects, 30 moving backgrounds, 153 sounds, 80 palettes, 50 interface components, 26 page sections, 36 CSS techniques and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form, menu or pricing section, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
 ---
 
 # Immersive web design
@@ -9,17 +9,26 @@ Build sites that look designed for one particular subject, with 3D and motion th
 
 ## Workflow
 
-1. **Understand the subject.** Who is it for, what should they do on the page, what real content exists? If something essential is missing, ask one short question. Otherwise choose and say what you chose.
+1. **Understand the subject.** For a whole site read `references/design-process.md`. Who is it for, what should they do on the page, what real content exists? If something essential is missing, ask one short question. Otherwise choose and say what you chose.
 2. **Pick a direction** before writing code: one visual idea, a palette, a typeface, and one signature moment. Read `references/design-direction.md`.
 3. **Pick the lightest technique that delivers the moment**, using the table below. One impressive thing done well beats five effects fighting each other.
 4. **Build.** Copy the closest template, then replace its copy, colours, type and shapes. A template left recognisable is a failed design.
-5. **Look at it.** Open it in a browser, at desktop width and at 375px. Scroll, drag, hover, tab through it, read the console. WebGL fails silently: a black canvas gives no error, so code that merely runs proves nothing.
+5. **Look at it.** Run `node scripts/check-design.mjs <page>` first: it finds overflow, weak contrast, missing names, heavy files and the marks of a generated page. Then open it in a browser, at desktop width and at 375px. Scroll, drag, hover, tab through it, read the console. WebGL fails silently: a black canvas gives no error, so code that merely runs proves nothing.
 6. **Check** against the list at the end.
 
 ## Which technique
 
 | They want | Use | Start from |
 |---|---|---|
+| A normal page quickly: opening, prices, menu, booking, footer | 26 sections that take any palette | `assets/templates/sections.html`, `references/page-recipes.md` |
+| Forms, menus, windows, tables, calendars, messages | 50 parts, no library | `assets/templates/components.html` |
+| A ready 3D object | 74 GLB models, 40 animations | `assets/models/library/`, seen in `assets/templates/model-library.html` |
+| Realistic surfaces, studio light, X-ray, exploded view | `assets/materials.js` | `assets/templates/material-studio.html` |
+| Particles without writing a shader | `assets/particles.js`, `data-particles="snow"` | `assets/templates/particle-effects.html` |
+| A moving background | `assets/backgrounds.js`, `data-bg="aurora"` | `assets/templates/backgrounds.html` |
+| Colours that match | 80 checked palettes | `assets/palettes.json`, `assets/templates/color-palettes.html` |
+| Sound effects | `assets/sounds.js`, `data-sound="click-soft"` | `assets/templates/sound-library.html` |
+| An unusual layout, type or picture treatment | Plain CSS | `assets/templates/design-techniques.html` |
 | A 3D model people can turn | three.js + GLTFLoader | `assets/templates/model-viewer.html` |
 | Same, with almost no code, or AR on phones | `<model-viewer>` | `references/3d-models.md` |
 | Particles, dust, a shape made of dots | GPU points with a shader | `assets/templates/particle-hero.html` |
@@ -47,6 +56,15 @@ If the site already uses a framework, stay in it. For a new page with no stack m
 
 Read only what the task needs.
 
+- `references/design-process.md`: brief, several directions, DESIGN.md, build order, review, rescuing a generic page, matching a reference.
+- `references/page-recipes.md`: what belongs on a landing page, shop, restaurant, portfolio, event page and ten others, and in which order.
+- `references/layout-and-type.md`: grids, spacing, sizes, 12 typeface pairs, pictures, dark version, other languages.
+- `references/ui-components.md`: which control for which job, forms, navigation, states.
+- `references/design-techniques.md`: 36 CSS techniques, what lasts from the 2026 trends, and a browser support table.
+- `references/color-palettes.md`: choosing and using the 80 palettes, and why colours match.
+- `references/sound.md`: when a page may make sound, which effect for which moment, timing.
+- `references/materials-and-lighting.md`: the 48 materials and 6 lightings, and what makes a surface believable.
+- `references/seo-and-sharing.md`: content and structure for search engines and AI answers.
 - `references/libraries.md`: every library with version, licence, when to use it, and which ones clash. Read before adding a dependency.
 - `references/3d-models.md`: loading, lighting, framing, animating, shrinking and finding models, plus making realistic ones in Blender and why a scene is black.
 - `references/landscapes.md`: realistic places, as a picture with depth or as real 3D. Read before building any scenery.
@@ -64,6 +82,7 @@ Read only what the task needs.
 
 ## Scripts
 
+- `node scripts/check-design.mjs <file or address>`: opens the page at two sizes and reports mistakes and generic looks. `--save DESIGN.md` writes the page's style to a file, `--like <address>` compares two pages, `--shots folder` saves pictures. Needs Node 22 and Chrome or Edge.
 - `node scripts/serve.mjs [folder] [port]`: tiny local server. Needed once a page loads its own `.glb`, texture or JS module, because browsers block those on `file://`.
 - `blender -b file.blend -P scripts/blender_bake.py -- --objects A,B --out x.glb`: turns Blender materials into a web-ready model.
 - `blender -b file.blend -P scripts/blender_depth_photo.py -- --name x --out folder`: renders a place and its depth map for `landscapes.html`.
@@ -84,6 +103,7 @@ Read only what the task needs.
 
 ## Before you call it done
 
+- `check-design.mjs` reports no mistakes.
 - Looked at it in a browser on wide and phone widths, with a clean console.
 - Text is readable over the canvas at every scroll position.
 - The page makes sense with JavaScript or WebGL off. Real content lives in HTML, never only in the canvas.

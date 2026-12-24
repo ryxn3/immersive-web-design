@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36 design techniques in plain CSS</title>
+<meta name="description" content="36 design techniques in plain CSS, all live, with code to copy.">
+<!--
+  TEMPLATE: 36 layout, type, picture, colour, texture and motion techniques, each one live. No libraries.
+  Every <article> carries its own <style>, so "Copy code" gives you exactly the rules and the markup you see.
+  Take the ones that suit the subject. Three on one page is plenty. references/design-techniques.md says when to use which, and what browsers support.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6f8fa; --ink:#162a56; --accent:#2f5bb0; --pale:#9db8dd; --gold:#b88746; --big:"Anybody",system-ui,sans-serif }
+  * { box-sizing:border-box; margin:0 } html { scroll-behavior:smooth; scroll-padding-top:4.5rem } @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+  body { background:var(--bg); color:var(--ink); font:400 1.0625rem/1.55 "Familjen Grotesk",system-ui,sans-serif } img { display:block; width:100%; object-fit:cover } button { font:inherit; color:inherit; cursor:pointer } a { color:inherit } :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+  body > header { padding:clamp(1rem,4vw,4rem) clamp(1rem,4vw,4rem) 2rem } h1 { font:800 clamp(3.2rem,12.4vw,14rem)/.88 var(--big); font-stretch:72%; letter-spacing:-.015em; text-wrap:balance; max-width:13ch } body > header p { max-width:44ch; margin-top:1.4rem; font-size:1.25rem; line-height:1.45 }
+  .index { position:sticky; top:0; z-index:20; background:var(--bg); display:flex; gap:1.6rem; padding:.5rem clamp(1rem,4vw,4rem); overflow-x:auto; scrollbar-width:none; border-block:1px solid #162a5630 } .index a { min-height:44px; display:flex; align-items:center; text-decoration:none; font-weight:600 } .index a:hover { text-decoration:underline; text-underline-offset:.3em }
+  section { padding:clamp(2.5rem,6vw,6rem) clamp(1rem,4vw,4rem) 0 } h2 { font:700 clamp(2rem,4.6vw,4.4rem)/1 var(--big); font-stretch:80%; letter-spacing:-.015em; margin-bottom:clamp(1.5rem,3vw,3rem) }
+  .set { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:clamp(2.2rem,4vw,4rem) clamp(1rem,2.4vw,2.5rem) } article { grid-column:span 6; min-width:0 } .w4 { grid-column:span 4 } .w5 { grid-column:span 5 } .w7 { grid-column:span 7 } .w8 { grid-column:span 8 } .w12 { grid-column:1/-1 }
+  h3 { font-size:1.3rem; font-weight:700; line-height:1.2; margin-top:1rem } article > p { max-width:52ch; margin:.25rem 0 .5rem } .copy { background:none; border:0; padding:0; min-height:44px; font-weight:650; color:var(--accent); text-decoration:underline; text-underline-offset:.25em } .demo { position:relative; min-height:17rem }
+  body > footer { padding:clamp(3rem,7vw,7rem) clamp(1rem,4vw,4rem) 3rem; max-width:70ch }
+  @media (max-width:900px) { .set { display:block } article + article { margin-top:3rem } }
+</style>
+</head>
+<body>
+<header><h1>Design tricks that still work</h1><p>36 techniques in plain CSS, all running on this page. Copy the ones that suit your subject and leave the rest.</p></header>
+<nav class="index" aria-label="Sections"><a href="#layout">Layout</a><a href="#type">Type</a><a href="#pictures">Pictures</a><a href="#colour">Colour</a><a href="#texture">Texture</a><a href="#motion">Motion</a></nav>
+
+<section id="layout"><h2>Layout</h2><div class="set">
+<article class="w8"><style>
+.overlap { display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:1fr auto }
+.overlap img { grid-area:1/3/3/9; height:min(60vh,30rem) }
+.overlap strong { grid-area:2/1/3/7; z-index:1; margin-bottom:2rem; font:800 clamp(2.4rem,7.4vw,7rem)/.86 "Anybody"; font-stretch:70%; mix-blend-mode:normal }
+.overlap strong span { background:var(--bg); padding:.04em .16em .1em 0; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+</style><div class="demo overlap"><img src="../landscapes/coast-small.webp" alt="Waves on a rocky coast"><strong><span>Out past the last house</span></strong></div><h3>Overlap in one grid</h3><p>Put two things in the same grid cells and one runs over the other. It ties a headline to its picture.</p></article>
+<article class="w4"><style>
+.sideways { display:grid; grid-template-columns:auto 1fr; gap:.8rem }
+.sideways b { writing-mode:sideways-lr; font:700 3.4rem/.9 "Anybody"; font-stretch:60% }
+@supports not (writing-mode:sideways-lr) { .sideways b { writing-mode:vertical-rl; rotate:180deg } }
+.sideways img { height:min(60vh,30rem) }
+</style><div class="demo sideways"><b>North wood</b><img src="../landscapes/forest-small.webp" alt="Pine forest below mountains"></div><h3>Sideways title</h3><p>A turned title uses an edge that is usually empty. Keep it to one or two words.</p></article>
+<article class="w7"><style>
+.bleed { display:grid; grid-template-columns:[full-start] 1fr [text-start] minmax(0,34ch) [text-end] 1fr [full-end]; row-gap:1rem; container-type:inline-size }
+.bleed > * { grid-column:text }
+.bleed > img { grid-column:full; height:13rem }
+.bleed > .wide { grid-column:text-start/full-end; font:700 1.7rem/1.1 "Anybody"; font-stretch:80% }
+</style><div class="demo bleed"><p>Body text stays in a narrow column that is easy to read.</p><img src="../landscapes/dunes-small.webp" alt="Sand dunes in low sun"><p class="wide">A pull quote may start with the text and run out to the edge.</p><p>Everything still lines up, because it is one grid with named lines.</p></div><h3>Break out of the column</h3><p>Named grid lines let pictures go full width without leaving the text column's grid.</p></article>
+<article class="w5"><style>
+.dense { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:5.6rem; grid-auto-flow:dense; gap:6px }
+.dense img { height:100% }
+.dense :nth-child(1) { grid-area:span 2/span 2 }
+.dense :nth-child(4) { grid-row:span 2 }
+.dense :nth-child(6) { grid-column:span 2 }
+</style><div class="demo dense"><img src="../models/library/thumbs/van.webp" alt="Camper van"><img src="../models/library/thumbs/compass.webp" alt="Compass"><img src="../models/library/thumbs/tent.webp" alt="Tent"><img src="../models/library/thumbs/lantern.webp" alt="Lantern"><img src="../models/library/thumbs/campfire.webp" alt="Campfire"><img src="../models/library/thumbs/bicycle.webp" alt="Bicycle"><img src="../models/library/thumbs/camera.webp" alt="Camera"><img src="../models/library/thumbs/guitar.webp" alt="Guitar"><img src="../models/library/thumbs/telescope.webp" alt="Telescope"></div><h3>Mixed-size grid that fills itself</h3><p>Let the important pictures be bigger. <code>dense</code> packs the small ones into the holes.</p></article>
+<article class="w7"><style>
+.rows { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,auto); gap:.4rem 1.2rem }
+.rows > div { display:grid; grid-row:span 3; grid-template-rows:subgrid; border-top:3px solid }
+.rows b { font-size:1.2rem; line-height:1.2; padding-top:.5rem }
+.rows span { font:700 2rem/1 "Anybody"; font-stretch:75%; align-self:end }
+</style><div class="demo rows" style="min-height:0"><div><b>Day ticket</b><p>One day, any lift.</p><span>&euro;38</span></div><div><b>Weekend ticket with night skiing</b><p>Friday evening to Sunday, lights on until ten.</p><span>&euro;84</span></div><div><b>Ten trips</b><p>Use them whenever you like, share them with anyone.</p><span>&euro;120</span></div></div><h3>Columns that share their rows</h3><p>With <code>subgrid</code> the titles, texts and prices line up across columns, however long each one is.</p></article>
+<article class="w5"><style>
+.stack { height:22rem; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none }
+.stack p { position:sticky; top:calc(var(--i)*2.6rem); height:15rem; margin-bottom:3rem; padding:.7rem 1rem; background:var(--c); color:var(--t); font:700 1.5rem/1.1 "Anybody"; font-stretch:80% }
+</style><div class="demo stack" tabindex="0" role="region" aria-label="Cards that stack as you scroll"><p style="--i:0;--c:#9db8dd;--t:#162a56">Scroll inside this box</p><p style="--i:1;--c:#2f5bb0;--t:#fff">Each card stops a bit lower</p><p style="--i:2;--c:#b88746;--t:#1c1204">So the titles stay in view</p><p style="--i:3;--c:#162a56;--t:#f6f8fa">Like folders in a drawer</p></div><h3>Cards that stack</h3><p>Good for three to five steps that build on each other. It is only <code>position: sticky</code>.</p></article>
+</div></section>
+
+<section id="type"><h2>Type</h2><div class="set">
+<article class="w12"><style>
+.fit { container-type:inline-size }
+.fit b { display:block; font:900 25.3cqi/.8 "Anybody"; font-stretch:60%; letter-spacing:-.02em; white-space:nowrap }
+</style><div class="demo fit" style="min-height:0"><b>EDGE TO EDGE</b></div><h3>A headline that always fits</h3><p>Size it in <code>cqi</code>, a share of its container, and the line reaches both edges on every screen.</p></article>
+<article class="w7"><style>
+.inside { font:900 clamp(5rem,15vw,14rem)/.8 "Anybody"; font-stretch:64%; background:url(../landscapes/winter-small.webp) center 62%/cover; -webkit-background-clip:text; background-clip:text; color:transparent }
+</style><div class="demo inside" style="display:grid;align-content:center">SNOW</div><h3>Picture inside the letters</h3><p>Use a very heavy face and one short word, or the picture cannot be seen.</p></article>
+<article class="w5"><style>
+.drop::first-letter { float:left; font:800 5.6rem/.74 "Anybody"; font-stretch:80%; padding:.09em .1em 0 0; color:var(--accent) }
+@supports (initial-letter:3) { .drop::first-letter { float:none; initial-letter:3; font-size:inherit; padding:0 .12em 0 0 } }
+</style><div class="demo" style="min-height:0"><p class="drop">Long texts need a door. A large first letter shows where to start, and it lets you set the opening apart without another headline. Printers have done it for five hundred years because the eye goes to the biggest shape on a page first.</p></div><h3>Drop cap</h3><p>For stories and essays. Once per article, never per paragraph.</p></article>
+<article class="w4"><style>
+.swell { display:grid; gap:.1rem; font:400 2.4rem/1 "Anybody" }
+.swell a { text-decoration:none; font-variation-settings:"wght" 300,"wdth" 70; transition:font-variation-settings .45s cubic-bezier(.2,.8,.2,1) }
+.swell a:hover, .swell a:focus-visible { font-variation-settings:"wght" 850,"wdth" 125 }
+</style><div class="demo swell" style="align-content:center"><a href="#type">Rooms</a><a href="#type">Kitchen</a><a href="#type">Garden</a><a href="#type">Visit</a></div><h3>Letters that swell</h3><p>A variable font can change weight and width smoothly. Point at the words.</p></article>
+<article class="w4"><style>
+.scale b { display:block; font:800 9rem/.8 "Anybody"; font-stretch:60% }
+.scale span { display:block; max-width:22ch; font-size:.95rem; line-height:1.4; margin-top:.8rem }
+</style><div class="demo scale" style="display:grid;align-content:center"><b>4&deg;</b><span>The water in April. Wetsuits hang by the back door, take any size.</span></div><h3>Huge next to small</h3><p>Two sizes far apart look planned. Two sizes close together look like a mistake.</p></article>
+<article class="w4"><style>
+.table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums lining-nums }
+.table td { padding:.45rem 0; border-bottom:1px solid #162a5633 }
+.table td:last-child { text-align:right; font-weight:650 }
+</style><div class="demo" style="display:grid;align-content:center"><table class="table"><tr><td>Flat white</td><td>3.10</td></tr><tr><td>Rye bread</td><td>11.75</td></tr><tr><td>Cinnamon bun</td><td>4.20</td></tr><tr><td>Whole cake</td><td>111.00</td></tr></table></div><h3>Numbers that line up</h3><p><code>tabular-nums</code> gives every digit the same width, so prices can be compared at a glance.</p></article>
+</div></section>
+
+<section id="pictures"><h2>Pictures</h2><div class="set">
+<article class="w5"><style>
+.duo { background:#f1c78e; isolation:isolate }
+.duo img { height:24rem; filter:grayscale(1) contrast(1.25); mix-blend-mode:multiply }
+.duo::after { content:""; position:absolute; inset:0; background:#162a56; mix-blend-mode:lighten }
+</style><div class="demo duo"><img src="../landscapes/coast-small.webp" alt="Coast in two colours"></div><h3>Two-colour photo</h3><p>Makes photos from different sources belong together, in your own colours.</p></article>
+<article class="w7"><style>
+.around { font-size:1.05rem }
+.around img { float:left; width:15rem; height:15rem; margin:.2rem 1.4rem .4rem 0; shape-outside:circle(50%); clip-path:circle(50%) }
+</style><div class="demo around"><img src="../landscapes/dunes-small.webp" alt="Round cut-out of dunes">Text can follow the outline of a picture. The browser is told the shape twice, once for cutting the picture and once for wrapping the words. It works best with simple outlines, a wide column and at least a dozen lines, so that people can see the curve in the edge of the text. On a phone there is no room for it, so let the picture sit above the words there. A cut-out with a see-through background works too: give its address to shape-outside and the words follow the real edge of the object.</div><h3>Text around a shape</h3><p>Loosens up a long text. The left edge of the words becomes part of the picture.</p></article>
+<article class="w4"><style>
+.window img { height:24rem; clip-path:inset(0 round 50cqw 50cqw 0 0) }
+.window { container-type:inline-size }
+</style><div class="demo window"><img src="../landscapes/forest-small.webp" alt="Forest seen through an arch"></div><h3>Arch window</h3><p>A shape from the subject's world beats a rounded box: an arch for a chapel, a porthole for a boat.</p></article>
+<article class="w4"><style>
+.fade { background:#b88746 }
+.fade img { height:24rem; mask-image:linear-gradient(#000 45%,transparent 92%),linear-gradient(90deg,transparent,#000 0 100%,transparent) }
+.fade b { position:absolute; left:1rem; bottom:1rem; font:800 2rem/1 "Anybody"; font-stretch:75%; color:#1c1204 }
+</style><div class="demo fade"><img src="../landscapes/dunes-small.webp" alt="Dunes fading into plain colour"><b>Into the page</b></div><h3>Picture that melts into the page</h3><p>A mask fades the picture itself, so text gets a calm surface without a dark overlay.</p></article>
+<article class="w4"><style>
+.torn { filter:drop-shadow(0 6px 10px #162a5640); padding-bottom:1px }
+.torn img { height:23rem; clip-path:polygon(0 1%,9% 0,22% 1.4%,41% .3%,63% 1.6%,82% .2%,100% 1.2%,99.2% 38%,100% 71%,99% 93%,94% 95.4%,87% 93.6%,81% 96.5%,72% 94.2%,64% 97.4%,55% 95%,47% 98%,38% 95.3%,29% 97.6%,21% 94.6%,13% 97%,6% 94.4%,0 96%,.8% 62%,0 30%); background:#fff }
+</style><div class="demo torn"><img src="../landscapes/winter-small.webp" alt="Torn photo of a winter lake"></div><h3>Torn photo</h3><p>For zines, travel and anything handmade. The shadow goes on the parent, or it gets cut off too.</p></article>
+<article class="w12"><style>
+.compare { --at:50%; height:min(64vh,32rem); overflow:hidden; touch-action:pan-y }
+.compare img { position:absolute; inset:0; height:100% }
+.compare img + img { clip-path:inset(0 0 0 var(--at)) }
+.compare::after { content:""; position:absolute; inset:0 auto 0 var(--at); width:4px; margin-left:-2px; background:#fff }
+.compare input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; z-index:1 }
+.compare:has(input:focus-visible) { outline:3px solid var(--accent); outline-offset:3px }
+</style><div class="demo compare"><img src="../landscapes/forest-small.webp" alt="Forest in summer"><img src="../landscapes/winter-small.webp" alt="Mountains in winter"><input type="range" min="0" max="100" value="50" aria-label="Compare the two pictures" oninput="this.parentNode.style.setProperty('--at',this.value+'%')"></div><h3>Compare two pictures</h3><p>An invisible slider lies over both, so it works with mouse, finger and arrow keys. Drag it.</p></article>
+</div></section>
+
+<section id="colour"><h2>Colour</h2><div class="set">
+<article class="w8"><style>
+.steps { --brand:#2f5bb0; display:grid; grid-template-columns:repeat(9,1fr) }
+.steps i { height:15rem; background:oklch(from var(--brand) calc(.97 - var(--n)*.093) calc(c*(.18 + .92*sin(var(--n)*.38))) h) }
+</style><div class="demo steps" style="min-height:0"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i></div><label style="display:flex;align-items:center;gap:.8rem;margin-top:.8rem;font-weight:600">Pick the brand colour <input type="color" value="#2f5bb0" style="width:4rem;height:44px" oninput="document.querySelector('.steps').style.setProperty('--brand',this.value)"></label><h3>A whole scale from one colour</h3><p>Even steps in OKLCH look even to people. Strength drops near white and black, where strong colour looks dirty.</p></article>
+<article class="w4"><style>
+.day { color-scheme:light; background:light-dark(#fff4d9,#14192b); color:light-dark(#3b2607,#c6d6a4); padding:1.4rem; transition:background .5s,color .5s }
+.day:has(input:checked) { color-scheme:dark }
+.day b { font:800 2.4rem/1 "Anybody"; font-stretch:75% }
+</style><div class="demo day"><b>Open until late</b><p style="margin:.6rem 0 1.4rem">Both looks live in one rule.</p><label style="display:flex;gap:.6rem;align-items:center;min-height:44px"><input type="checkbox" style="width:22px;height:22px;accent-color:currentColor"> After dark</label></div><h3>Day and night in one line</h3><p><code>light-dark()</code> holds both colours. Pick a night palette on purpose, don't just invert.</p></article>
+<article class="w5"><style>
+.shade { display:grid; grid-template-columns:1fr 1fr; gap:2rem; padding:2.4rem; background:#f0c987 }
+.shade i { height:9rem; background:#fff4dc }
+.shade i:first-child { box-shadow:0 14px 26px #0006 }
+.shade i:last-child { box-shadow:0 14px 26px color-mix(in oklab,#7a3d00 60%,transparent) }
+</style><div class="demo shade" style="align-content:center"><i></i><i></i></div><h3>Shadows with colour in them</h3><p>Left is black, right is a dark version of the background. Real shadows are never grey.</p></article>
+<article class="w7"><style>
+.zone { display:grid; grid-template-columns:3fr 1fr; grid-template-rows:2fr 1fr; min-height:22rem }
+.zone > * { padding:1.2rem; font:700 1.5rem/1.05 "Anybody"; font-stretch:78% }
+.zone :nth-child(1) { background:#9db8dd } .zone :nth-child(2) { background:#162a56; color:#f6f8fa; grid-row:span 2 } .zone :nth-child(3) { background:#b88746; color:#1c1204 }
+</style><div class="demo zone"><div>Large calm area</div><div>Dark weight</div><div>One warm strip</div></div><h3>Blocks of colour instead of boxes</h3><p>Fields that touch need no borders, shadows or gaps. Keep the sizes clearly unequal.</p></article>
+</div></section>
+
+<section id="texture"><h2>Texture</h2><div class="set">
+<article class="w4"><style>
+.grain { background:linear-gradient(200deg,#e8a25c,#8c3f5d 60%,#2b2150) }
+.grain::after { content:""; position:absolute; inset:0; mix-blend-mode:overlay; opacity:.75; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") }
+</style><div class="demo grain" style="height:22rem"></div><h3>Film grain</h3><p>Half a kilobyte of SVG noise. It hides banding in gradients and takes the plastic look away.</p></article>
+<article class="w4"><style>
+.print { background:#f1c78e; isolation:isolate }
+.print div { position:absolute; inset:0; background:radial-gradient(circle,#000,#fff 72%) 0 0/8px 8px; filter:contrast(22); mix-blend-mode:multiply }
+.print img { height:100%; filter:grayscale(1) contrast(.75) brightness(1.15) blur(1px); mix-blend-mode:hard-light }
+</style><div class="demo print" style="height:22rem"><div><img src="../landscapes/coast-small.webp" alt="Coast printed in dots"></div></div><h3>Printed in dots</h3><p>A dot pattern plus very high contrast turns any photo into a newspaper picture.</p></article>
+<article class="w4"><style>
+.graph { background:linear-gradient(#2f5bb03d 1px,transparent 1px) 0 0/100% 80px,linear-gradient(90deg,#2f5bb03d 1px,transparent 1px) 0 0/80px 100%,linear-gradient(#2f5bb01f 1px,transparent 1px) 0 0/100% 16px,linear-gradient(90deg,#2f5bb01f 1px,transparent 1px) 0 0/16px 100%,#fbfcf7 }
+</style><div class="demo graph" style="height:22rem"><svg viewBox="0 0 320 352" style="position:absolute;inset:0;width:100%;height:100%" fill="none" stroke="#162a56" stroke-width="2.5" aria-hidden="true"><path d="M64 272V128l96-64 96 64v144zM128 272v-80h64v80M64 128h192"/></svg></div><h3>Squared paper</h3><p>Four gradients and no image file. Fits plans, maths, building and anything drawn by hand.</p></article>
+<article class="w5"><style>
+.lift { display:grid; place-items:center; background:#dfe6ef }
+.lift i { width:60%; height:10rem; background:#fff; box-shadow:0 1px 1px #162a5614,0 2px 2px #162a5614,0 4px 4px #162a5614,0 8px 8px #162a5614,0 16px 16px #162a5614,0 32px 32px #162a5614 }
+</style><div class="demo lift"><i></i></div><h3>Layered shadow</h3><p>Six faint shadows, each twice as large as the last, fall off like real light. Save it for things that truly float.</p></article>
+<article class="w7"><style>
+.ticket { display:grid; place-items:center }
+.ticket > div { width:min(100%,30rem); padding:1.8rem 2.4rem; background:#2f5bb0; color:#fff; --r:18px; mask:radial-gradient(circle var(--r) at 0 50%,transparent 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 50%,transparent 98%,#000) 100% 0/51% 100% no-repeat }
+.ticket b { font:800 2.6rem/1 "Anybody"; font-stretch:75% }
+</style><div class="demo ticket"><div><b>Night boat</b><p>Leaves 23:10 from the north pier</p></div></div><h3>Ticket with bites</h3><p>Two radial masks cut the notches, so whatever lies behind shows through.</p></article>
+<article class="w12"><style>
+.corners { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:1rem }
+.corners span { display:grid; place-items:center; height:9rem; background:#162a56; color:#f6f8fa; font-weight:650; border-radius:2.4rem }
+@supports (corner-shape:notch) { .corners :nth-child(1) { corner-shape:squircle } .corners :nth-child(2) { corner-shape:bevel } .corners :nth-child(3) { corner-shape:scoop } .corners :nth-child(4) { corner-shape:notch } .corners :nth-child(5) { corner-shape:bevel round round bevel; border-radius:4.5rem 0 0 4.5rem } }
+</style><div class="demo corners" style="min-height:0"><span>Soft</span><span>Cut</span><span>Scooped</span><span>Stepped</span><span>Label</span></div><h3>Corners with a character</h3><p><code>corner-shape</code> bends the usual rounded corner. Browsers without it show round ones.</p></article>
+</div></section>
+
+<section id="motion"><h2>Motion</h2><div class="set">
+<article class="w12"><style>
+@keyframes unveil { from { clip-path:inset(18% 28% round 14px) } to { clip-path:inset(0 0 round 0px) } }
+@keyframes settle { from { scale:1.25 } to { scale:1 } }
+.unveil { overflow:clip }
+.unveil img { height:min(70vh,36rem) }
+@media (prefers-reduced-motion:no-preference) { @supports (animation-timeline:view()) {
+  .unveil { animation:unveil linear both; animation-timeline:view(); animation-range:entry 20% cover 48% }
+  .unveil img { animation:settle linear both; animation-timeline:view(); animation-range:entry cover 60% } } }
+</style><div class="demo unveil"><img src="../landscapes/winter-small.webp" alt="Frozen lake below mountains"></div><h3>Picture that opens as you scroll</h3><p>Tied to the scroll position without any JavaScript, so it runs smoothly and backwards too.</p></article>
+<article class="w4"><style>
+.more summary { min-height:48px; display:flex; align-items:center; justify-content:space-between; font-weight:650; cursor:pointer; list-style:none; border-top:1px solid }
+.more summary::after { content:"+"; font-size:1.6rem; transition:rotate .3s }
+.more[open] summary::after { rotate:45deg }
+.more { interpolate-size:allow-keywords }
+.more::details-content { height:0; overflow:clip; transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete }
+.more[open]::details-content { height:auto }
+</style><div class="demo"><details class="more" name="q" open><summary>Can I bring my dog?</summary><p>Yes, on a lead. There is water by the gate.</p></details><details class="more" name="q"><summary>Where do I park?</summary><p>Behind the barn. Leave the lane free for tractors.</p></details><details class="more" name="q"><summary>What if it rains?</summary><p>We move into the greenhouse and make soup.</p></details></div><h3>Questions that open softly</h3><p>Animates to the real height. Browsers without it simply open at once.</p></article>
+<article class="w4"><style>
+.spring button { padding:0 1.6rem; min-height:56px; border:0; background:#b88746; color:#1c1204; font-weight:700; font-size:1.1rem; --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1); transition:scale .7s var(--spring),rotate .7s var(--spring) }
+.spring button:hover, .spring button:focus-visible { scale:1.12; rotate:-3deg }
+.spring button:active { scale:.94; transition-duration:.1s }
+</style><div class="demo spring" style="display:grid;place-items:center;background:#e4ebf3"><button type="button">Point at me</button></div><h3>A real spring in CSS</h3><p><code>linear()</code> can hold any curve, bounce included. For small, friendly things only.</p></article>
+<article class="w4"><style>
+.pop { border:0; padding:1.2rem 1.4rem; width:min(20rem,90vw); background:#162a56; color:#f6f8fa; inset:auto; opacity:0; translate:0 12px; transition:opacity .25s,translate .35s cubic-bezier(.2,.8,.2,1),display .35s allow-discrete,overlay .35s allow-discrete }
+.pop:popover-open { opacity:1; translate:0 0 }
+@starting-style { .pop:popover-open { opacity:0; translate:0 12px } }
+.opener { anchor-name:--opener; min-height:52px; padding:0 1.4rem; border:2px solid; background:none; font-weight:700 }
+.pop { position-anchor:--opener; position-area:top; margin-bottom:10px; position-try-fallbacks:flip-block }
+@supports not (anchor-name:--a) { .pop { inset:0; margin:auto } }
+</style><div class="demo" style="display:grid;place-items:center;background:#e4ebf3"><div><button class="opener" type="button" popovertarget="hint">Opening hours</button><div class="pop" id="hint" popover>Every day from eight. We close when the bread is gone, mostly around two.</div></div></div><h3>Pop-up that knows its place</h3><p><code>popover</code> handles closing and focus, anchor positioning puts it next to its button.</p></article>
+<article class="w8"><style>
+@keyframes rise { from { opacity:0; translate:0 60%; rotate:4deg } }
+.rise { display:flex; align-items:end; gap:4px; height:17rem }
+.rise i { flex:1; height:calc(var(--h)*1%); background:#2f5bb0; transform-origin:0 100% }
+@media (prefers-reduced-motion:no-preference) { .rise.go i { animation:rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc((sibling-index() - 1)*45ms) } }
+</style><div class="demo rise"><i style="--h:32"></i><i style="--h:46"></i><i style="--h:41"></i><i style="--h:63"></i><i style="--h:58"></i><i style="--h:77"></i><i style="--h:69"></i><i style="--h:92"></i><i style="--h:84"></i><i style="--h:100;background:#b88746"></i><i style="--h:71"></i><i style="--h:55"></i></div><button class="copy" type="button" onclick="const e=this.previousElementSibling;e.classList.remove('go');e.offsetWidth;e.classList.add('go')">Play it again</button><h3>One after the other</h3><p><code>sibling-index()</code> gives each item its own delay. Stay under half a second in total for things people wait for.</p></article>
+<article class="w4"><style>
+@property --hole { syntax:"<percentage>"; inherits:true; initial-value:0% }
+.peel { display:block; height:17rem; transition:--hole .6s cubic-bezier(.2,.8,.2,1); background:#162a56 }
+.peel img { position:absolute; inset:0; height:100% }
+.peel img + img { mask-image:radial-gradient(circle at 70% 70%,transparent var(--hole),#000 calc(var(--hole) + .5%)) }
+.peel:hover, .peel:focus-visible { --hole:105% }
+</style><a class="demo peel" href="#motion" aria-label="Point to see the second picture"><img src="../landscapes/coast-small.webp" alt=""><img src="../landscapes/forest-small.webp" alt=""></a><h3>Second picture on hover</h3><p>A growing hole shows what lies beneath. On touch screens show both pictures instead.</p></article>
+<article class="w12"><style>
+@keyframes slide { to { translate:-50% 0 } }
+.belt { overflow:clip; padding-block:1rem; border-block:2px solid }
+.belt div { display:flex; width:max-content; gap:3rem; padding-right:3rem; font:800 clamp(2.4rem,6vw,5.5rem)/1 "Anybody"; font-stretch:70%; animation:slide 26s linear infinite }
+.belt span { padding-right:0 }
+.belt:hover div { animation-play-state:paused }
+@media (prefers-reduced-motion:reduce) { .belt div { animation:none } }
+</style><div class="demo belt" style="min-height:0"><div><span>Oysters</span><span>Mussels</span><span>Crab</span><span>Whelks</span><span>Sea trout</span><span>Samphire</span><span aria-hidden="true">Oysters</span><span aria-hidden="true">Mussels</span><span aria-hidden="true">Crab</span><span aria-hidden="true">Whelks</span><span aria-hidden="true">Sea trout</span><span aria-hidden="true">Samphire</span></div></div><h3>Endless line</h3><p>For names and moods, never for things people must read. It stops when you point at it.</p></article>
+</div></section>
+<footer><p>Newer features used here have a plain fallback, so older browsers lose the polish and keep the page.</p></footer>
+<script>
+document.querySelectorAll('article').forEach(a => {
+  const code = a.querySelector('style').textContent.trim(), demo = a.querySelector('.demo').cloneNode(true), b = Object.assign(document.createElement('button'), { className: 'copy', type: 'button', textContent: 'Copy code' });
+  const text = `<style>\n${code}\n</style>\n${demo.outerHTML}`;
+  b.onclick = async () => { try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Copy was blocked'; } setTimeout(() => b.textContent = 'Copy code', 1200); }; a.append(b);
+});
+const bars = document.querySelector('.rise'); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { bars.classList.add('go'); o.disconnect(); } }, { threshold: .4 }).observe(bars);
+</script>
+</body>
+</html>

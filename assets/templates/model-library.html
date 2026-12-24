@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74 models on a shelf</title>
+<meta name="description" content="74 detailed 3D models, turn them, play their animations and copy the code.">
+<!--
+  TEMPLATE: browse the 74 ready-made models in ../models/library (all made for this skill, free to use).
+  Pick one to spin it, play its clips and copy the code that loads it. Link to one with #treasure_chest.
+  Reuse: the same page works as a shop catalogue or configurator. Point LIB at your own folder with an index.json.
+  Models are Meshopt-compressed, so the loader needs MeshoptDecoder. references/3d-models.md has the details.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --wall:#d9d4c7; --floor:#c9c2b2; --ink:#23261f; --soft:#45483d; --mark:#b8401c }
+  * { box-sizing:border-box; margin:0 }
+  html,body { height:100% }
+  body { display:grid; grid-template:minmax(0,1fr) auto / minmax(0,1fr); height:100svh; background:var(--wall); color:var(--ink); font:400 1rem/1.5 "Bricolage Grotesque",system-ui,sans-serif; overflow:hidden; transition:background .5s }
+  button,input { font:inherit; color:inherit } button { cursor:pointer; background:none; border:0 }
+  :focus-visible { outline:3px solid var(--mark); outline-offset:2px }
+  .stage { position:relative; min-height:0; overflow:hidden }
+  .stage canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y } .stage canvas:active { cursor:grabbing }
+  .label { position:absolute; left:clamp(1rem,3.5vw,3.5rem); top:clamp(1rem,3.5vw,3rem); max-width:min(26rem,80vw); pointer-events:none }
+  h1 { font-size:clamp(2.4rem,6.2vw,5.6rem); font-weight:700; line-height:.92; letter-spacing:-.04em }
+  .label p { margin-top:.8rem; color:var(--soft) }
+  .tools { position:absolute; left:clamp(1rem,3.5vw,3.5rem); bottom:1.25rem; right:1rem; display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; pointer-events:none } .tools > * { pointer-events:auto }
+  .tools button { min-height:44px; padding:0 1rem; border-radius:6px; background:#ffffff70; transition:background .15s } .tools button:hover { background:#fffc } .tools button[aria-pressed=true] { background:var(--ink); color:#fff }
+  .tools .copy { margin-left:auto; background:var(--mark); color:#fff } .tools .copy:hover { background:#9a3414 }
+  .shelf { background:var(--floor); border-top:1px solid #0002; padding:.7rem 0 .9rem }
+  .find { display:flex; gap:1.1rem; align-items:center; padding:0 clamp(1rem,3.5vw,3.5rem) .5rem; overflow-x:auto; scrollbar-width:none }
+  .find input { flex:0 0 9rem; min-height:44px; padding:0 .8rem; border:1px solid #0003; border-radius:6px; background:#fff6 } .find input::placeholder { color:var(--soft) }
+  .find button { min-height:44px; white-space:nowrap; color:var(--soft) } .find button[aria-pressed=true] { color:var(--ink); text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:2px }
+  ul { list-style:none; padding:4px clamp(1rem,3.5vw,3.5rem); display:flex; gap:.5rem; overflow-x:auto; scrollbar-width:thin; scroll-snap-type:x proximity }
+  li { flex:0 0 5.6rem; scroll-snap-align:center } li button { display:block; width:100%; border-radius:8px; overflow:hidden; outline-offset:-3px }
+  li img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; transition:transform .25s } li button:hover img { transform:scale(1.06) } li [aria-current=true] img { box-shadow:inset 0 0 0 3px var(--mark) } li [aria-current=true] { box-shadow:0 0 0 3px var(--mark) }
+  .none { color:var(--soft); padding:1.8rem 0 }
+  @media (max-height:600px) { li { flex-basis:4rem } }
+  @media (max-width:700px) { .tools .copy { margin-left:0 } li { flex-basis:4.8rem } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<main class="stage">
+  <div class="label" aria-live="polite"><h1>Loading</h1><p></p></div>
+  <div class="tools"></div>
+</main>
+<nav class="shelf" aria-label="Models">
+  <div class="find"><input type="search" placeholder="Search" aria-label="Search models"></div>
+  <ul></ul>
+</nav>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const CDN = 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/models/library/', LIB = location.protocol === 'file:' ? CDN : new URL('../models/library/', location.href).href;
+const WALLS = { food: '#dccfb8', tech: '#cfd4d6', home: '#d9d4c7', fashion: '#e0cfc8', travel: '#c8d3d2', adventure: '#cfc9b4', sport: '#d3d3c4', space: '#b9bdcb' }; // one wall colour per category
+const START = 'treasure_chest', reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), stage = $('.stage'), list = $('ul'), tools = $('.tools'), h1 = $('h1'), info = $('.label p');
+const models = await (await fetch(LIB + 'index.json')).json(); let current, category = 'all', view = null;
+
+// ---------- the shelf
+const cats = ['all', ...new Set(models.map(m => m.category))];
+for (const c of cats) { const b = Object.assign(document.createElement('button'), { textContent: c[0].toUpperCase() + c.slice(1) }); b.setAttribute('aria-pressed', c === 'all'); b.onclick = () => { category = c; document.querySelectorAll('.find button').forEach(x => x.setAttribute('aria-pressed', x === b)); shelf(); }; $('.find').append(b); }
+$('input').oninput = shelf;
+function shelf() {
+  const q = $('input').value.trim().toLowerCase(), hit = models.filter(m => (category === 'all' || m.category === category) && (m.title + ' ' + m.category).toLowerCase().includes(q));
+  list.replaceChildren(...hit.map(m => { const li = document.createElement('li'), b = document.createElement('button'); b.title = m.title; b.dataset.name = m.name; if (m === current) b.setAttribute('aria-current', 'true'); b.innerHTML = `<img src="${LIB}thumbs/${m.name}.webp" alt="${m.title}" loading="lazy" width="90" height="90">`; b.onclick = () => pick(m.name); li.append(b); return li; }));
+  if (!hit.length) list.innerHTML = '<li class="none" style="flex:1">No model matches that. Try another word.</li>';
+}
+shelf();
+addEventListener('keydown', e => { if (e.target.matches('input') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const i = models.indexOf(current); pick(models[(i + (e.key === 'ArrowRight' ? 1 : -1) + models.length) % models.length].name); });
+
+async function pick(name) {
+  const m = models.find(x => x.name === name) ?? models[0]; current = m; history.replaceState(null, '', '#' + m.name); h1.textContent = m.title; info.textContent = `${m.kb} KB, ${m.tris.toLocaleString('en')} triangles${m.parts.length ? '. Moving parts: ' + m.parts.join(', ').replaceAll('_', ' ').toLowerCase() : ''}`;
+  document.body.style.background = WALLS[m.category]; list.querySelectorAll('button').forEach(b => { const on = b.dataset.name === m.name; b.toggleAttribute('aria-current', on); if (on) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' }); } });
+  const copy = Object.assign(document.createElement('button'), { className: 'copy', textContent: 'Copy code' });
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(snippet(m)); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy was blocked by the browser'; } setTimeout(() => copy.textContent = 'Copy code', 1600); };
+  tools.replaceChildren(copy); await view?.show(m, copy);
+}
+const snippet = m => `import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+  .loadAsync('${CDN}${m.name}.glb');
+scene.add(gltf.scene);${m.clips.length ? `
+
+const mixer = new THREE.AnimationMixer(gltf.scene); // call mixer.update(delta) every frame
+mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, '${m.clips[0]}')).play();` : ''}`;
+
+// ---------- the stage
+try { view = makeView(); } catch (e) { console.error(e); stage.style.background = `center/contain no-repeat url(${LIB}thumbs/${START}.webp)`; }
+pick(location.hash.slice(1) || START); addEventListener('hashchange', () => { if (location.hash.slice(1) !== current?.name) pick(location.hash.slice(1)); });
+
+function makeView() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, .05, 60); const room = new THREE.PMREMGenerator(renderer); scene.environment = room.fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .62;
+  const sun = new THREE.DirectionalLight('#fff1dc', 2.6); sun.position.set(2.6, 4.2, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.blurSamples = 16; sun.shadow.bias = -.0004; sun.shadow.normalBias = .012; Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 1.6, bottom: -1.6, near: .5, far: 12 }); scene.add(sun);
+  const rim = new THREE.DirectionalLight('#bcd3ff', 1.1); rim.position.set(-3, 2, -3); scene.add(rim);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.ShadowMaterial({ opacity: .3 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const controls = new OrbitControls(camera, renderer.domElement); Object.assign(controls, { enableDamping: true, enablePan: false, enableZoom: false, minPolarAngle: .5, maxPolarAngle: 1.62, autoRotate: !reduced, autoRotateSpeed: 1.1 }); controls.addEventListener('start', () => controls.autoRotate = false);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = new Map(), holder = new THREE.Group(); scene.add(holder); let mixer = null, ticket = 0, pop = 1, half = 1, wide = 1, last = performance.now();
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; const phone = w < 700, t = Math.tan(camera.fov * Math.PI / 360), room_ = phone ? .56 : .72; const d = Math.max(half / t / room_, wide / t / camera.aspect / (phone ? .84 : .62)); const dir = camera.position.clone().sub(controls.target).normalize(); controls.target.set(0, half * (phone ? .82 : .95), 0); camera.position.copy(controls.target).addScaledVector(dir, d + wide); camera.setViewOffset(w, h, phone ? 0 : -w * .06, 0, w, h); camera.updateProjectionMatrix(); };
+  camera.position.set(-1.1, .75, 2.2); new ResizeObserver(size).observe(stage);
+  renderer.setAnimationLoop(now => { const dt = Math.min((now - last) / 1000, .05); last = now; mixer?.update(dt); controls.update(dt); pop += (1 - pop) * (reduced ? 1 : 1 - Math.exp(-9 * dt)); holder.scale.setScalar(pop); renderer.render(scene, camera); });
+  // a lid that opens needs more room than the closed box, so look at every clip before framing it
+  const tallest = (g, box) => { let top = box.max.y; const mix = new THREE.AnimationMixer(g.scene), b = new THREE.Box3(); for (const c of g.animations) { const a = mix.clipAction(c).play(); for (let i = 0; i < 6; i++) { mix.setTime(c.duration * i / 5.01); g.scene.updateMatrixWorld(true); top = Math.max(top, b.setFromObject(g.scene).max.y); } a.stop(); } g.scene.updateMatrixWorld(true); return top - box.min.y; };
+  return { async show(m, before) {
+    const mine = ++ticket; let g = cache.get(m.name);
+    if (!g) { try { g = await loader.loadAsync(LIB + m.name + '.glb'); } catch (e) { console.error(e); if (mine === ticket) info.textContent = 'This model did not load. Check your connection and pick it again.'; return; }
+      const box = new THREE.Box3().setFromObject(g.scene), s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()), k = 1 / Math.max(s.x, s.y, s.z); g.half = tallest(g, box) * k / 2; g.wide = Math.hypot(s.x, s.z) * k / 2; g.scene.scale.setScalar(k); g.scene.position.set(-c.x * k, -box.min.y * k, -c.z * k);
+      g.scene.traverse(o => { if (o.isMesh) { const see = o.material.transparent; o.castShadow = !see; o.receiveShadow = !see; if (o.material.map) o.material.map.anisotropy = 8; if (/Flame|Ember|Glow|LED|Lamp|Bulb/.test(o.material.name)) { o.material.toneMapped = false; o.material.emissiveIntensity = 1; o.material.color.multiplyScalar(.15); } } }); /* glowing parts keep their full colour */ cache.set(m.name, g); }
+    if (mine !== ticket) return; holder.clear(); holder.add(g.scene); half = g.half; wide = g.wide; pop = reduced ? 1 : .86; camera.position.copy(controls.target).add(new THREE.Vector3(-1.1, .75, 2.2)); size(); mixer = new THREE.AnimationMixer(g.scene);
+    g.animations.forEach((clip, i) => { const a = mixer.clipAction(clip), swing = /open|lift|fold|twist|press|unlock/i.test(clip.name), b = Object.assign(document.createElement('button'), { textContent: clip.name.replaceAll('_', ' ') }); if (swing) { a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; }
+      const set = on => { b.setAttribute('aria-pressed', on); a.paused = false; a.timeScale = swing ? (on ? 1 : -1) : 1; if (swing) a.play(); else on ? a.reset().play() : a.stop(); }; b.onclick = () => set(b.getAttribute('aria-pressed') !== 'true'); before.before(b); b.setAttribute('aria-pressed', false); if (!reduced && (i === 0 || !swing)) setTimeout(() => mine === ticket && set(true), swing ? 500 : 0); });
+  } };
+}
+</script>
+</body>
+</html>

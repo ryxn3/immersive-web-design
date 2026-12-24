@@ -1,0 +1,1408 @@
+[
+{
+"name": "Newsprint",
+"mood": [
+"serious",
+"direct"
+],
+"colors": [
+"#f1ede4",
+"#161616"
+],
+"why": "Off-white is kinder than pure white, and near-black keeps full authority",
+"dark": false,
+"contrast": 15.5
+},
+{
+"name": "Blueprint",
+"mood": [
+"technical",
+"exact"
+],
+"colors": [
+"#0b3d91",
+"#eef3ff"
+],
+"why": "One deep blue does the job of a whole palette",
+"dark": true,
+"contrast": 9.0
+},
+{
+"name": "Tomato and cream",
+"mood": [
+"appetising",
+"loud"
+],
+"colors": [
+"#9f2318",
+"#fff3e0"
+],
+"why": "A hot background with a warm white that never looks cold on it",
+"dark": true,
+"contrast": 7.0
+},
+{
+"name": "Forest and lime",
+"mood": [
+"fresh",
+"sharp"
+],
+"colors": [
+"#12372a",
+"#d4f06a"
+],
+"why": "Same green family, far apart in lightness",
+"dark": true,
+"contrast": 10.3
+},
+{
+"name": "Aubergine and blush",
+"mood": [
+"soft",
+"grown-up"
+],
+"colors": [
+"#3a1230",
+"#f7c6cf"
+],
+"why": "Two pinks at opposite ends of the scale",
+"dark": true,
+"contrast": 10.6
+},
+{
+"name": "Cobalt and butter",
+"mood": [
+"cheerful",
+"clear"
+],
+"colors": [
+"#1d3fbb",
+"#ffe99a"
+],
+"why": "Yellow and blue sit opposite, butter keeps it gentle",
+"dark": true,
+"contrast": 7.0
+},
+{
+"name": "Rust and ice",
+"mood": [
+"crisp",
+"unusual"
+],
+"colors": [
+"#7b2d14",
+"#dcecf2"
+],
+"why": "Warm dark against cool light makes both look cleaner",
+"dark": true,
+"contrast": 7.8
+},
+{
+"name": "Olive and paper",
+"mood": [
+"quiet",
+"natural"
+],
+"colors": [
+"#3f4a1c",
+"#f4f0df"
+],
+"why": "A dark olive reads as neutral but has character",
+"dark": true,
+"contrast": 8.3
+},
+{
+"name": "Ink and mint",
+"mood": [
+"modern",
+"medical"
+],
+"colors": [
+"#0c2430",
+"#bdf0d8"
+],
+"why": "The mint glows because the ink leans blue",
+"dark": true,
+"contrast": 12.7
+},
+{
+"name": "Oxblood and sand",
+"mood": [
+"heritage",
+"warm"
+],
+"colors": [
+"#5a0f18",
+"#ecd9b8"
+],
+"why": "The classic colours of leather and canvas",
+"dark": true,
+"contrast": 10.0
+},
+{
+"name": "Violet and cream",
+"mood": [
+"clever",
+"playful"
+],
+"colors": [
+"#4b1fa8",
+"#fdf3d8"
+],
+"why": "Cream has the yellow that violet is missing",
+"dark": true,
+"contrast": 9.2
+},
+{
+"name": "Teal and peach",
+"mood": [
+"friendly",
+"sunny"
+],
+"colors": [
+"#0b4749",
+"#ffc9a3"
+],
+"why": "Direct opposites, softened by lightness",
+"dark": true,
+"contrast": 7.0
+},
+{
+"name": "Midnight and moss",
+"mood": [
+"calm",
+"nocturnal"
+],
+"colors": [
+"#14192b",
+"#c6d6a4"
+],
+"why": "A soft green reads like lamplight on a blue-black",
+"dark": true,
+"contrast": 11.3
+},
+{
+"name": "Harbour",
+"mood": [
+"trustworthy",
+"salty"
+],
+"colors": [
+"#eef2f1",
+"#10263a",
+"#bb4724"
+],
+"why": "Navy and buoy orange, seen on every working boat",
+"dark": false,
+"contrast": 13.7,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Espresso bar",
+"mood": [
+"cosy",
+"rich"
+],
+"colors": [
+"#f3e9dc",
+"#2b1810",
+"#b1441a"
+],
+"why": "All one warm hue, the accent is just more of it",
+"dark": false,
+"contrast": 14.1,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Clinic",
+"mood": [
+"calm",
+"clean"
+],
+"colors": [
+"#f4faf9",
+"#12353b",
+"#0f766e"
+],
+"why": "Teal is calm but still clearly a button",
+"dark": false,
+"contrast": 12.4,
+"onAccent": "#ffffff",
+"accentContrast": 5.2
+},
+{
+"name": "Tennis club",
+"mood": [
+"sporty",
+"preppy"
+],
+"colors": [
+"#f5f2e3",
+"#143d2b",
+"#b84a18"
+],
+"why": "Clay and grass on cream",
+"dark": false,
+"contrast": 10.8,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Night train",
+"mood": [
+"moody",
+"cinematic"
+],
+"colors": [
+"#10131f",
+"#e9e4d6",
+"#f2a65a"
+],
+"why": "One warm window in a blue night",
+"dark": true,
+"contrast": 14.6,
+"onAccent": "#10131f",
+"accentContrast": 9.1
+},
+{
+"name": "Lemon market",
+"mood": [
+"fresh",
+"happy"
+],
+"colors": [
+"#fff9db",
+"#1f2a1c",
+"#c54800"
+],
+"why": "A yellow paper needs a green-black, not a blue-black",
+"dark": false,
+"contrast": 14.1,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Gallery wall",
+"mood": [
+"restrained",
+"confident"
+],
+"colors": [
+"#ecebe8",
+"#1b1b1b",
+"#c1121f"
+],
+"why": "Grey, black and one red dot: sold",
+"dark": false,
+"contrast": 14.4,
+"onAccent": "#ffffff",
+"accentContrast": 5.2
+},
+{
+"name": "Alpine",
+"mood": [
+"clear",
+"brisk"
+],
+"colors": [
+"#e8f1f6",
+"#17304a",
+"#c8322b"
+],
+"why": "Snow light, distant blue, the red of a mountain hut",
+"dark": false,
+"contrast": 11.8,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Bakery",
+"mood": [
+"sweet",
+"honest"
+],
+"colors": [
+"#fbeedd",
+"#4a2414",
+"#a8431a"
+],
+"why": "Crust colours, light to dark",
+"dark": false,
+"contrast": 11.8,
+"onAccent": "#ffffff",
+"accentContrast": 5.3
+},
+{
+"name": "Library",
+"mood": [
+"studious",
+"warm"
+],
+"colors": [
+"#efe6d2",
+"#1f2d27",
+"#8c2f1b"
+],
+"why": "Green lamp, red binding, old paper",
+"dark": false,
+"contrast": 11.6,
+"onAccent": "#ffffff",
+"accentContrast": 6.7
+},
+{
+"name": "Radio",
+"mood": [
+"retro",
+"warm"
+],
+"colors": [
+"#20160f",
+"#f6dfb4",
+"#ee6c2d"
+],
+"why": "A glowing dial in dark wood",
+"dark": true,
+"contrast": 13.6,
+"onAccent": "#20160f",
+"accentContrast": 5.8
+},
+{
+"name": "Seaglass",
+"mood": [
+"gentle",
+"coastal"
+],
+"colors": [
+"#e3efe9",
+"#21433f",
+"#ac4c2d"
+],
+"why": "Pale green and its opposite, a baked red",
+"dark": false,
+"contrast": 9.2,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Matcha",
+"mood": [
+"soft",
+"natural"
+],
+"colors": [
+"#eff2dc",
+"#2b3a1a",
+"#55741b"
+],
+"why": "Three greens that differ mostly in lightness",
+"dark": false,
+"contrast": 10.7,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Signal",
+"mood": [
+"urgent",
+"bold"
+],
+"colors": [
+"#ffd400",
+"#111111",
+"#b81619"
+],
+"why": "The colours of warning signs, so use them on purpose",
+"dark": false,
+"contrast": 13.2,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Lilac office",
+"mood": [
+"kind",
+"modern"
+],
+"colors": [
+"#efe9f9",
+"#2a1f4a",
+"#6b34c9"
+],
+"why": "A tinted paper makes one violet feel like a brand",
+"dark": false,
+"contrast": 12.7,
+"onAccent": "#ffffff",
+"accentContrast": 6.0
+},
+{
+"name": "Graphite",
+"mood": [
+"technical",
+"neutral"
+],
+"colors": [
+"#1c1e21",
+"#eceff1",
+"#58c4dd"
+],
+"why": "Grey with a cool lamp on it",
+"dark": true,
+"contrast": 14.5,
+"onAccent": "#1c1e21",
+"accentContrast": 8.2
+},
+{
+"name": "Desert road",
+"mood": [
+"dry",
+"open"
+],
+"colors": [
+"#f2dcc0",
+"#3a2016",
+"#a63c1f"
+],
+"why": "Sand, shadow, rock",
+"dark": false,
+"contrast": 11.3,
+"onAccent": "#ffffff",
+"accentContrast": 4.8
+},
+{
+"name": "Plum jam",
+"mood": [
+"rich",
+"homemade"
+],
+"colors": [
+"#fbeff0",
+"#3f1029",
+"#a11d4f"
+],
+"why": "A family of reds from pale to almost black",
+"dark": false,
+"contrast": 14.2,
+"onAccent": "#ffffff",
+"accentContrast": 6.7
+},
+{
+"name": "Swimming pool",
+"mood": [
+"bright",
+"summery"
+],
+"colors": [
+"#d9f3f7",
+"#0a2f5a",
+"#c5331c"
+],
+"why": "Water, tiles, lifeguard red",
+"dark": false,
+"contrast": 11.6,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Film noir",
+"mood": [
+"dramatic",
+"dark"
+],
+"colors": [
+"#0f0e0d",
+"#ece7dd",
+"#d4a017"
+],
+"why": "Black film, white shirt, brass",
+"dark": true,
+"contrast": 15.6,
+"onAccent": "#0f0e0d",
+"accentContrast": 8.1
+},
+{
+"name": "Garden shed",
+"mood": [
+"practical",
+"earthy"
+],
+"colors": [
+"#e9e6d8",
+"#2e3a2c",
+"#94570f"
+],
+"why": "Moss and rusted tools",
+"dark": false,
+"contrast": 9.5,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Berry milk",
+"mood": [
+"sweet",
+"young"
+],
+"colors": [
+"#ffe4ea",
+"#471327",
+"#c2185b"
+],
+"why": "Pink on pink, held together by a dark berry",
+"dark": false,
+"contrast": 12.6,
+"onAccent": "#ffffff",
+"accentContrast": 4.9
+},
+{
+"name": "Sailcloth",
+"mood": [
+"light",
+"nautical"
+],
+"colors": [
+"#fbf8ef",
+"#1b2f5b",
+"#1c62b5"
+],
+"why": "Two blues on canvas, no red needed",
+"dark": false,
+"contrast": 12.3,
+"onAccent": "#ffffff",
+"accentContrast": 5.7
+},
+{
+"name": "Chalkboard",
+"mood": [
+"homely",
+"clear"
+],
+"colors": [
+"#22332b",
+"#f3f1e6",
+"#ffcf56"
+],
+"why": "Dark green is kinder to the eye than black",
+"dark": true,
+"contrast": 11.8,
+"onAccent": "#22332b",
+"accentContrast": 9.1
+},
+{
+"name": "Bauhaus",
+"mood": [
+"graphic",
+"strict"
+],
+"colors": [
+"#f2ead8",
+"#141414",
+"#c9281c",
+"#1c4e9d",
+"#e9b11c"
+],
+"why": "Three primaries work when each keeps to its own shape",
+"dark": false,
+"contrast": 15.4,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Seventies kitchen",
+"mood": [
+"retro",
+"warm"
+],
+"colors": [
+"#f7e7c6",
+"#3d2314",
+"#b53f0e",
+"#d99a1c",
+"#5e6b27"
+],
+"why": "Every colour has some brown in it",
+"dark": false,
+"contrast": 11.9,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Memphis",
+"mood": [
+"playful",
+"loud"
+],
+"colors": [
+"#fff6e9",
+"#1b1b2f",
+"#d81e5b",
+"#1a936f",
+"#f3a712"
+],
+"why": "Loud colours, calm paper, lots of black",
+"dark": false,
+"contrast": 15.8,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Nordic autumn",
+"mood": [
+"quiet",
+"warm"
+],
+"colors": [
+"#ece6dc",
+"#28302f",
+"#a64b2a",
+"#56706a",
+"#d3a24c"
+],
+"why": "Muted neighbours, one step apart in strength",
+"dark": false,
+"contrast": 10.9,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Lisbon",
+"mood": [
+"sunny",
+"crafted"
+],
+"colors": [
+"#fbf4e4",
+"#14356b",
+"#1d5fb8",
+"#d9871c",
+"#7a9e7e"
+],
+"why": "Tile blue with the yellow of the trams",
+"dark": false,
+"contrast": 10.9,
+"onAccent": "#ffffff",
+"accentContrast": 5.7
+},
+{
+"name": "Marrakesh",
+"mood": [
+"spicy",
+"rich"
+],
+"colors": [
+"#f6e3cb",
+"#3b1620",
+"#b23a1e",
+"#0f6f73",
+"#e3a62f"
+],
+"why": "Spice colours cooled by one teal",
+"dark": false,
+"contrast": 12.7,
+"onAccent": "#ffffff",
+"accentContrast": 4.8
+},
+{
+"name": "Kyoto autumn",
+"mood": [
+"graceful",
+"deep"
+],
+"colors": [
+"#f4eee1",
+"#2a1f1d",
+"#a8281f",
+"#c98a1b",
+"#54683d"
+],
+"why": "Maple, ginkgo and moss against paper",
+"dark": false,
+"contrast": 13.8,
+"onAccent": "#ffffff",
+"accentContrast": 6.1
+},
+{
+"name": "Mexico City",
+"mood": [
+"joyful",
+"strong"
+],
+"colors": [
+"#fff0dc",
+"#2b1140",
+"#c81d6b",
+"#0a7d79",
+"#f59f00"
+],
+"why": "Strong hues, all at the same depth",
+"dark": false,
+"contrast": 14.9,
+"onAccent": "#ffffff",
+"accentContrast": 4.9
+},
+{
+"name": "Riviera",
+"mood": [
+"elegant",
+"sunny"
+],
+"colors": [
+"#fdf6ec",
+"#123a4a",
+"#c34729",
+"#4c9fb5",
+"#f1c27a"
+],
+"why": "Sea and awnings, with a tan to join them",
+"dark": false,
+"contrast": 11.3,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Greenhouse",
+"mood": [
+"lush",
+"alive"
+],
+"colors": [
+"#eef4e4",
+"#13301f",
+"#2b7a3d",
+"#b5d56a",
+"#d9622b"
+],
+"why": "Greens at three depths, one clay pot",
+"dark": false,
+"contrast": 12.7,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Aurora night",
+"mood": [
+"magical",
+"cold"
+],
+"colors": [
+"#08111f",
+"#e6f4ef",
+"#37d69a",
+"#4a8fe0",
+"#8a63d2"
+],
+"why": "Neighbours on the wheel glow together on dark",
+"dark": true,
+"contrast": 16.7,
+"onAccent": "#08111f",
+"accentContrast": 10.1
+},
+{
+"name": "Late diner",
+"mood": [
+"nostalgic",
+"neon"
+],
+"colors": [
+"#1a1026",
+"#ffeedd",
+"#ff5d73",
+"#35c9c0",
+"#ffc145"
+],
+"why": "Neon needs a purple-black, never a plain one",
+"dark": true,
+"contrast": 16.2,
+"onAccent": "#1a1026",
+"accentContrast": 6.2
+},
+{
+"name": "Ocean floor",
+"mood": [
+"deep",
+"calm"
+],
+"colors": [
+"#05262e",
+"#dff3ee",
+"#ff8a5b",
+"#1c7a86",
+"#8fd3c1"
+],
+"why": "A coral accent is the one warm thing down there",
+"dark": true,
+"contrast": 13.7,
+"onAccent": "#05262e",
+"accentContrast": 6.8
+},
+{
+"name": "Observatory",
+"mood": [
+"quiet",
+"clever"
+],
+"colors": [
+"#0d1330",
+"#f0ead8",
+"#f0b429",
+"#4f6bd0",
+"#a9b6e8"
+],
+"why": "Star yellow against its opposite blue",
+"dark": true,
+"contrast": 15.1,
+"onAccent": "#0d1330",
+"accentContrast": 9.8
+},
+{
+"name": "Vinyl shop",
+"mood": [
+"warm",
+"analogue"
+],
+"colors": [
+"#26190f",
+"#f5e4c8",
+"#f08a24",
+"#3f8f82",
+"#c8452d"
+],
+"why": "Record-sleeve colours aged the same amount",
+"dark": true,
+"contrast": 13.7,
+"onAccent": "#26190f",
+"accentContrast": 6.8
+},
+{
+"name": "Racing",
+"mood": [
+"fast",
+"technical"
+],
+"colors": [
+"#121416",
+"#f4f4f2",
+"#ff4326",
+"#8c969f",
+"#f6c700"
+],
+"why": "Bare metal grey lets the red do the work",
+"dark": true,
+"contrast": 16.8,
+"onAccent": "#121416",
+"accentContrast": 5.3
+},
+{
+"name": "Spice market",
+"mood": [
+"busy",
+"warm"
+],
+"colors": [
+"#fcefd9",
+"#3a1a0a",
+"#b03a0b",
+"#d58a00",
+"#7a2348"
+],
+"why": "Neighbours from yellow to purple-red",
+"dark": false,
+"contrast": 13.9,
+"onAccent": "#ffffff",
+"accentContrast": 5.3
+},
+{
+"name": "Orchard",
+"mood": [
+"fresh",
+"wholesome"
+],
+"colors": [
+"#f7f5e4",
+"#23351d",
+"#b5261e",
+"#7d9b3a",
+"#e9c46a"
+],
+"why": "Apple red against leaf green, both slightly dusty",
+"dark": false,
+"contrast": 12.0,
+"onAccent": "#ffffff",
+"accentContrast": 5.9
+},
+{
+"name": "Pottery",
+"mood": [
+"handmade",
+"calm"
+],
+"colors": [
+"#ebe3d6",
+"#33291f",
+"#96472a",
+"#6e8386",
+"#c7ab84"
+],
+"why": "Clay, glaze and raw stoneware",
+"dark": false,
+"contrast": 11.2,
+"onAccent": "#ffffff",
+"accentContrast": 5.1
+},
+{
+"name": "Festival",
+"mood": [
+"loud",
+"free"
+],
+"colors": [
+"#fdf1d5",
+"#20123a",
+"#cc226a",
+"#ee7b1d",
+"#2f7fc1"
+],
+"why": "A sunset plus its opposite",
+"dark": false,
+"contrast": 15.5,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Botanical print",
+"mood": [
+"scholarly",
+"delicate"
+],
+"colors": [
+"#f5f0e0",
+"#2a3324",
+"#7c3a4e",
+"#5e7f4f",
+"#c69c4d"
+],
+"why": "The faded inks of old plant books",
+"dark": false,
+"contrast": 11.5,
+"onAccent": "#ffffff",
+"accentContrast": 7.2
+},
+{
+"name": "Winter coat",
+"mood": [
+"soft",
+"cosy"
+],
+"colors": [
+"#e9e8ea",
+"#23283a",
+"#8a2f3f",
+"#6a7f9c",
+"#c9b59b"
+],
+"why": "Wool colours, all slightly grey",
+"dark": false,
+"contrast": 12.0,
+"onAccent": "#ffffff",
+"accentContrast": 6.7
+},
+{
+"name": "Beach hut",
+"mood": [
+"breezy",
+"cheerful"
+],
+"colors": [
+"#fef7ea",
+"#18424f",
+"#c44231",
+"#5ab0b8",
+"#f4d06f"
+],
+"why": "Painted wood, faded equally by the sun",
+"dark": false,
+"contrast": 10.2,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Jazz club",
+"mood": [
+"sultry",
+"late"
+],
+"colors": [
+"#170d14",
+"#f7e6d0",
+"#e0533d",
+"#7b2d56",
+"#d9a441"
+],
+"why": "Dark red-violet makes brass look hot",
+"dark": true,
+"contrast": 15.6,
+"onAccent": "#170d14",
+"accentContrast": 5.0
+},
+{
+"name": "Pharmacy 1920",
+"mood": [
+"precise",
+"vintage"
+],
+"colors": [
+"#f3f0e3",
+"#1f3b38",
+"#a2362a",
+"#2f7a6b",
+"#c9a55c"
+],
+"why": "Old labels: green, red and gilt",
+"dark": false,
+"contrast": 10.6,
+"onAccent": "#ffffff",
+"accentContrast": 5.9
+},
+{
+"name": "Skate zine",
+"mood": [
+"raw",
+"young"
+],
+"colors": [
+"#e8ff52",
+"#131313",
+"#d02056",
+"#2b59ff",
+"#ffffff"
+],
+"why": "Acid paper, black ink, two spot colours",
+"dark": false,
+"contrast": 16.7,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Coral reef",
+"mood": [
+"lively",
+"tropical"
+],
+"colors": [
+"#e6f7f4",
+"#06363d",
+"#c33c2f",
+"#0c9a97",
+"#ffb067"
+],
+"why": "Orange fish against blue-green water",
+"dark": false,
+"contrast": 11.8,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+},
+{
+"name": "Alpenglow",
+"mood": [
+"gentle",
+"vast"
+],
+"colors": [
+"#fbe9e1",
+"#2c2a4a",
+"#b44258",
+"#6c6fa8",
+"#f2a785"
+],
+"why": "Pink light with violet shadow",
+"dark": false,
+"contrast": 11.6,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Cinema lobby",
+"mood": [
+"plush",
+"grand"
+],
+"colors": [
+"#3b0a12",
+"#f8e7cf",
+"#e9b44c",
+"#8f1d2c",
+"#d98f7f"
+],
+"why": "Velvet and gold; red is the background, not the shout",
+"dark": true,
+"contrast": 14.0,
+"onAccent": "#3b0a12",
+"accentContrast": 9.0
+},
+{
+"name": "Wetland",
+"mood": [
+"misty",
+"natural"
+],
+"colors": [
+"#e5e9e0",
+"#233036",
+"#46664a",
+"#8fa39b",
+"#b98036"
+],
+"why": "Low colour, held apart by lightness",
+"dark": false,
+"contrast": 11.0,
+"onAccent": "#ffffff",
+"accentContrast": 5.2
+},
+{
+"name": "Candy counter",
+"mood": [
+"sweet",
+"childlike"
+],
+"colors": [
+"#fff2f5",
+"#3a1c4a",
+"#c72c6f",
+"#3aa9a1",
+"#ffce54"
+],
+"why": "Pastel paper lets sweets stay bright",
+"dark": false,
+"contrast": 13.3,
+"onAccent": "#ffffff",
+"accentContrast": 4.8
+},
+{
+"name": "Data room",
+"mood": [
+"clear",
+"analytic"
+],
+"colors": [
+"#f5f7fa",
+"#17202e",
+"#2456c7",
+"#d9702b",
+"#1c8f7c"
+],
+"why": "Blue, orange and green stay apart for colour-blind readers",
+"dark": false,
+"contrast": 15.3,
+"onAccent": "#ffffff",
+"accentContrast": 6.1
+},
+{
+"name": "Moss and copper",
+"mood": [
+"heavy",
+"crafted"
+],
+"colors": [
+"#1b2419",
+"#ebe6d3",
+"#d98046",
+"#6d8a55",
+"#a8b79a"
+],
+"why": "Copper on green, like an old roof",
+"dark": true,
+"contrast": 12.8,
+"onAccent": "#1b2419",
+"accentContrast": 5.4
+},
+{
+"name": "Paper lantern",
+"mood": [
+"festive",
+"warm"
+],
+"colors": [
+"#fff1dd",
+"#43121c",
+"#c62a1d",
+"#f0a02c",
+"#7a4b8c"
+],
+"why": "Lit paper: red, orange, dusk",
+"dark": false,
+"contrast": 14.1,
+"onAccent": "#ffffff",
+"accentContrast": 5.0
+},
+{
+"name": "Porcelain",
+"mood": [
+"fine",
+"precise"
+],
+"colors": [
+"#f6f8fa",
+"#162a56",
+"#2f5bb0",
+"#9db8dd",
+"#b88746"
+],
+"why": "Four steps of one blue and a gold rim",
+"dark": false,
+"contrast": 13.2,
+"onAccent": "#ffffff",
+"accentContrast": 6.1
+},
+{
+"name": "Tropical night",
+"mood": [
+"lush",
+"warm"
+],
+"colors": [
+"#0c211c",
+"#f4efda",
+"#ff7f51",
+"#2e8b6a",
+"#f3c64e"
+],
+"why": "Fruit colours on dark leaves",
+"dark": true,
+"contrast": 14.6,
+"onAccent": "#0c211c",
+"accentContrast": 6.7
+},
+{
+"name": "Concrete and moss",
+"mood": [
+"architectural"
+],
+"colors": [
+"#d9d8d4",
+"#22231f",
+"#526329",
+"#8b8a84",
+"#b0552b"
+],
+"why": "Stone greys with a hint of yellow",
+"dark": false,
+"contrast": 11.1,
+"onAccent": "#ffffff",
+"accentContrast": 4.6
+},
+{
+"name": "Peony",
+"mood": [
+"romantic",
+"ripe"
+],
+"colors": [
+"#fcedee",
+"#3e1626",
+"#b92b55",
+"#e88fa3",
+"#6d8b5e"
+],
+"why": "One flower: petals, heart and leaf",
+"dark": false,
+"contrast": 13.7,
+"onAccent": "#ffffff",
+"accentContrast": 5.2
+},
+{
+"name": "Old map",
+"mood": [
+"curious",
+"worn"
+],
+"colors": [
+"#efe2c4",
+"#3a2c1c",
+"#93402a",
+"#5f8a8b",
+"#b79a5b"
+],
+"why": "Sea, borders and paper with the same yellowing",
+"dark": false,
+"contrast": 10.5,
+"onAccent": "#ffffff",
+"accentContrast": 5.4
+},
+{
+"name": "Arcade",
+"mood": [
+"electric",
+"fun"
+],
+"colors": [
+"#120b2e",
+"#f3efff",
+"#ff3d81",
+"#22c7f0",
+"#ffd23f"
+],
+"why": "Full-strength lights on violet-black",
+"dark": true,
+"contrast": 16.7,
+"onAccent": "#120b2e",
+"accentContrast": 5.6
+},
+{
+"name": "Honey",
+"mood": [
+"golden",
+"soft"
+],
+"colors": [
+"#fff4d9",
+"#3b2607",
+"#a35a00",
+"#e6a519",
+"#7c8a4a"
+],
+"why": "From straw to amber, plus one leaf",
+"dark": false,
+"contrast": 13.1,
+"onAccent": "#ffffff",
+"accentContrast": 4.8
+},
+{
+"name": "Tidepool",
+"mood": [
+"cool",
+"layered"
+],
+"colors": [
+"#dfeceb",
+"#14323a",
+"#a4402f",
+"#3d7f86",
+"#9cc3b5"
+],
+"why": "Three sea greens and one starfish",
+"dark": false,
+"contrast": 11.2,
+"onAccent": "#ffffff",
+"accentContrast": 5.2
+},
+{
+"name": "Workshop",
+"mood": [
+"practical",
+"sturdy"
+],
+"colors": [
+"#f0efe9",
+"#20262b",
+"#b64710",
+"#3f6076",
+"#e3b341"
+],
+"why": "Overalls blue, tool orange, tape yellow",
+"dark": false,
+"contrast": 13.3,
+"onAccent": "#ffffff",
+"accentContrast": 4.7
+}
+]

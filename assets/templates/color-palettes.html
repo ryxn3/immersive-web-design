@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>80 colour palettes</title>
+<meta name="description" content="80 colour palettes with two to five colours, all checked for readable text.">
+<!--
+  TEMPLATE: 80 palettes as a wall of paint strips. Pick one and the whole page puts it on, so you judge it in use and not as five squares.
+  The list is ../palettes.js (same content as palettes.json). Each palette: background, text, accent, then up to two extra colours.
+  Text is at least 7:1 on the background and the accent at least 4.5:1, checked by script. Link to one with #Lisbon.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  @property --bg { syntax:"<color>"; inherits:true; initial-value:#fbf4e4 } @property --ink { syntax:"<color>"; inherits:true; initial-value:#14356b } @property --accent { syntax:"<color>"; inherits:true; initial-value:#1d5fb8 } @property --two { syntax:"<color>"; inherits:true; initial-value:#d9871c } @property --three { syntax:"<color>"; inherits:true; initial-value:#7a9e7e }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink); font:400 1.0625rem/1.55 "Bricolage Grotesque",system-ui,sans-serif; transition:--bg .5s,--ink .5s,--accent .5s,--two .5s,--three .5s }
+  button,select,input { font:inherit; color:inherit } button { cursor:pointer; border:0; background:none } :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+  .wall { display:flex; height:min(30svh,280px); overflow-x:auto; scrollbar-width:none }
+  .wall button { flex:1 0 14px; display:flex; flex-direction:column; padding:0; transition:flex-grow .35s cubic-bezier(.2,.8,.2,1) } .wall button:hover { flex-grow:2.6 } .wall button[aria-pressed=true] { flex-grow:6 } .wall button:focus-visible { outline-offset:-4px }
+  .wall i { display:block } .wall button[hidden] { display:none }
+  .bar { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; align-items:center; padding:.6rem clamp(1rem,4vw,4rem); border-bottom:1px solid color-mix(in oklab,var(--ink) 22%,transparent) }
+  .bar button { min-height:44px } .bar [aria-pressed=true] { font-weight:700; text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:2px } .bar input { min-height:44px; width:15rem; max-width:100%; padding:0 .8rem; background:transparent; border:1px solid color-mix(in oklab,var(--ink) 45%,transparent); border-radius:4px } .bar input::placeholder { color:inherit; opacity:.75 } .bar output { margin-left:auto }
+  main { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1.5rem,5vw,5rem); padding:clamp(1.5rem,3.4vw,3.5rem) clamp(1rem,4vw,4rem); align-items:center }
+  h1 { font-size:clamp(3rem,9.2vw,9rem); font-weight:750; font-stretch:82%; line-height:.9; letter-spacing:-.022em; text-wrap:balance }
+  .why { font-size:clamp(1.15rem,1.7vw,1.5rem); line-height:1.4; max-width:32ch; margin:1.4rem 0 1.6rem }
+  .do { display:flex; flex-wrap:wrap; gap:.7rem } .do button { min-height:48px; padding:0 1.3rem; border-radius:4px; font-weight:650 } .main { background:var(--accent); color:var(--on) } .alt { box-shadow:inset 0 0 0 2px var(--ink) }
+  svg { display:block; width:100%; height:auto; max-height:46svh }
+  .chips { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); padding:0; list-style:none } .chips button { width:100%; min-height:8.5rem; padding:1rem clamp(1rem,1.4vw,1.4rem); text-align:left; display:flex; flex-direction:column; justify-content:end; transition:min-height .25s } .chips b { font-size:1.15rem; letter-spacing:.01em } .chips li:first-child button { border-top:1px solid color-mix(in oklab,var(--ink) 22%,transparent) }
+  .use { padding:clamp(1.5rem,4vw,4rem); max-width:70ch } .use p + p { margin-top:.8rem }
+  @media (max-width:800px) { main { grid-template-columns:1fr } svg { max-height:none } .bar output { margin-left:0 } .wall { height:26svh } .chips { grid-template-columns:1fr } .chips button { min-height:5rem } }
+  @media (prefers-reduced-motion:reduce) { body,.wall button { transition:none } }
+</style>
+<script src="../palettes.js"></script>
+</head>
+<body>
+<nav class="wall" aria-label="All palettes"></nav>
+<div class="bar"><button data-f="all" aria-pressed="true">All</button><button data-f="2" aria-pressed="false">2 colours</button><button data-f="3" aria-pressed="false">3 colours</button><button data-f="5" aria-pressed="false">5 colours</button><button data-f="dark" aria-pressed="false">Dark</button><input type="search" placeholder="Try warm, calm or red" aria-label="Search by name, mood or colour"><output></output></div>
+<main>
+  <div><h1></h1><p class="why"></p><div class="do"><button class="main">Copy as CSS</button><button class="alt">Surprise me</button></div></div>
+  <svg viewBox="0 0 600 440" role="img" aria-label="The palette used on a small poster">
+    <rect width="600" height="440" fill="var(--accent)"/><circle cx="410" cy="190" r="136" fill="var(--two)"/><path d="M0 440V300q110-96 230-34t230 6 140-58v226z" fill="var(--three)"/><path d="M0 440v-70q150-78 300-12t300-26v108z" fill="var(--ink)"/><g fill="none" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"><path d="M56 62h150M56 90h96"/></g><path d="M96 366V214m0 60-40-34m40 6 44-42m-44 8-30-30m30 4 26-38" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="190" r="44" fill="var(--bg)"/>
+  </svg>
+</main>
+<ul class="chips"></ul>
+<section class="use"><p>Give the background about 60% of the page, the text colour and quiet parts 30%, and keep the accent for the 10% people should notice first.</p><p>The last two colours belong in pictures, charts and big shapes. They are not checked for small text.</p></section>
+<script>
+const all = window.PALETTES, $ = s => document.querySelector(s), wall = $('.wall'), root = document.documentElement.style; let now, filter = 'all';
+const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0), ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+// a rough colour word for each hex, so people can search for "red"
+const word = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m, l = (M + m) / 2; if (d < .09) return l < .2 ? 'black' : l > .88 ? 'white' : 'grey'; const u = ((M === r ? (g - b) / d : M === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360; if (l > .86) return u < 75 && u > 20 ? 'cream' : u > 300 || u < 20 ? 'pink' : 'pale'; return u < 14 || u > 346 ? (l > .68 ? 'pink' : 'red') : u < 42 ? (l < .3 ? 'brown' : 'orange') : u < 68 ? 'yellow' : u < 165 ? 'green' : u < 195 ? 'teal' : u < 250 ? 'blue' : u < 295 ? 'purple' : 'pink'; };
+const share = { 2: [66, 34], 3: [60, 26, 14], 5: [44, 20, 14, 12, 10] };
+all.forEach((p, i) => { const b = document.createElement('button'); b.title = p.name; b.setAttribute('aria-label', p.name); b.innerHTML = p.colors.map((c, k) => `<i style="background:${c};flex:${share[p.colors.length][k]}"></i>`).join(''); b.onclick = () => wear(i); wall.append(b); p.words = (p.name + ' ' + p.mood.join(' ') + ' ' + p.colors.map(word).join(' ')).toLowerCase(); });
+const css = p => `:root {\n  --bg: ${p.colors[0]};\n  --ink: ${p.colors[1]};${p.colors[2] ? `\n  --accent: ${p.colors[2]};\n  --on-accent: ${p.onAccent};` : ''}${p.colors[3] ? `\n  --second: ${p.colors[3]};\n  --third: ${p.colors[4]};` : ''}\n}`;
+async function copy(el, text) { const old = el.textContent; try { await navigator.clipboard.writeText(text); el.textContent = 'Copied'; } catch { el.textContent = 'Copy was blocked'; } setTimeout(() => el.textContent = old, 1200); }
+function wear(i) {
+  now = i; const p = all[i], [bg, ink, a = ink, b, c] = p.colors, mix = k => `color-mix(in oklab, ${bg} ${k}%, ${ink})`; history.replaceState(null, '', '#' + encodeURIComponent(p.name)); document.title = p.name + ', a colour palette';
+  for (const [k, v] of Object.entries({ bg, ink, accent: a, on: p.onAccent ?? bg })) root.setProperty('--' + k, v); root.setProperty('--two', b ?? mix(p.colors[2] ? 78 : 62)); root.setProperty('--three', c ?? mix(p.colors[2] ? 55 : 38)); // small palettes borrow mixes of their own two colours
+  $('h1').textContent = p.name; $('.why').textContent = p.why + '.'; [...wall.children].forEach((e, k) => e.setAttribute('aria-pressed', k === i));
+  const names = ['Background', 'Text', 'Accent', 'Second', 'Third'];
+  $('.chips').replaceChildren(...p.colors.map((h, k) => { const li = document.createElement('li'), e = document.createElement('button'), on = [bg, ink, '#ffffff', '#111111'].sort((x, y) => ratio(y, h) - ratio(x, h))[0]; e.style.cssText = `background:${h};color:${on}`; e.innerHTML = `<b>${h}</b><span>${names[k]}${k === 1 || k === 2 ? `, ${ratio(bg, h).toFixed(1)}:1 on the background` : ''}</span>`; e.onclick = () => copy(e.firstChild, h); li.append(e); return li; }));
+}
+function show() { const q = $('input').value.trim().toLowerCase().split(/\s+/); let n = 0, first = -1; all.forEach((p, i) => { const ok = (filter === 'all' || (filter === 'dark' ? p.dark : p.colors.length === +filter)) && q.every(w => p.words.includes(w)); wall.children[i].hidden = !ok; if (ok) { n++; if (first < 0) first = i; } }); $('output').textContent = n ? n + (n === 1 ? ' palette' : ' palettes') : 'Nothing matches. Try another word.'; if (n && wall.children[now]?.hidden) wear(first); }
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); show(); }); $('input').oninput = show;
+const seen = () => all.map((_, i) => i).filter(i => !wall.children[i].hidden);
+$('.main').onclick = e => copy(e.target, css(all[now])); $('.alt').onclick = () => { const s = seen().filter(i => i !== now); if (s.length) wear(s[Math.floor(Math.random() * s.length)]); };
+addEventListener('keydown', e => { if (e.target.matches('input') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const s = seen(); wear(s[(s.indexOf(now) + (e.key === 'ArrowRight' ? 1 : -1) + s.length) % s.length]); });
+const from = () => all.findIndex(p => p.name === decodeURIComponent(location.hash.slice(1))); wear(Math.max(from(), 0) || all.findIndex(p => p.name === 'Lisbon')); show(); addEventListener('hashchange', () => from() >= 0 && from() !== now && wear(from()));
+</script>
+</body>
+</html>

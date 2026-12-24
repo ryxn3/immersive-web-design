@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48 materials in a photo studio</title>
+<meta name="description" content="48 materials under six studio lightings for three.js, with code to copy.">
+<!--
+  TEMPLATE: 48 generated materials under 6 lightings on 5 objects, plus X-ray and exploded view. Link to one with #walnut.
+  Everything comes from ../materials.js, no image files. Reuse it as a product configurator: keep one object and offer five materials.
+  Needs a server (node scripts/serve.mjs) because it loads a JS module.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1c1b19; --back:#c9c7c2 } .dark { --ink:#f3f0ea }
+  * { box-sizing:border-box; margin:0 } html,body { height:100% } body { display:grid; grid-template:minmax(0,1fr) auto / minmax(0,1fr); height:100svh; background:var(--back); color:var(--ink); font:400 1rem/1.45 "Bricolage Grotesque",system-ui,sans-serif; overflow:hidden; transition:background .4s,color .4s }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer } :focus-visible { outline:3px solid currentColor; outline-offset:2px }
+  .stage { position:relative; min-height:0 } canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y; cursor:grab } h1 { position:absolute; left:clamp(1rem,3.5vw,3.5rem); top:clamp(1rem,3vw,2.5rem); font-size:clamp(2.4rem,6.4vw,6rem); font-weight:700; letter-spacing:-.04em; line-height:.92; max-width:6ch; pointer-events:none }
+  .side { position:absolute; right:clamp(1rem,3.5vw,3.5rem); top:clamp(1rem,3vw,2.5rem); display:grid; justify-items:end } .side button { min-height:40px } .side [aria-pressed=true] { font-weight:750; text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:2px } .side hr { width:100%; border:0; border-top:1px solid currentColor; opacity:.35; margin:.4rem 0 } .copy { font-weight:650; background:var(--ink); color:var(--back)!important; padding:0 1.1rem; border-radius:5px; min-height:44px!important; margin-top:.5rem }
+  nav { display:flex; gap:1.8rem; overflow-x:auto; padding:.8rem clamp(1rem,3.5vw,3.5rem) 1rem; scrollbar-width:thin; background:#191817; color:#f3f0ea } nav h2 { font-size:1rem; font-weight:700; margin-bottom:.4rem } nav div div { display:flex; gap:.45rem } nav button { width:72px; flex:none } nav canvas,nav img { position:static; display:block; width:72px; height:72px; border-radius:50%; background:#2a2927 } nav span { display:block; font-size:.875rem; line-height:1.15; margin-top:.35rem; min-height:2.3em; color:#cfcac1 } nav [aria-current=true] span { color:#fff; font-weight:700 } nav [aria-current=true] img { box-shadow:0 0 0 3px #191817,0 0 0 5px #f3f0ea }
+  @media (max-width:700px) { .side { top:auto; bottom:.5rem; left:1rem; right:1rem; display:flex; gap:0 1rem; overflow-x:auto; justify-content:start; align-items:center } .side button { white-space:nowrap; min-height:44px } .side hr { display:none } .copy { margin:0 } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<main class="stage"><h1>Materials</h1><div class="side"></div></main>
+<nav aria-label="Materials"></nav>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { MATERIALS, STUDIOS, material, studio, xray, explode } from '../materials.js';
+
+const $ = s => document.querySelector(s), stage = $('.stage'), side = $('.side'), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.15; renderer.shadowMap.enabled = true; stage.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, .1, 60), light = studio(renderer, scene, 'softbox'); camera.position.set(1.6, 1.5, 5.6);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.ShadowMaterial({ opacity: .32 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const controls = new OrbitControls(camera, renderer.domElement); Object.assign(controls, { enableDamping: true, enablePan: false, enableZoom: false, autoRotate: !reduced, autoRotateSpeed: .9, maxPolarAngle: 1.52 }); controls.target.set(0, .82, 0); renderer.domElement.style.touchAction = 'pan-y';
+
+// ---------- objects to dress
+const cloth = () => { const g = new THREE.PlaneGeometry(3, 3, 150, 150), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getY(i), r = Math.hypot(x, z), a = Math.atan2(z, x), R = .82; let y = r < R ? 1.52 - (1 - Math.sqrt(1 - (r / R) ** 2 * .72)) * .9 : 0; const t = Math.max(0, r - R), fold = Math.sin(a * 9 + Math.sin(a * 3) * .8) * Math.min(1, t * 2.2); if (r >= R) y = 1.52 - .47 * .9 - t * 1.25; const k = r < R ? 1 : (R + t * .28 + fold * .11 * Math.min(1, t * 2)) / r; const fl = Math.max(.012 + (y < .02 ? .02 + .02 * fold : 0), y); p.setXYZ(i, x * (y < .02 ? k * 1.0 + (0.02 - y) * .5 : k), fl, z * (y < .02 ? k * 1.0 + (0.02 - y) * .5 : k)); } g.computeVertexNormals(); return g; };
+const bottle = () => new THREE.LatheGeometry([[0, 0], [.42, 0], [.5, .03], [.52, .1], [.52, .92], [.49, 1.06], [.38, 1.2], [.24, 1.3], [.18, 1.4], [.17, 1.62], [.2, 1.64], [.2, 1.72], [.16, 1.74], [.13, 1.72], [.13, 1.4], [.2, 1.27], [.44, 1.02], [.47, .9], [.47, .1], [0, .08]].map(p => new THREE.Vector2(...p)), 128);
+const OBJECTS = { Ball: () => { const g = new THREE.SphereGeometry(.82, 128, 96).translate(0, .82, 0); return g; }, Knot: () => new THREE.TorusKnotGeometry(.52, .2, 320, 48).translate(0, .84, 0), Block: () => new RoundedBoxGeometry(1.3, 1.3, 1.3, 10, .12).translate(0, .65, 0), Bottle: bottle, Cloth: cloth };
+const mesh = new THREE.Mesh(OBJECTS.Ball(), material('chrome')); mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh); let name, shape = 'Ball', product = null, off = null, move = null, open = 0, want = 0;
+const rods = new THREE.Group(); ['#e8412a', '#f3bd58', '#1f4f8f', '#f3efe6'].forEach((c, i) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 2, 40).translate(0, 1, 0), new THREE.MeshStandardMaterial({ color: c, roughness: .4 })); r.position.set(-.66 + i * .44, 0, -1.25); r.castShadow = true; rods.add(r); }); scene.add(rods); // glass needs something behind it to bend
+const REPEAT = { Ball: 2, Knot: 3, Block: 1, Bottle: 2, Cloth: 3 };
+function wear(n) { if (!MATERIALS[n]) n = 'walnut'; name = n; mesh.material.dispose(); mesh.material = material(n, { repeat: REPEAT[shape], side: shape === 'Cloth' ? THREE.DoubleSide : THREE.FrontSide }); if (shape === 'Ball' && mesh.material.map) mesh.material.map.repeat.set(4, 2), mesh.material.normalMap?.repeat.set(4, 2); $('h1').textContent = MATERIALS[n].title; history.replaceState(null, '', '#' + n); document.querySelectorAll('nav button').forEach(b => { const on = b.dataset.n === n; b.setAttribute('aria-current', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); rods.visible = MATERIALS[n].group === 'Glass'; if (product) show(shape); }
+function show(s) { shape = s; if (product) { off?.(); off = null; scene.remove(product); product = null; move = null; want = open = 0; } mesh.visible = true; mesh.geometry.dispose(); mesh.geometry = OBJECTS[s](); wear(name); marks(); }
+async function camera3d(mode) { // a real model for the two product views
+  if (!product) { const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL('../models/library/robot.glb', import.meta.url).href); product = g.scene; const b = new THREE.Box3().setFromObject(product), z = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), k = 1.7 / Math.max(z.x, z.y, z.z); product.scale.setScalar(k); product.position.set(-c.x * k, -b.min.y * k, -c.z * k); product.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); scene.add(product); mesh.visible = rods.visible = false; move = explode(product, { amount: .3 }); }
+  off?.(); off = null; want = mode === 'Pulled apart' ? 1 : 0; if (mode === 'X-ray') { if (light.name !== 'rim') set('rim'); off = xray(product); } $('h1').textContent = mode; marks(mode); }
+function set(n) { const r = light.set(n); document.body.style.setProperty('--back', r.back); document.documentElement.style.setProperty('--back', r.back); document.body.classList.toggle('dark', ['rim', 'neon'].includes(n)); marks(product ? $('h1').textContent : undefined); }
+const btn = (t, f) => { const b = Object.assign(document.createElement('button'), { textContent: t, onclick: f }); side.append(b); return b; };
+const shapes = Object.keys(OBJECTS).map(k => [k, btn(k, () => show(k))]); side.append(document.createElement('hr')); const looks = ['Pulled apart', 'X-ray'].map(k => [k, btn(k, () => camera3d(k))]); side.append(document.createElement('hr')); const lights = Object.entries(STUDIOS).map(([k, r]) => [k, btn(r.title, () => set(k))]);
+const marks = mode => { shapes.forEach(([k, b]) => b.setAttribute('aria-pressed', !product && k === shape)); looks.forEach(([k, b]) => b.setAttribute('aria-pressed', !!product && k === mode)); lights.forEach(([k, b]) => b.setAttribute('aria-pressed', k === light.name)); };
+const copy = btn('Copy code', async () => { const code = `import { material, studio } from './materials.js';\n\nstudio(renderer, scene, '${light.name}');\nmesh.material = material('${name}', { repeat: ${REPEAT[shape]} });`; try { await navigator.clipboard.writeText(code); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy was blocked'; } setTimeout(() => copy.textContent = 'Copy code', 1200); }); copy.className = 'copy';
+
+// ---------- one small photo per material for the menu, made on the spot
+for (const g of [...new Set(Object.values(MATERIALS).map(m => m.group))]) { const d = document.createElement('div'); d.innerHTML = `<h2>${g}</h2><div></div>`; for (const [k, m] of Object.entries(MATERIALS)) if (m.group === g) { const b = Object.assign(document.createElement('button'), { onclick: () => wear(k) }); b.dataset.n = k; b.innerHTML = `<img alt="" width="72" height="72"><span>${m.title}</span>`; d.lastChild.append(b); } $('nav').append(d); }
+async function photos() { const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 20), ball = new THREE.Mesh(new THREE.SphereGeometry(.8, 64, 48)); cam.position.set(0, 0, 4.1); s.background = new THREE.Color('#8f8d88'); s.add(ball); const back = new THREE.Mesh(new THREE.PlaneGeometry(8, .5), new THREE.MeshBasicMaterial({ color: '#4a4846' })); back.position.set(0, -.1, -1.4); s.add(back); const rt = 144, c = document.createElement('canvas'); c.width = c.height = rt; const x = c.getContext('2d'); s.environment = scene.environment;
+  const sun = new THREE.DirectionalLight('#fff', 1.6); sun.position.set(-2, 3, 3); s.add(sun); for (const b of document.querySelectorAll('nav button')) { ball.material = material(b.dataset.n); ball.material.map?.repeat.set(2, 1); ball.material.normalMap?.repeat.set(2, 1); const w = stage.clientWidth, h = stage.clientHeight, dpr = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(rt, rt, false); renderer.render(s, cam); x.drawImage(renderer.domElement, 0, 0); b.firstChild.src = c.toDataURL('image/webp', .85); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); renderer.render(scene, camera); ball.material.dispose(); await new Promise(requestAnimationFrame); } }
+const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 700 ? 40 : 26; camera.updateProjectionMatrix(); }; new ResizeObserver(size).observe(stage); size();
+let last = performance.now(); renderer.setAnimationLoop(t => { const dt = Math.min((t - last) / 1000, .05); last = t; controls.update(dt); if (move && Math.abs(open - want) > .001) { open += (want - open) * (reduced ? 1 : 1 - Math.exp(-4 * dt)); move(open); } renderer.render(scene, camera); });
+set('softbox'); wear(location.hash.slice(1) || 'walnut'); addEventListener('hashchange', () => location.hash.slice(1) !== name && wear(location.hash.slice(1))); photos();
+</script>
+</body>
+</html>

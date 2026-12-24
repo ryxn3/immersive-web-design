@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>153 sounds for websites</title>
+<meta name="description" content="153 sound effects for websites. Listen, mix and copy the code.">
+<!--
+  TEMPLATE: listen to every sound in ../sounds, mix the background ones, copy the code. Made from scratch for this skill, free to use.
+  On your own page: <button data-sound="click-soft">, <a data-sound-hover="hover-tick">, <section data-sound-loop="waves">, plus sounds.js.
+  references/sound.md says which sounds go together and when to stay silent.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#20160f; --ink:#f6dfb4; --accent:#ee6c2d; --soft:#cdb48a; --line:#f6dfb42e }
+  * { box-sizing:border-box; margin:0 } body { background:var(--bg); color:var(--ink); font:400 1.0625rem/1.5 "Bricolage Grotesque",system-ui,sans-serif; padding-bottom:7rem }
+  button,input { font:inherit; color:inherit } button { background:none; border:0; cursor:pointer; padding:0; text-align:left } :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+  header { display:grid; grid-template-columns:1fr auto; align-items:end; gap:1.5rem; padding:clamp(1.2rem,4vw,3.5rem) clamp(1rem,4vw,4rem) clamp(1.5rem,3vw,2.5rem) } h1 { font-size:clamp(3rem,10vw,9.5rem); font-weight:300; font-stretch:78%; line-height:.86; letter-spacing:-.045em } h1 b { font-weight:800; color:var(--accent) } header p { max-width:26ch; color:var(--soft) }
+  .bar { position:sticky; top:0; z-index:5; display:flex; gap:1.3rem; align-items:center; padding:.4rem clamp(1rem,4vw,4rem); background:var(--bg); border-block:1px solid var(--line); overflow-x:auto; scrollbar-width:none } .bar button { min-height:48px; white-space:nowrap; color:var(--soft) } .bar button[aria-pressed=true] { color:var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:2px } .bar input { min-height:44px; width:10rem; flex:none; padding:0 .8rem; background:#f6dfb414; border:0; border-radius:4px } .bar input::placeholder { color:var(--soft) } .bar [data-sound-toggle] { margin-left:auto; text-decoration:none!important } .bar [data-sound-toggle]::after { content:" off" } .bar [data-sound-toggle][aria-pressed=true]::after { content:" on" }
+  h2 { font-size:clamp(1.7rem,3vw,2.6rem); font-weight:700; font-stretch:85%; letter-spacing:-.02em; padding:clamp(2rem,4vw,3.5rem) clamp(1rem,4vw,4rem) 1rem } .none { padding:3rem clamp(1rem,4vw,4rem) }
+  .list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr)); gap:0 2.5rem; padding:0 clamp(1rem,4vw,4rem) } .row { position:relative; display:grid; grid-template-columns:1fr auto; border-top:1px solid var(--line) }
+  .play { display:grid; grid-template-columns:7.2rem 1fr; gap:.9rem; align-items:center; min-height:64px } .play svg { height:38px; width:100%; overflow:visible } .play path { stroke:var(--soft); stroke-width:2; stroke-linecap:round; transition:stroke .15s } .play:hover path { stroke:var(--ink) } .play .run { stroke:var(--accent); clip-path:inset(-10% 100% -10% 0) } .play.on .run { clip-path:inset(-10% 0 -10% 0); transition:clip-path var(--ms) linear } .play b { display:block; font-weight:600; line-height:1.2 } .play small { font-size:.9rem; color:var(--soft); line-height:1.25; display:block }
+  .copy { width:48px; display:grid; place-items:center; color:var(--soft) } .copy:hover { color:var(--accent) } .copy svg { width:20px }
+  .mix { position:fixed; inset:auto 0 0; z-index:6; background:var(--accent); color:#1c0d04; display:flex; gap:1.6rem; align-items:center; padding:.5rem clamp(1rem,4vw,4rem); overflow-x:auto } .mix[hidden] { display:none } .mix label { display:flex; align-items:center; gap:.6rem; white-space:nowrap; font-weight:650; min-height:52px } .mix input { width:7rem; accent-color:#1c0d04 } .mix button { min-height:48px; font-weight:700; white-space:nowrap; text-decoration:underline; text-underline-offset:.25em; margin-left:auto }
+  @media (max-width:700px) { header { grid-template-columns:1fr } }
+</style>
+<script src="../sounds/index.js"></script><script src="../sounds.js"></script>
+</head>
+<body>
+<header><h1><b>153</b> sounds</h1><p>Click one to hear it. The background sounds keep playing, so you can mix a few.</p></header>
+<nav class="bar" aria-label="Kinds of sound"><button data-c="all" aria-pressed="true">All</button><input type="search" placeholder="Search" aria-label="Search sounds"><button data-sound-toggle aria-label="Sound">Sound</button></nav>
+<main></main>
+<div class="mix" hidden aria-label="Playing in the background"><button>Stop all</button></div>
+<script>
+const list = window.SOUND_LIST, $ = s => document.querySelector(s), TITLES = { buttons: 'Buttons and controls', messages: 'Messages and rewards', objects: 'Everyday objects', movement: 'Movement', impact: 'Impact', nature: 'Nature', magic: 'Magic and machines', music: 'Music' }, live = new Map(); let cat = 'all';
+for (const c of Object.keys(TITLES)) { const b = document.createElement('button'); b.dataset.c = c; b.textContent = TITLES[c].split(' and ')[0]; b.setAttribute('aria-pressed', false); $('.bar input').before(b); }
+const wave = p => p.map((v, i) => { const h = Math.max(.6, v ** .7 * 18), x = 2 + i * 3.1; return `M${x.toFixed(1)} ${(19 - h).toFixed(1)}V${(19 + h).toFixed(1)}`; }).join('');
+function draw() {
+  const q = $('input').value.trim().toLowerCase(), main = $('main'); main.replaceChildren();
+  for (const [c, t] of Object.entries(TITLES)) { if (cat !== 'all' && cat !== c) continue; const hit = list.filter(s => s.category === c && (s.title + ' ' + s.use + ' ' + s.name).toLowerCase().includes(q)); if (!hit.length) continue;
+    const h = Object.assign(document.createElement('h2'), { textContent: t }), d = Object.assign(document.createElement('div'), { className: 'list' });
+    for (const s of hit) { const r = Object.assign(document.createElement('div'), { className: 'row' }), w = wave(s.peak); r.innerHTML = `<button class="play" style="--ms:${s.ms}ms"><svg viewBox="0 0 115 38" aria-hidden="true" preserveAspectRatio="none"><path d="${w}"/><path class="run" d="${w}"/></svg><span><b>${s.title}</b><small>${s.use}${s.loop ? '. Keeps going' : ''}</small></span></button><button class="copy" aria-label="Copy the code for ${s.title}" title="Copy code"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5"/><path d="M13.5 4V2.5h-10v11H5"/></svg></button>`;
+      const p = r.firstChild; if (live.has(s.name)) p.classList.add('on'); p.onclick = () => s.loop ? toggle(s, p) : hear(s, p); r.lastChild.onclick = e => copy(s, e.currentTarget); d.append(r); } main.append(h, d); }
+  if (!main.children.length) main.innerHTML = '<p class="none">No sound matches that. Try another word.</p>';
+}
+async function hear(s, p) { p.classList.remove('on'); p.offsetWidth; const ok = await Sounds.play(s.name, { vary: 0 }).catch(console.error); if (ok) { p.classList.add('on'); clearTimeout(p.t); p.t = setTimeout(() => p.classList.remove('on'), s.ms + 150); } }
+function toggle(s, p) { const m = live.get(s.name); if (m) { m.l.stop(); m.el.remove(); live.delete(s.name); p?.classList.remove('on'); } else { const l = Sounds.loop(s.name, { volume: .6 }), el = document.createElement('label'); el.innerHTML = `${s.title}<input type="range" min="0" max="1.2" step=".02" value=".6">`; el.lastChild.oninput = e => l.volume = +e.target.value; $('.mix button').before(el); live.set(s.name, { l, el, s }); p.classList.add('on'); } $('.mix').hidden = !live.size; }
+$('.mix button').onclick = () => { [...live.values()].forEach(m => toggle(m.s)); draw(); };
+async function copy(s, b) { const code = s.loop ? `<section data-sound-loop="${s.name}" data-volume=".35">` : s.name.startsWith('hover') ? `<a data-sound-hover="${s.name}">` : ['movement', 'impact', 'music'].includes(s.category) ? `<h2 data-sound-view="${s.name}">` : `<button data-sound="${s.name}">`; try { await navigator.clipboard.writeText(code); b.title = 'Copied'; b.style.color = 'var(--accent)'; setTimeout(() => { b.style.color = ''; b.title = 'Copy code'; }, 1200); } catch { b.title = 'Copy was blocked'; } }
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cat = b.dataset.c; document.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); scrollTo({ top: 0 }); }); $('input').oninput = draw; draw();
+</script>
+</body>
+</html>

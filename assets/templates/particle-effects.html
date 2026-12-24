@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>49 particle effects</title>
+<meta name="description" content="49 particle effects for websites, live, with code to copy.">
+<!--
+  TEMPLATE: every effect in ../particles.js on a full-screen stage, with controls and code to copy. Link to one with #fireworks.
+  To use an effect on your own page you only need particles.js and one attribute:
+    <section data-particles="snow"> ... </section>  <script src="particles.js"></script>
+  Change: GROUPS for the menu, ROOMS for the background each effect is shown on.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0e14; --ink:#f3efe6; --soft:#b6b7bb; --line:#ffffff2e; --lift:#ffffff1c }
+  .day { --ink:#14181d; --soft:#343b42; --line:#0000003a; --lift:#ffffff66 }
+  * { box-sizing:border-box; margin:0 } html,body { height:100% }
+  body { height:100svh; display:grid; grid-template:minmax(0,1fr) auto / minmax(0,1fr); background:var(--bg); color:var(--ink); font:400 1rem/1.5 "Bricolage Grotesque",system-ui,sans-serif; transition:background .6s; overflow:hidden }
+  button,input { font:inherit; color:inherit } button { background:none; border:0; cursor:pointer } :focus-visible { outline:2px solid currentColor; outline-offset:3px }
+  .stage { position:relative; min-height:0 } .fx { position:absolute; inset:0 }
+  h1 { position:absolute; left:clamp(1rem,3.5vw,3.5rem); top:clamp(1rem,3vw,2.5rem); font-size:clamp(2.6rem,8vw,7.5rem); font-weight:700; line-height:.9; letter-spacing:-.045em; pointer-events:none }
+  .hint { position:absolute; left:clamp(1rem,3.5vw,3.5rem); bottom:1rem; color:var(--soft); pointer-events:none }
+  .set { position:absolute; right:clamp(1rem,3.5vw,3.5rem); top:clamp(1rem,3vw,2.5rem); width:13.5rem; display:grid; gap:.35rem }
+  .set label { display:grid; grid-template-columns:4.2rem 1fr; align-items:center; min-height:36px; color:var(--soft) } .set input[type=range] { width:100%; accent-color:var(--ink) }
+  .cols { display:flex; gap:.5rem; margin:.3rem 0 .6rem } .cols input { flex:1; width:0; height:44px; padding:0; border:1px solid var(--line); border-radius:6px; background:none; cursor:pointer } .cols input::-webkit-color-swatch-wrapper { padding:3px } .cols input::-webkit-color-swatch { border:0; border-radius:4px }
+  .copy { min-height:44px; border-radius:6px; background:var(--ink); color:var(--bg); font-weight:600 }
+  nav { border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(6,auto); justify-content:space-between; gap:0 1.5rem; padding:1rem clamp(1rem,3.5vw,3.5rem) 1.2rem; transition:border-color .4s; overflow-x:auto; scrollbar-width:thin }
+  nav h2 { font-size:1rem; font-weight:700; margin-bottom:.15rem; white-space:nowrap } nav div div { display:grid; grid-template-rows:repeat(5,auto); grid-auto-flow:column; gap:0 1.1rem }
+  nav button { text-align:left; padding:.12rem 0; color:var(--soft); white-space:nowrap } nav button:hover { color:var(--ink) } nav button[aria-current=true] { color:var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:2px }
+  @media (max-width:800px) {
+    nav { display:flex; gap:1.6rem } nav div div { grid-template-rows:repeat(3,auto) } nav button { min-height:40px }
+    .set { top:auto; bottom:3.2rem; right:1rem; left:1rem; width:auto; grid-template-columns:1fr 1fr; gap:.4rem } .set label { display:none } .cols { margin:0 } .hint { bottom:.8rem; left:1rem; right:1rem }
+  }
+  @media (max-height:640px) { .set label { display:none } }
+</style>
+<script src="../particles.js"></script>
+</head>
+<body>
+<main class="stage">
+  <div class="fx"></div>
+  <h1></h1>
+  <form class="set" onsubmit="return false">
+    <label>Amount<input type="range" name="count" min=".1" max="2" step=".05" value="1"></label>
+    <label>Speed<input type="range" name="speed" min="0" max="3" step=".05" value="1"></label>
+    <label>Size<input type="range" name="size" min=".3" max="3" step=".05" value="1"></label>
+    <div class="cols"><input type="color" value="#000000" aria-label="First colour"><input type="color" value="#000000" aria-label="Second colour"><input type="color" value="#000000" aria-label="Third colour"></div>
+    <button class="copy" type="button">Copy code</button>
+  </form>
+  <p class="hint" aria-live="polite"></p>
+</main>
+<nav aria-label="Effects"></nav>
+<script>
+const GROUPS = {
+  'Fire and light': ['fire', 'embers', 'sparks', 'fireworks', 'explosion', 'shockwave', 'firering', 'comet', 'meteors', 'glitter', 'lanterns', 'fireflies'],
+  'Weather': ['snow', 'blizzard', 'rain', 'petals', 'leaves', 'dandelion', 'dust', 'sandstorm', 'tornado'],
+  'Smoke and water': ['smoke', 'steam', 'ink', 'waterfall', 'fountain', 'bubbles', 'wave'],
+  'Space': ['galaxy', 'blackhole', 'warp', 'starfield', 'saturn', 'aurora'],
+  'Energy': ['portal', 'vortex', 'orb', 'plasma', 'magic', 'atom', 'equalizer', 'matrix'],
+  'Shapes and animals': ['dna', 'heart', 'globe', 'fish', 'birds', 'jellyfish', 'confetti'],
+};
+const TITLES = { firering: 'fire ring', blackhole: 'black hole', starfield: 'stars', magic: 'magic trail', equalizer: 'sound bars', matrix: 'code rain', fish: 'fish school', lanterns: 'sky lanterns', dna: 'DNA' };
+// [background, is it a light one]
+const ROOMS = { snow: ['linear-gradient(#5d7c9c,#93adc4)', 1], blizzard: ['linear-gradient(#65798f,#8fa3b6)', 1], petals: ['linear-gradient(#86b0cd,#cfe0e6)', 1], leaves: ['linear-gradient(#c4d2d6,#e9e0cb)', 1], dandelion: ['linear-gradient(#5f93bd,#a8c9d6)', 1], sandstorm: ['linear-gradient(#c99c62,#e2c493)', 1], tornado: ['linear-gradient(#8f9da6,#c3c9c6)', 1], smoke: ['#d5dce1', 1], ink: ['#eff0ee', 1], birds: ['linear-gradient(#f0b27a,#f6d9ae)', 1], confetti: ['#f3ecdf', 1],
+  steam: ['#33241d'], bubbles: ['linear-gradient(#1480a0,#073a58)'], fish: ['linear-gradient(#128098,#06324c)'], jellyfish: ['linear-gradient(#0a2350,#040a1e)'], lanterns: ['linear-gradient(#131a3a,#4b2b45)'], fireflies: ['linear-gradient(#0c1a1c,#16281a)'], aurora: ['linear-gradient(#050b1c,#0d1f2d)'], waterfall: ['linear-gradient(#1b2c30,#0d181b)'], fountain: ['linear-gradient(#16242f,#0b141b)'], rain: ['linear-gradient(#1b232c,#2b3843)'], dust: ['linear-gradient(115deg,#4a3826,#17110c 60%)'], embers: ['linear-gradient(#0c0a0c,#2a110a)'] };
+const $ = s => document.querySelector(s), stage = $('.stage'), form = $('form'), cols = [...form.querySelectorAll('[type=color]')], title = n => (TITLES[n] ?? n).replace(/^./, c => c.toUpperCase()); let name, fx;
+for (const [g, list] of Object.entries(GROUPS)) { const d = document.createElement('div'); d.innerHTML = `<h2>${g}</h2><div></div>`; for (const n of list) { const b = Object.assign(document.createElement('button'), { textContent: title(n), onclick: () => pick(n) }); b.dataset.n = n; d.lastChild.append(b); } $('nav').append(d); }
+
+function options() { const i = Particles.info[name], o = {}; if (+form.count.value !== 1) o.count = Math.round(i.count * form.count.value); if (+form.speed.value !== 1) o.speed = +form.speed.value; if (+form.size.value !== 1) o.size = +form.size.value; const c = cols.map(x => x.value); if (c.join() !== i.colors.join()) o.colors = c; return o; }
+function run() { const t = fx?.time?.(); fx?.stop(); fx = Particles.play($('.fx'), name, { start: t ?? 9, ...options() }); }
+function pick(n) {
+  if (!Particles.info[n]) n = 'galaxy'; name = n; fx?.stop(); fx = null; history.replaceState(null, '', '#' + n); const [bg, day] = ROOMS[n] ?? ['#0a0d13'];
+  $('h1').textContent = title(n); document.body.style.background = bg; document.body.classList.toggle('day', !!day); document.body.style.setProperty('--bg', day ? '#f6f3ea' : '#0b0e14');
+  for (const k of ['count', 'speed', 'size']) form[k].value = 1; Particles.info[n].colors.forEach((c, i) => cols[i].value = c);
+  $('.hint').textContent = Particles.info[n].click ? 'Click anywhere to set it off.' : ['fish', 'magic', 'wave', 'bubbles'].includes(n) ? 'Move your cursor through it.' : '';
+  document.querySelectorAll('nav button').forEach(b => { b.setAttribute('aria-current', b.dataset.n === n); if (b.dataset.n === n) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); run();
+}
+let wait; form.oninput = () => { clearTimeout(wait); wait = setTimeout(run, 60); };
+$('.copy').onclick = async e => { const o = options(), code = `<section data-particles="${name}"${Object.entries(o).map(([k, v]) => ` data-${k}="${v}"`).join('')}>\n  Your content\n</section>\n<script src="particles.js"><\/script>`; try { await navigator.clipboard.writeText(code); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy was blocked'; } setTimeout(() => e.target.textContent = 'Copy code', 1500); };
+stage.addEventListener('click', e => { if (!e.target.closest('form') && Particles.info[name].click) { const b = stage.getBoundingClientRect(); fx.burst((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); } });
+addEventListener('keydown', e => { if (e.target.matches('input') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const all = Object.values(GROUPS).flat(), i = all.indexOf(name); pick(all[(i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length]); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== name) pick(h); });
+pick(location.hash.slice(1) || 'galaxy');
+</script>
+</body>
+</html>

@@ -1,0 +1,932 @@
+[
+{
+"name": "airplane",
+"title": "Airplane",
+"category": "travel",
+"kb": 337,
+"tris": 24444,
+"parts": [
+"Propeller",
+"Wheel"
+],
+"clips": [
+"Fly"
+],
+"textures": 3
+},
+{
+"name": "alarm_clock",
+"title": "Alarm clock",
+"category": "home",
+"kb": 323,
+"tris": 22488,
+"parts": [
+"Hammer",
+"Hour_Hand",
+"Minute_Hand",
+"Second_Hand"
+],
+"clips": [
+"Ring",
+"Tick"
+],
+"textures": 3
+},
+{
+"name": "armchair",
+"title": "Armchair",
+"category": "home",
+"kb": 647,
+"tris": 30000,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "astronaut_helmet",
+"title": "Astronaut helmet",
+"category": "space",
+"kb": 350,
+"tris": 26292,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "balloon",
+"title": "Hot-air balloon",
+"category": "travel",
+"kb": 285,
+"tris": 15452,
+"parts": [
+"Burner"
+],
+"clips": [],
+"textures": 3
+},
+{
+"name": "barrel",
+"title": "Barrel",
+"category": "adventure",
+"kb": 478,
+"tris": 14204,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "basketball",
+"title": "Basketball",
+"category": "sport",
+"kb": 323,
+"tris": 8800,
+"parts": [
+"Ball"
+],
+"clips": [
+"Bounce"
+],
+"textures": 3
+},
+{
+"name": "bicycle",
+"title": "Bicycle",
+"category": "travel",
+"kb": 509,
+"tris": 30956,
+"parts": [
+"Crank",
+"Wheel_Back",
+"Wheel_Front"
+],
+"clips": [
+"Ride"
+],
+"textures": 3
+},
+{
+"name": "books",
+"title": "Books",
+"category": "home",
+"kb": 420,
+"tris": 11252,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "burger",
+"title": "Burger",
+"category": "food",
+"kb": 505,
+"tris": 30000,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "cactus",
+"title": "Cactus",
+"category": "home",
+"kb": 478,
+"tris": 13554,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "camera",
+"title": "Camera",
+"category": "tech",
+"kb": 452,
+"tris": 20846,
+"parts": [
+"Lens",
+"Screen"
+],
+"clips": [],
+"textures": 4
+},
+{
+"name": "campfire",
+"title": "Campfire",
+"category": "travel",
+"kb": 804,
+"tris": 24560,
+"parts": [
+"Flames"
+],
+"clips": [
+"Flicker"
+],
+"textures": 3
+},
+{
+"name": "candle",
+"title": "Candle",
+"category": "home",
+"kb": 168,
+"tris": 8820,
+"parts": [
+"Flame"
+],
+"clips": [
+"Flicker"
+],
+"textures": 3
+},
+{
+"name": "cassette",
+"title": "Cassette",
+"category": "tech",
+"kb": 192,
+"tris": 13368,
+"parts": [
+"Reel_L",
+"Reel_R"
+],
+"clips": [
+"Play"
+],
+"textures": 3
+},
+{
+"name": "chess",
+"title": "Chess",
+"category": "home",
+"kb": 390,
+"tris": 14368,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "coffee",
+"title": "Coffee",
+"category": "food",
+"kb": 174,
+"tris": 9244,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "compass",
+"title": "Compass",
+"category": "travel",
+"kb": 285,
+"tris": 12532,
+"parts": [
+"Lid",
+"Needle"
+],
+"clips": [
+"Seek"
+],
+"textures": 3
+},
+{
+"name": "crystals",
+"title": "Crystals",
+"category": "adventure",
+"kb": 378,
+"tris": 6876,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "cupcake",
+"title": "Cupcake",
+"category": "food",
+"kb": 405,
+"tris": 22362,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "desk_lamp",
+"title": "Desk lamp",
+"category": "home",
+"kb": 251,
+"tris": 14308,
+"parts": [
+"Head"
+],
+"clips": [
+"Head_Nod"
+],
+"textures": 3
+},
+{
+"name": "dice",
+"title": "Dice",
+"category": "adventure",
+"kb": 272,
+"tris": 25464,
+"parts": [
+"Die_1",
+"Die_2"
+],
+"clips": [],
+"textures": 3
+},
+{
+"name": "donut",
+"title": "Donut",
+"category": "food",
+"kb": 421,
+"tris": 30000,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "drone",
+"title": "Drone",
+"category": "tech",
+"kb": 362,
+"tris": 33824,
+"parts": [
+"Camera",
+"Rotor_BL",
+"Rotor_BR",
+"Rotor_FL",
+"Rotor_FR"
+],
+"clips": [
+"Look",
+"Fly"
+],
+"textures": 3
+},
+{
+"name": "dumbbell",
+"title": "Dumbbell",
+"category": "sport",
+"kb": 207,
+"tris": 9332,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "football",
+"title": "Football",
+"category": "sport",
+"kb": 203,
+"tris": 12096,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "gamepad",
+"title": "Gamepad",
+"category": "tech",
+"kb": 225,
+"tris": 17552,
+"parts": [
+"Buttons",
+"Stick_L",
+"Stick_R"
+],
+"clips": [
+"Buttons_Press"
+],
+"textures": 3
+},
+{
+"name": "gears",
+"title": "Gears",
+"category": "adventure",
+"kb": 405,
+"tris": 17612,
+"parts": [
+"Gear_Big",
+"Gear_Mid",
+"Gear_Small"
+],
+"clips": [
+"Turn"
+],
+"textures": 3
+},
+{
+"name": "gift",
+"title": "Gift",
+"category": "home",
+"kb": 221,
+"tris": 8700,
+"parts": [
+"Lid"
+],
+"clips": [
+"Lid_Lift"
+],
+"textures": 3
+},
+{
+"name": "globe",
+"title": "Globe",
+"category": "home",
+"kb": 319,
+"tris": 21312,
+"parts": [
+"Sphere"
+],
+"clips": [
+"Sphere_Spin"
+],
+"textures": 3
+},
+{
+"name": "guitar",
+"title": "Guitar",
+"category": "home",
+"kb": 401,
+"tris": 18780,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "headphones",
+"title": "Headphones",
+"category": "tech",
+"kb": 333,
+"tris": 13984,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "hourglass",
+"title": "Hourglass",
+"category": "home",
+"kb": 407,
+"tris": 12960,
+"parts": [
+"Glass"
+],
+"clips": [
+"Turn"
+],
+"textures": 3
+},
+{
+"name": "icecream",
+"title": "Ice cream",
+"category": "food",
+"kb": 677,
+"tris": 30000,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "keyboard",
+"title": "Keyboard",
+"category": "tech",
+"kb": 318,
+"tris": 20044,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "lantern",
+"title": "Lantern",
+"category": "travel",
+"kb": 260,
+"tris": 10076,
+"parts": [
+"Handle"
+],
+"clips": [
+"Sway"
+],
+"textures": 3
+},
+{
+"name": "lighthouse",
+"title": "Lighthouse",
+"category": "travel",
+"kb": 805,
+"tris": 28304,
+"parts": [
+"Lamp"
+],
+"clips": [
+"Lamp_Turn"
+],
+"textures": 3
+},
+{
+"name": "lipstick",
+"title": "Lipstick",
+"category": "fashion",
+"kb": 165,
+"tris": 8320,
+"parts": [
+"Stick"
+],
+"clips": [
+"Twist"
+],
+"textures": 3
+},
+{
+"name": "mailbox",
+"title": "Mailbox",
+"category": "travel",
+"kb": 289,
+"tris": 4668,
+"parts": [
+"Door",
+"Flag"
+],
+"clips": [
+"Door_Open",
+"Flag_Open"
+],
+"textures": 3
+},
+{
+"name": "microphone",
+"title": "Microphone",
+"category": "tech",
+"kb": 290,
+"tris": 7128,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "moka",
+"title": "Moka pot",
+"category": "food",
+"kb": 239,
+"tris": 8744,
+"parts": [
+"Lid"
+],
+"clips": [
+"Lid_Open"
+],
+"textures": 3
+},
+{
+"name": "monstera",
+"title": "Monstera",
+"category": "home",
+"kb": 610,
+"tris": 30000,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "mushrooms",
+"title": "Mushrooms",
+"category": "adventure",
+"kb": 582,
+"tris": 13852,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "ornament",
+"title": "Ornament",
+"category": "home",
+"kb": 365,
+"tris": 23388,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "padlock",
+"title": "Padlock",
+"category": "adventure",
+"kb": 190,
+"tris": 7064,
+"parts": [
+"Shackle"
+],
+"clips": [
+"Unlock"
+],
+"textures": 3
+},
+{
+"name": "perfume",
+"title": "Perfume",
+"category": "fashion",
+"kb": 196,
+"tris": 11792,
+"parts": [
+"Cap"
+],
+"clips": [
+"Cap_Lift"
+],
+"textures": 3
+},
+{
+"name": "phone",
+"title": "Phone",
+"category": "tech",
+"kb": 183,
+"tris": 20070,
+"parts": [
+"Screen"
+],
+"clips": [],
+"textures": 4
+},
+{
+"name": "pizza",
+"title": "Pizza",
+"category": "food",
+"kb": 512,
+"tris": 30000,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "planet",
+"title": "Planet",
+"category": "space",
+"kb": 278,
+"tris": 16928,
+"parts": [
+"Globe",
+"Moon"
+],
+"clips": [
+"Orbit"
+],
+"textures": 3
+},
+{
+"name": "potion",
+"title": "Potion",
+"category": "adventure",
+"kb": 365,
+"tris": 6472,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "pumpkin",
+"title": "Pumpkin",
+"category": "adventure",
+"kb": 285,
+"tris": 18604,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "record_player",
+"title": "Record player",
+"category": "home",
+"kb": 294,
+"tris": 17100,
+"parts": [
+"Cover",
+"Platter",
+"Tonearm"
+],
+"clips": [
+"Cover_Open",
+"Play"
+],
+"textures": 3
+},
+{
+"name": "retro_computer",
+"title": "Retro computer",
+"category": "tech",
+"kb": 212,
+"tris": 13540,
+"parts": [
+"Screen"
+],
+"clips": [],
+"textures": 4
+},
+{
+"name": "ring",
+"title": "Ring",
+"category": "fashion",
+"kb": 291,
+"tris": 12714,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "robot",
+"title": "Robot",
+"category": "tech",
+"kb": 384,
+"tris": 31088,
+"parts": [
+"Arm_L",
+"Arm_R",
+"Head",
+"Leg_L",
+"Leg_R"
+],
+"clips": [
+"Walk",
+"Look_Around"
+],
+"textures": 3
+},
+{
+"name": "sailboat",
+"title": "Sailboat",
+"category": "travel",
+"kb": 406,
+"tris": 15536,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "satellite",
+"title": "Satellite",
+"category": "space",
+"kb": 306,
+"tris": 12176,
+"parts": [
+"Panel_L",
+"Panel_R"
+],
+"clips": [
+"Track_Sun"
+],
+"textures": 3
+},
+{
+"name": "shield",
+"title": "Shield",
+"category": "adventure",
+"kb": 171,
+"tris": 14298,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "skateboard",
+"title": "Skateboard",
+"category": "travel",
+"kb": 478,
+"tris": 19584,
+"parts": [
+"Wheels_Back",
+"Wheels_Front"
+],
+"clips": [
+"Roll"
+],
+"textures": 3
+},
+{
+"name": "skincare",
+"title": "Skincare",
+"category": "fashion",
+"kb": 438,
+"tris": 31118,
+"parts": [
+"Lid"
+],
+"clips": [
+"Lid_Lift"
+],
+"textures": 3
+},
+{
+"name": "snow_globe",
+"title": "Snow globe",
+"category": "home",
+"kb": 484,
+"tris": 15356,
+"parts": [
+"Snow"
+],
+"clips": [
+"Snow_Drift"
+],
+"textures": 3
+},
+{
+"name": "speaker",
+"title": "Speaker",
+"category": "tech",
+"kb": 300,
+"tris": 12216,
+"parts": [
+"Cone",
+"Tweeter"
+],
+"clips": [
+"Bass_Hit"
+],
+"textures": 3
+},
+{
+"name": "street_lamp",
+"title": "Street lamp",
+"category": "travel",
+"kb": 218,
+"tris": 11548,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "sunglasses",
+"title": "Sunglasses",
+"category": "fashion",
+"kb": 187,
+"tris": 8824,
+"parts": [
+"Arm_L",
+"Arm_R"
+],
+"clips": [
+"Fold"
+],
+"textures": 3
+},
+{
+"name": "sushi",
+"title": "Sushi",
+"category": "food",
+"kb": 956,
+"tris": 30000,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "sword",
+"title": "Sword",
+"category": "adventure",
+"kb": 225,
+"tris": 16890,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "telescope",
+"title": "Telescope",
+"category": "travel",
+"kb": 425,
+"tris": 13012,
+"parts": [
+"Tube"
+],
+"clips": [
+"Scan"
+],
+"textures": 3
+},
+{
+"name": "tent",
+"title": "Tent",
+"category": "travel",
+"kb": 511,
+"tris": 15828,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "treasure_chest",
+"title": "Treasure chest",
+"category": "adventure",
+"kb": 745,
+"tris": 29998,
+"parts": [
+"Lid"
+],
+"clips": [
+"Lid_Open"
+],
+"textures": 3
+},
+{
+"name": "trophy",
+"title": "Trophy",
+"category": "sport",
+"kb": 212,
+"tris": 12044,
+"parts": [],
+"clips": [],
+"textures": 3
+},
+{
+"name": "typewriter",
+"title": "Typewriter",
+"category": "home",
+"kb": 591,
+"tris": 29997,
+"parts": [
+"Carriage"
+],
+"clips": [],
+"textures": 3
+},
+{
+"name": "van",
+"title": "Camper van",
+"category": "travel",
+"kb": 519,
+"tris": 41644,
+"parts": [
+"Wheel_BL",
+"Wheel_BR",
+"Wheel_FL",
+"Wheel_FR"
+],
+"clips": [
+"Drive"
+],
+"textures": 3
+},
+{
+"name": "windmill",
+"title": "Windmill",
+"category": "travel",
+"kb": 613,
+"tris": 8416,
+"parts": [
+"Sails"
+],
+"clips": [
+"Sails_Spin"
+],
+"textures": 3
+},
+{
+"name": "wine",
+"title": "Wine",
+"category": "food",
+"kb": 168,
+"tris": 11620,
+"parts": [],
+"clips": [],
+"textures": 3
+}
+]
