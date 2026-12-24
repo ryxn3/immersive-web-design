@@ -261,7 +261,7 @@ const DRAW = {
       else if (kind === 'patterns') { if (opt('drift', false)) d.dataset.move = '24 12'; Patterns.put(d, id, { colors: p ? [p[0], p[2] ?? p[1], p[3] ?? p[1], p[4] ?? p[2] ?? p[1]] : undefined, size: Patterns.info[id].size * opt('size', 1), angle: opt('angle', 0) }); }
       else if (kind === 'moving') api = Backgrounds.play(d, id, { colors: p ? four(p) : undefined, speed: opt('bspeed', 1), scale: opt('bscale', 1) });
       else if (kind === 'pictures') { const pool = Object.keys(PLACES).filter((_, i) => i % 7 === 2).slice(0, 6); d.dataset.time = opt('time', 1.2); d.innerHTML = pool.map(n => `<img src="${A}environments/${n}-small.webp" alt="${PLACES[n].title}" style="width:100%;height:100%;object-fit:cover">`).join(''); api = Transitions.put(d, id); if (!reduced) setTimeout(() => mine === turn && api?.next?.(), 700); }
-      else d.style.background = p?.[0] ?? S.plain ?? '#e9ebed';
+      else d.style.background = p?.[0] ?? S.sky ?? S.plain ?? '#e9ebed';
     } catch (e) { console.error(e); say('That one did not start in this browser.'); }
     if (mine !== turn) { api?.stop?.(); d.querySelectorAll('canvas').forEach(freeGL); d.remove(); return; }
     old?.api?.stop?.(); [...box.children].forEach(x => { if (x !== d) { if (['places', 'moving', 'pictures'].includes(old?.kind)) x.querySelectorAll('canvas').forEach(freeGL); x.remove(); } });
@@ -269,7 +269,7 @@ const DRAW = {
   },
   fx() {
     live.fx?.stop(); live.fx = null; const f = $('#fx'); f.className = opt('front', false) ? 'front' : ''; if (!S.fx) return; const [, id] = S.fx, i = Particles.info[id], p = pal(); if (!i) return;
-    live.fx = Particles.play(f, id, { count: Math.round(i.count * opt('many', 1)), speed: opt('speed', 1), size: opt('psize', 1), colors: p ? [p[2] ?? p[1], p[3] ?? p[1], p[4] ?? p[1]] : undefined });
+    live.fx = Particles.play(f, id, { count: Math.round(i.count * opt('many', 1)), speed: opt('speed', 1), size: i.size * opt('psize', 1), colors: p ? [p[2] ?? p[1], p[3] ?? p[1], p[4] ?? p[1]] : undefined });
   },
   async model() {
     $('#three').hidden = !S.model; if (!S.model) { live.three?.pause(true); return; }
@@ -401,7 +401,7 @@ function solo(k, i) {
   if (!one) at = $('.list').scrollTop; one = { k, i: PARTS[k].all.find(x => x.id === i.id) ?? i }; document.body.classList.add('one'); const l = PARTS[k].layer; open = l; own = false;
   if (!$('#page').hidden) { $('#page').hidden = true; $('#page iframe').src = 'about:blank'; }
   if (i.url) { S = { ...EMPTY }; layers(); $('.set').replaceChildren(el('span', { textContent: 'This is a finished page. Its file is ' + i.url })); $('.layers').replaceChildren(el('strong', { textContent: i.title })); showPage(i); return; }
-  S = { ...EMPTY, o: k === 'surfaces' ? { calm: 0 } : {} }; if (['ground', 'fx', 'model'].includes(l)) S[l] = [k, i.id]; else S[l] = i.id; if (l === 'fx') S.plain = '#14161a'; if (l === 'model') S.plain = paper();
+  S = { ...EMPTY, o: k === 'surfaces' ? { calm: 0 } : {} }; if (['ground', 'fx', 'model'].includes(l)) S[l] = [k, i.id]; else S[l] = i.id; S.sky = undefined; if (l === 'fx') { const b = Particles.info[i.id].behind; S.plain = b[1]; S.sky = `linear-gradient(${b})`; } if (l === 'model') S.plain = paper();
   if (l === 'text' || l === 'palette') { S.head = 'Make something odd'; S.line = l === 'palette' ? PALETTES.find(p => p.name === i.id).why : ''; S.font = 'Bakery window'; } if (l === 'font') { const f = fonts.find(x => x.name === i.id); [S.head, S.line] = f.sample; }
   draw();
 }
@@ -418,7 +418,7 @@ dress(); $('#dark').onclick = () => { const on = !('dark' in document.documentEl
 // moving things play in their own tile while the mouse is on them
 let playing = null, soon; const still = () => { clearTimeout(soon); if (!playing) return; playing.stop(); playing = null; };
 $('.list').addEventListener('pointerover', e => { const b = e.target.closest?.('.it'); if (!b || b === playing?.b || e.pointerType === 'touch' || reduced) return; still(); const { part: k, id } = b.dataset, pic = b.querySelector('.pic'); if (!['particles', 'moving', 'text'].includes(k)) return;
-  soon = setTimeout(() => { try { if (k === 'text') { const s = b.querySelector('span:last-child'); TextFX.play(s, id); playing = { b, stop() {} }; return; } pic.style.position = 'relative'; const keep = pic.style.backgroundImage; const x = k === 'particles' ? Particles.play(pic, id) : Backgrounds.play(pic, id); if (k === 'particles') { pic.style.backgroundImage = 'none'; pic.style.backgroundColor = '#14161a'; if (Particles.info[id].click) x.burst(.5, .5); } playing = { b, stop() { const c = pic.querySelector('canvas'); x.stop(); freeGL(c); c?.remove(); pic.style.backgroundImage = keep; } }; } catch (err) { console.error(err); } }, 140); });
+  soon = setTimeout(() => { try { if (k === 'text') { const s = b.querySelector('span:last-child'); TextFX.play(s, id); playing = { b, stop() {} }; return; } pic.style.position = 'relative'; const keep = [pic.style.backgroundImage, pic.style.backgroundSize]; const x = k === 'particles' ? Particles.play(pic, id) : Backgrounds.play(pic, id); if (k === 'particles') { pic.style.backgroundImage = `linear-gradient(${Particles.info[id].behind})`; pic.style.backgroundSize = 'auto'; if (Particles.info[id].click) x.burst(.5, .5); } playing = { b, stop() { const c = pic.querySelector('canvas'); x.stop(); freeGL(c); c?.remove(); [pic.style.backgroundImage, pic.style.backgroundSize] = keep; } }; } catch (err) { console.error(err); } }, 140); });
 $('.list').addEventListener('pointerleave', still); $('.list').addEventListener('pointerout', e => { if (playing && !playing.b.contains(e.relatedTarget)) still(); else if (!e.relatedTarget?.closest?.('.it')) clearTimeout(soon); });
 function showPage(i) { const p = $('#page'); p.hidden = false; $('#page strong').textContent = i.title; $('#page a').href = $('#page iframe').src = A + i.url; $('#three').hidden = true; live.three?.pause(true); live.fx?.stop(); live.fx = null; }
 function closePage() { $('#page').hidden = true; $('#page iframe').src = 'about:blank'; draw(['fx', 'model']); }
@@ -468,7 +468,7 @@ renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, came
 <title>${esc(S.head || 'My page')}</title>${f ? `\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${f.head.replaceAll(' ', '+')}:wght@${f.headWeight}&family=${f.text.replaceAll(' ', '+')}:wght@${f.textWeight}&display=swap">` : ''}
 <style>
   body { margin:0; font-family:${f ? `"${f.text}", ` : ''}system-ui, sans-serif }
-  .hero { position:relative; min-height:100svh; display:grid; align-items:end; padding:6vmin; box-sizing:border-box; color:${w.getPropertyValue('--c') || '#17181a'};${k ? '' : ` background:${p?.[0] ?? S.plain ?? '#e9ebed'};`} overflow:hidden }
+  .hero { position:relative; min-height:100svh; display:grid; align-items:end; padding:6vmin; box-sizing:border-box; color:${w.getPropertyValue('--c') || '#17181a'};${k ? '' : ` background:${p?.[0] ?? S.sky ?? S.plain ?? '#e9ebed'};`} overflow:hidden }
   h1 { font-family:${f ? `"${f.head}", ` : ''}sans-serif; font-weight:${f?.headWeight ?? 700}; font-size:clamp(2.5rem, ${S.model ? 5.5 : 8}vw, 8rem); line-height:1.02; letter-spacing:${f?.tracking ?? -.02}em; margin:0; max-width:12ch }
   p { font-size:1.25rem; line-height:1.5; max-width:34em }
   .words { position:relative; z-index:2; pointer-events:none${k === 'patterns' ? `; background:${w.getPropertyValue('--card')}; padding:2rem; justify-self:start` : ''} }

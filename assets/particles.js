@@ -1,6 +1,7 @@
 /* Particles: 49 particle effects, no dependencies. Plain script, so it also works from file://.
    <section data-particles="snow">...</section>  +  <script src="particles.js"></script>
    Options are data attributes: data-count="2000" data-speed=".6" data-size="1.4" data-colors="#ff8a1f,#ffd06a,#fff3cf"
+   Particles.info[name].behind holds two colours for a backdrop the effect shows up on: linear-gradient(top, bottom).
    By hand: const fx = Particles.play(el, 'fireworks', { colors: [...] });  fx.stop()   List: Particles.names
    Effects marked "click" in Particles.info start again where the visitor clicks; fx.burst(x, y) does it from code (0..1).
    How it works: nothing is simulated. Every particle works out its own place from its number and the clock, in the vertex
@@ -97,6 +98,22 @@
     confetti: [420, 'paper', ['#ff4d5e', '#ffc23c', '#2fa8e0'], 'float T_=4.2; vec2 v=vec2((s.x-.5)*2.*A*.95,1.5+1.35*s.y); if(B.z>=0.){ float u=min(B.z,T_); float k=1.-exp(-u*2.1); p=vec3(B.xy+vec2((s.x-.5)*2.2,.1+1.1*s.y)*k,(s.z-.5)*k*1.4); p.y-=.34*u*(.6+.6*s.w)*smoothstep(0.,1.4,u); a=smoothstep(T_,T_-.8,u); } else { float l=fract(t*(.09+.07*s.y)+s.x); p=vec3((s.z*2.-1.)*A*1.05,1.2-l*2.4,(s.w-.5)*1.6); a=1.; } p.x+=.05*sin(t*2.*(.5+s.y)+s.x*40.); sz=.045+.03*s.w; r=t*(s.y-.5)*5.+s.x*20.; f=cos(t*(3.+4.*s.y)+s.z*30.); float q=fract(s.w*7.); c=q<.3?C0:q<.6?C1:q<.88?C2:vec3(1.); ad=0.;', { click: 1 }],
   };
 
+  // How each effect looks its best: times the count, times the size, and a backdrop it shows up on (top, bottom)
+  const BEST = {
+    fire: [1, 1.15, '#1a0d08', '#0c0706'], embers: [2.2, 2, '#3a1408', '#100605'], sparks: [1.4, 1.3, '#1c1e24', '#08090c'], fireworks: [1, 1.15, '#141a44', '#070919'],
+    explosion: [1.2, 1, '#2a1c18', '#0b0809'], shockwave: [2.5, 2.2, '#0b2b3d', '#04101a'], firering: [1, 1.15, '#1a0d08', '#0a0504'], comet: [1.6, 1.5, '#10204a', '#05081a'],
+    meteors: [1.2, 1.4, '#1a2350', '#070a1e'], glitter: [1.6, 1.8, '#3a1030', '#120511'], lanterns: [1, 1.15, '#1c2454', '#3b2340'], fireflies: [1.8, 2.2, '#0f2a22', '#04100d'],
+    snow: [1, 1.5, '#6f8fb0', '#a9bfd2'], blizzard: [1, 1.15, '#5d7489', '#8fa3b4'], rain: [1.4, 1.6, '#33424f', '#18212a'], petals: [1.2, 1.5, '#8fb6d6', '#e9d3d8'],
+    leaves: [1.2, 1.4, '#b9c6cc', '#e2d3b8'], dandelion: [1.5, 1.9, '#4f86b6', '#a7cbe0'], dust: [2.6, 2.6, '#4a3a24', '#17110a'], sandstorm: [1, 1.15, '#d9a860', '#b9803f'],
+    smoke: [1, 1.15, '#c3ced6', '#eef2f4'], steam: [1, 1.15, '#4a3026', '#1f130e'], ink: [1, 1.15, '#f4f2ec', '#e4e2da'], waterfall: [1, 1.15, '#0f4452', '#04181f'],
+    fountain: [1, 1.15, '#12385a', '#050f1c'], bubbles: [1, 1.15, '#1688a0', '#0a3f63'], wave: [1, 1.15, '#081a3a', '#03070f'], galaxy: [1, 1.15, '#12143a', '#06071a'],
+    blackhole: [1, 1.15, '#12143a', '#06071a'], warp: [1, 1.15, '#12143a', '#06071a'], starfield: [2, 2, '#141a3c', '#05060f'], saturn: [1, 1.15, '#12143a', '#06071a'],
+    portal: [1, 1.15, '#12143a', '#06071a'], vortex: [1, 1.15, '#12143a', '#06071a'], tornado: [1, 1.15, '#8d9aa0', '#c9c4b4'], orb: [1, 1.15, '#12143a', '#06071a'],
+    plasma: [1.2, 1.4, '#12143a', '#06071a'], magic: [1.6, 1.5, '#12143a', '#06071a'], aurora: [1, 1.15, '#081a2c', '#03080f'], dna: [1, 1.15, '#12143a', '#06071a'],
+    heart: [1, 1.15, '#3a0a1c', '#12030a'], globe: [1, 1.15, '#12143a', '#06071a'], atom: [1, 1.5, '#12143a', '#06071a'], matrix: [1, 1.15, '#04140b', '#020604'],
+    equalizer: [1, 1.15, '#12143a', '#06071a'], fish: [1, 1.15, '#0e7d98', '#063a56'], birds: [1.3, 1.7, '#f2a56b', '#f7d9a8'], jellyfish: [1, 1.15, '#0a2350', '#030a1c'],
+    confetti: [1.6, 1.6, '#f7efe0', '#f0dfc8'],
+  };
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches, running = new WeakMap();
   const rgb = c => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => v / 255); };
 
@@ -119,8 +136,8 @@
   function play(el, name = el.dataset.particles, opts = {}) {
     if (!FX[name]) throw Error(`Particles: there is no effect called "${name}". Try one of: ${Object.keys(FX).join(', ')}`);
     running.get(el)?.stop(); const data = el.dataset, own = el instanceof HTMLCanvasElement, canvas = own ? el : document.createElement('canvas');
-    const [n0, , cols, , extra = {}] = FX[name], phone = matchMedia('(max-width: 800px)').matches;
-    const count = Math.round(+(opts.count ?? data.count ?? n0 * (phone && n0 > 3000 ? .55 : 1))), speed = +(opts.speed ?? data.speed ?? 1), size = +(opts.size ?? data.size ?? 1), colors = opts.colors ?? data.colors?.split(',') ?? cols;
+    const [base, , cols, , extra = {}] = FX[name], n0 = base * BEST[name][0], phone = matchMedia('(max-width: 800px)').matches;
+    const count = Math.round(+(opts.count ?? data.count ?? n0 * (phone && n0 > 3000 ? .55 : 1))), speed = +(opts.speed ?? data.speed ?? 1), size = +(opts.size ?? data.size ?? BEST[name][1]), colors = opts.colors ?? data.colors?.split(',') ?? cols;
     if (!own) { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; el.style.isolation = 'isolate'; canvas.setAttribute('aria-hidden', 'true'); canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:' + (opts.front ?? data.front !== undefined ? 1 : -1); el.prepend(canvas); }
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) { if (!own) canvas.remove(); return { stop() {}, burst() {} }; } // no WebGL 2: the page simply has no particles
     const P = program(gl, name), at = {}; for (const u of ['T', 'A', 'N', 'H', 'Z', 'M', 'Mi', 'B', 'C0', 'C1', 'C2']) at[u] = gl.getUniformLocation(P, u); gl.useProgram(P);
@@ -140,6 +157,6 @@
     addEventListener('pointermove', move, { passive: true }); if (extra.click) el.addEventListener('click', click); fit(); draw(); go(); running.set(el, api); return api;
   }
   const start = () => document.querySelectorAll('[data-particles]').forEach(el => { try { play(el); } catch (e) { console.error(e); } });
-  window.Particles = { play, start, names: Object.keys(FX), info: Object.fromEntries(Object.entries(FX).map(([k, v]) => [k, { count: v[0], sprite: v[1], colors: v[2], click: !!v[4]?.click }])) };
+  window.Particles = { play, start, names: Object.keys(FX), info: Object.fromEntries(Object.entries(FX).map(([k, v]) => [k, { count: Math.round(v[0] * BEST[k][0]), size: BEST[k][1], behind: BEST[k].slice(2), sprite: v[1], colors: v[2], click: !!v[4]?.click }])) };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();
 })();

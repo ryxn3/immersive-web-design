@@ -371,8 +371,8 @@
 "name": "globe",
 "title": "Globe",
 "category": "home",
-"kb": 709,
-"tris": 31908,
+"kb": 813,
+"tris": 39160,
 "parts": [
 "Sphere"
 ],
@@ -807,8 +807,8 @@
 "name": "street_lamp",
 "title": "Street lamp",
 "category": "travel",
-"kb": 218,
-"tris": 11548,
+"kb": 698,
+"tris": 31676,
 "parts": [],
 "clips": [],
 "textures": 3
