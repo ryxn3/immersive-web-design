@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surfaces made of code</title>
+<meta name="description" content="Paper, concrete, wood, stone, fabric, metal and skies that look like photos and are drawn by code, at any size.">
+<!--
+  TEMPLATE: every surface in ../surfaces.js, full screen, with light, shadow and colour. Link to one with #walnut.
+  On your own page you only need surfaces.js and one attribute:
+    <section data-surface="concrete" data-cast="window"> ... </section>  <script src="surfaces.js"></script>
+  The small pictures in ../surfaces/ are only for the strip on this page.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#17181a; --paper:#fbfaf7; --line:#17181a26 }
+  * { box-sizing:border-box; margin:0 } html,body { height:100% } body { font:450 1rem/1.4 "Schibsted Grotesk",system-ui,sans-serif; color:var(--ink); background:#8b8882; overflow:hidden; display:grid; grid-template-rows:1fr auto; height:100svh }
+  button,input,select { font:inherit; color:inherit } button { cursor:pointer; border:0; background:none } :focus-visible { outline:3px solid #1d63ff; outline-offset:2px }
+  .stage { position:relative; overflow:hidden; min-height:0 } .stage > div { position:absolute; inset:0 }
+  .card { position:absolute; z-index:2; left:clamp(.75rem,3vw,2.5rem); top:clamp(.75rem,3vw,2.5rem); width:min(22rem,calc(100vw - 1.5rem)); background:var(--paper); border-radius:4px; padding:1.4rem 1.5rem 1.5rem; box-shadow:0 1px 1px #0003,0 8px 18px #0003,0 30px 60px #0003 }
+  h1 { font-size:clamp(1.7rem,3.2vw,2.5rem); line-height:1; letter-spacing:-.035em; font-weight:800; text-wrap:balance; min-height:2em; display:flex; align-items:flex-end }
+  .busy h1 { opacity:.45 } .row { display:grid; grid-template-columns:4.5rem 1fr; align-items:center; min-height:44px; border-top:1px solid var(--line) } .row:first-of-type { margin-top:1rem }
+  .row input[type=range] { width:100%; accent-color:var(--ink); height:44px } .row select { min-height:40px; border:0; background:none; width:100%; font-weight:650 } .row input[type=color] { width:100%; height:32px; border:1px solid var(--line); border-radius:3px; padding:0; background:none } input::-webkit-color-swatch-wrapper { padding:0 } input::-webkit-color-swatch { border:0; border-radius:2px }
+  .do { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.9rem } .do button { min-height:46px; border-radius:4px; font-weight:700; background:var(--ink); color:var(--paper) } .do button:last-child { background:#e6e2d8; color:var(--ink) } .do button:disabled { opacity:.6; cursor:wait }
+  .shelf { background:var(--paper); min-width:0 } .tabs { display:flex; overflow-x:auto; padding:.3rem .6rem 0; scrollbar-width:none } .tabs button { flex:none; min-height:44px; padding:0 .8rem; font-weight:600; color:#5b5c5e } .tabs button[aria-pressed=true] { color:var(--ink); text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.45em }
+  .strip { display:flex; gap:.5rem; overflow-x:auto; padding:.5rem 1rem 1rem; scrollbar-width:thin } .strip button { flex:none; width:8.4rem; text-align:left; font-size:.875rem; line-height:1.2 } .strip img { display:block; width:100%; height:auto; aspect-ratio:8/5; border-radius:4px; margin-bottom:.4rem; background:#ccc } .strip button[aria-current=true] img { outline:3px solid var(--ink); outline-offset:2px } .strip button[aria-current=true] { font-weight:750 }
+  @media (max-width:700px) { .card { padding:1rem 1.1rem } h1 { min-height:0; font-size:1.6rem } .row:nth-of-type(n+4) { display:none } .strip button { width:6.6rem } }
+  @media (max-height:640px) { .strip span { display:none } .strip button { width:6rem } .row:nth-of-type(n+4) { display:none } }
+</style>
+<script src="../surfaces.js"></script>
+</head>
+<body>
+<div class="stage" id="stage">
+  <form class="card" onsubmit="return false">
+    <h1></h1>
+    <label class="row">Shadow<select name="cast"><option value="">None</option><option value="window">From a window</option><option value="leaves">From leaves</option><option value="blinds">From blinds</option><option value="palm">From a palm</option></select></label>
+    <label class="row">Light<select name="light"><option value="125">From top left</option><option value="55">From top right</option><option value="180">From the left</option><option value="270">From below</option><option value="follow">Follows the mouse</option></select></label>
+    <label class="row">Calm<input type="range" name="calm" min="0" max=".9" step=".05" value="0"></label>
+    <label class="row">Size<input type="range" name="scale" min=".5" max="2.5" step=".1" value="1"></label>
+    <label class="row">Colour<input type="color" name="tint" value="#ffffff"></label>
+    <div class="do"><button type="button" id="copy">Copy code</button><button type="button" id="save">Save in 4K</button></div>
+  </form>
+</div>
+<div class="shelf"><div class="tabs" role="group" aria-label="Kind"></div><div class="strip"></div></div>
+<script>
+const $ = s => document.querySelector(s), form = $('form'), info = Surfaces.info, stage = $('#stage'); let name, group = 'All', turn = 0;
+const groups = ['All', ...new Set(Object.values(info).map(i => i.group))];
+for (const g of groups) { const b = Object.assign(document.createElement('button'), { textContent: g, onclick: () => { group = g; shelf(); $('.strip').scrollLeft = 0; } }); $('.tabs').append(b); }
+const order = Surfaces.names.sort((a, b) => groups.indexOf(info[a].group) - groups.indexOf(info[b].group));
+for (const n of order) { const b = document.createElement('button'); b.dataset.n = n; b.innerHTML = `<img src="../surfaces/${n}.webp" alt="" width="240" height="150" loading="lazy"><span>${info[n].title}</span>`; b.setAttribute('aria-label', info[n].title); b.onclick = () => pick(n); $('.strip').append(b); }
+function shelf() { document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.textContent === group)); document.querySelectorAll('.strip button').forEach(b => { b.hidden = group !== 'All' && info[b.dataset.n].group !== group; b.style.display = b.hidden ? 'none' : ''; b.setAttribute('aria-current', b.dataset.n === name); }); }
+const options = () => { const o = {}, d = info[name]; if (form.cast.value) o.cast = form.cast.value; if (form.light.value !== '125') o.light = form.light.value; if (+form.calm.value) o.calm = +form.calm.value; if (+form.scale.value !== 1) o.scale = +form.scale.value; if (form.tint.value !== full(d.colors[0])) o.tint = form.tint.value; return o; };
+const full = c => c.length === 4 ? '#' + [...c.slice(1)].map(x => x + x).join('') : c;
+async function draw() { // the old picture stays until the new one is ready
+  const me = ++turn, box = document.createElement('div'); stage.prepend(box); stage.classList.add('busy'); box.style.zIndex = 0; const old = [...stage.querySelectorAll(':scope > div')].filter(d => d !== box); old.forEach(d => stage.prepend(d)); const s = Surfaces.put(box, name, options()); box.style.backgroundColor = old.length ? 'transparent' : info[name].colors[0];
+  if (s) await s.ready; else box.style.backgroundColor = form.tint.value; if (me === turn) stage.classList.remove('busy'); setTimeout(() => old.forEach(d => { d._surface?.stop(); d.remove(); }), 520);
+}
+function pick(n) { if (!info[n]) n = 'castconcrete'; name = n; history.replaceState(null, '', '#' + n); $('h1').textContent = info[n].title; form.tint.value = full(info[n].colors[0]); shelf(); $(`.strip [data-n=${n}]`).scrollIntoView({ block: 'nearest', inline: 'nearest' }); draw(); }
+let t; form.oninput = () => { clearTimeout(t); t = setTimeout(draw, 160); };
+const say = (b, words, back) => { b.textContent = words; setTimeout(() => b.textContent = back, 1500); };
+$('#copy').onclick = async e => { const a = Object.entries(options()).map(([k, v]) => ` data-${k}="${v}"`).join(''), b = e.currentTarget; try { await navigator.clipboard.writeText(`<section data-surface="${name}"${a}>\n  Your content\n</section>\n<script src="surfaces.js"><\/script>`); say(b, 'Copied', 'Copy code'); } catch { say(b, 'Blocked', 'Copy code'); } };
+$('#save').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Drawing'; try { const blob = await Surfaces.picture(name, options()); const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name + '-4k.png' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); say(b, 'Saved', 'Save in 4K'); } catch (x) { say(b, 'Did not work', 'Save in 4K'); } b.disabled = false; };
+addEventListener('keydown', e => { if (e.target.matches('input,select') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; e.preventDefault(); const l = order.filter(n => group === 'All' || info[n].group === group); pick(l[(l.indexOf(name) + (e.key === 'ArrowRight' ? 1 : -1) + l.length) % l.length]); });
+addEventListener('hashchange', () => location.hash.slice(1) !== name && pick(location.hash.slice(1))); pick(location.hash.slice(1) || 'castconcrete');
+</script>
+</body>
+</html>
