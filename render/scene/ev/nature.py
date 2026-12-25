@@ -38,8 +38,8 @@ SURF = {'lagoon':('coast_sand_01','coast_sand_rocks_02',8,'dry'), 'meadow':('lea
 STONES = {'dry':('namaqualand_boulder_02','namaqualand_boulder_04','namaqualand_boulder_06','boulder_01'), 'moss':('rock_moss_set_01','rock_moss_set_02','boulder_01')}
 old_scatter, old_rockset, old_grass, old_flower, old_tree_mats = scatter, rockset, grass, flower, tree_mats; snowy = [False]; swaps = {}
 def box_of(o): v = np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co', v); v = v.reshape(-1,3); return v.min(0), v.max(0)
-def like(old, new, by='h', cols=None, f=.6, lay=0.): # a real thing in the size of the drawn one, coloured a little like it
-    a, b = box_of(old); c, d = box_of(new); k = (b[2]-a[2])/max(1e-6,d[2]-c[2]) if by=='h' else max(b[:2]-a[:2])/max(1e-6,max(d[:2]-c[:2])); me = new.data.copy(); v = np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co', v); v = v.reshape(-1,3)*k; v[:,2] += a[2]-c[2]*k; me.vertices.foreach_set('co', v.ravel()); me.update()
+def like(old, new, by='h', cols=None, f=.6, lay=0., z=1.): # a real thing in the size of the drawn one, coloured a little like it
+    a, b = box_of(old); c, d = box_of(new); k = (b[2]-a[2])/max(1e-6,d[2]-c[2]) if by=='h' else max(b[:2]-a[:2])/max(1e-6,max(d[:2]-c[:2])); k *= z; me = new.data.copy(); v = np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co', v); v = v.reshape(-1,3)*k; v[:,2] += a[2]-c[2]*k; me.vertices.foreach_set('co', v.ravel()); me.update()
     if cols: 
         for i, m in enumerate(me.materials): me.materials[i] = dyed(m, cols, f)
     o = bpy.data.objects.new(new.name+'_as_'+old.name, me); o['lay'] = lay; return o
@@ -65,12 +65,12 @@ def scatter(proto, P, S, yaw=None, tilt=.06): # as before, and grass lies down i
 def tree_mats(snow): snowy[0] = bool(snow); return old_tree_mats(snow)
 def rockset(cols=('#3a3631','#6b645a','#98907f'), n=3, seed=0, moss=None, k=1.4):
     old = old_rockset(cols, n, seed, moss, k)
-    if which not in SURF: return old
-    L_ = [q for i in STONES[SURF[which][3]] for q in scan(i)]; return [like(old[i%len(old)], q, 'w', cols, .25 if moss or SURF[which][3]=='moss' else .72) for i, q in enumerate(L_)]
+    if which not in SURF or which == 'waterfall': return old # its rocks are placed by hand around the falls
+    L_ = [q for i in STONES[SURF[which][3]] for q in scan(i)]; return [like(old[i%len(old)], q, 'w', cols, .25 if moss or SURF[which][3]=='moss' else .95 if which in ('moon','ice_planet','glacier','volcano','lava_field','iceberg_bay','above_clouds','mars') else .72) for i, q in enumerate(L_)]
 def grass(cols, *a, **k):
     old = old_grass(cols, *a, **k)
     if which not in SURF: return old
-    q = scan('grass_medium_01'); swaps['grass'] = swaps.get('grass',-1)+1; return like(old, q[(swaps['grass']*4+1)%len(q)], 'h', cols, .62, .9)
+    q = scan('grass_medium_01'); swaps['grass'] = swaps.get('grass',-1)+1; return like(old, q[(swaps['grass']*4+1)%len(q)], 'h', cols, .62, .9, .8)
 def flower(name, kind, *a, **k):
     old = old_flower(name, kind, *a, **k)
     if which not in SURF or kind != 'fern': return old
@@ -78,9 +78,10 @@ def flower(name, kind, *a, **k):
 def mean_of(im): a = np.empty(im.size[0]*im.size[1]*im.channels,'f4'); im.pixels.foreach_get(a); a = a.reshape(-1,im.channels)[::37,:3]; return (np.where(a<.04045,a/12.92,((a+.055)/1.055)**2.4)).mean(0)
 def real_ground(m, flat, steep, size): # the place keeps its colours, the photos add the grain, the stones and the bumps
     g = G.__new__(G); g.m = m; g.N = m.node_tree.nodes; g.L = m.node_tree.links; g.b = bsdf(m); c_ = g.b.inputs['Base Color']; n_ = g.b.inputs['Normal']; c0 = c_.links[0].from_socket if c_.links else tuple(c_.default_value); n0 = n_.links[0].from_socket if n_.links else None
-    A, B_ = photo(g, flat, 2.4), photo(g, steep, size, True); unit = lambda q, n: g.vec('MULTIPLY', q, tuple(float(1/max(.02,v)) for v in mean_of(img(f'tex/{n}-Diffuse.jpg')))); k = g.rng(g.up(), .62, .80); far = g.n('CameraData').outputs['View Distance']
-    col = g.mix(k, unit(B_[0], steep), unit(A[0], flat)); near_ = g.math('ADD', g.math('MULTIPLY', k, g.rng(far, 25, 220, .85, .0)), g.math('MULTIPLY', g.math('SUBTRACT', 1, k), g.rng(far, 400, 5200, .85, .25))); out = g.vec('MULTIPLY', c0, col) if isinstance(c0, bpy.types.NodeSocket) else col; mx = g.mix(near_, c0, out); g.L.new(mx, c_)
-    h = g.mix(k, B_[2], A[2]); b = g.n('Bump'); g.L.new(near_, b.inputs['Strength']); g.L.new(h, b.inputs['Height']); g.put(b.inputs['Distance'], g.math('ADD', g.math('MULTIPLY', k, .04), g.math('MULTIPLY', g.math('SUBTRACT', 1, k), size*.02)))
+    A, B_ = photo(g, flat, 2.4), photo(g, steep, size, True); Bf = photo(g, steep, size*9.3, True); unit = lambda q, n: g.vec('MULTIPLY', q, tuple(float(1/max(.02,v)) for v in mean_of(img(f'tex/{n}-Diffuse.jpg')))); k = g.rng(g.up(), .62, .80); far = g.n('CameraData').outputs['View Distance']
+    wide = g.rng(far, size*5, size*40); col = g.mix(k, g.mix(wide, unit(B_[0], steep), unit(Bf[0], steep)), unit(A[0], flat)); # large pattern far away, so the photo does not repeat visibly
+    near_ = g.math('ADD', g.math('MULTIPLY', k, g.rng(far, 25, 220, .85, .0)), g.math('MULTIPLY', g.math('SUBTRACT', 1, k), g.rng(far, 400, 5200, .85, .45))); out = g.vec('MULTIPLY', c0, col) if isinstance(c0, bpy.types.NodeSocket) else col; mx = g.mix(near_, c0, out); g.L.new(mx, c_)
+    h = g.mix(k, g.mix(wide, B_[2], Bf[2]), A[2]); b = g.n('Bump'); g.L.new(near_, b.inputs['Strength']); g.L.new(h, b.inputs['Height']); g.put(b.inputs['Distance'], g.math('ADD', g.math('MULTIPLY', k, .04), g.math('MULTIPLY', g.math('SUBTRACT', 1, k), size*.02)))
     if n0: g.L.new(n0, b.inputs['Normal'])
     g.L.new(b.outputs[0], n_); say('real ground', m.name, flat, steep)
 def finish():
@@ -100,6 +101,10 @@ def ground_z(x, y): # height of the finished ground, straight from the mesh
         v = np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co', v); v = v.reshape(-1,3); v = v[np.hypot(v[:,0],v[:,1])<60]; t = KDTree(len(v)); [t.insert((float(p[0]),float(p[1]),0.),i) for i,p in enumerate(v)]; t.balance(); swaps['gz'] = (t,v)
     t, v = swaps['gz']; return np.array([v[t.find((float(a),float(b),0.))[1]][2] for a,b in zip(np.ravel(x),np.ravel(y))]).reshape(np.shape(x))
 
+def ridged(x, y, z=0., o=8): # mountain ridges with side ridges, 0..1, instead of single spikes
+    q = .22*fbm(x*1.3,y*1.3,z+5,3); x = x+q; y = y+.22*fbm(x*1.3+7,y*1.3,z+9,3); r = 0; p = 1; a = .55
+    for i in range(o): n = (1-np.clip(np.sqrt(pn(x*2.05**i+i*13.7,y*2.05**i-i*7.9,z)**2+.006),0,1))**1.6; r = r+a*n*(.35+.65*p); p = np.clip(n*1.15,0,1); a *= .43
+    return np.clip((r-.22)*1.15,0,1)
 def e_river():
     R_ = np.random.default_rng(5); cx = lambda y: 5.2*np.sin(y/17+.5)-5.2*math.sin(.5)+2.5*np.sin(y/41); hw = lambda y: 5.3+1.0*np.sin(y/9.+1)+.012*np.clip(y,0,200)
     RP = [(8.5,.26),(17,.42),(28,.5),(43,.6),(62,.7),(88,.8),(120,.9)]; bend = lambda x,y: y+.10*(x-cx(y))+.9*np.sin((x-cx(y))*.55+y*.05)
@@ -107,11 +112,11 @@ def e_river():
     rap = lambda x,y: sum(np.exp(-((bend(x,y)-a+.5)/(1.1+.012*a))**2) for a,h in RP)
     def H(x,y):
         u = x-cx(y); a = np.abs(u); w = hw(y); w0 = W_(x,y); r = np.hypot(x,y); o = np.clip(a-w,0,None); bed = w0-(.62+.22*fbm(x/2.3,y/2.3,1,3))*np.clip(1-(a/w)**2,0,1)
-        lo = np.where(u>0,.10,.24); bank = lo*np.minimum(o,4.5)+.42*np.clip(o-4.5,0,14)*np.where(u>0,.7,1.1); hill = 95*ss(14,230,a)*(.75+.55*fbm(x/110,y/110,3,5)); far = 760*ss(300,2600,r)*np.clip(1-np.abs(fbm(x/900+3,y/900,7,6))*1.7,0,1)**1.6*ss(-200,900,a*1.4+.15*y)
+        lo = np.where(u>0,.10,.24); bank = lo*np.minimum(o,4.5)+.42*np.clip(o-4.5,0,14)*np.where(u>0,.7,1.1); hill = 95*ss(14,230,a)*(.75+.55*fbm(x/110,y/110,3,5)); far = 1050*ss(260,2700,r)*ridged(x/1500+3.1,y/1500,7)*ss(-300,1100,a*1.4+.15*y)
         return bed*(a<w)+(w0+bank)*(a>=w)+hill+far+ss(-.5,1.5,a-w)*(.07*fbm(x/.9,y/.9,2,4)+.28*fbm(x/5,y/5,4,3)*ss(1,6,o))
     at = lambda x,y,z: {'rv':np.abs(x-cx(y))-hw(y),'dp':W_(x,y)-z}
     g = G('riverground'); p = g.pos(); rv = g.attr('rv',True); dp = g.attr('dp',True); n,_ = g.noise(p,.55,6,.6); n2,_ = g.noise(p,.12,5,.6); up = g.up(); A = lambda a,b: g.math('ADD',a,b); M = lambda a,b: g.math('MULTIPLY',a,b); S = lambda a,b: g.math('SUBTRACT',a,b)
-    bedl = over(g, g.rng(n,.40,.60), photo(g,'ganges_river_pebbles',1.5), photo(g,'river_small_rocks',2.4)); fl = over(g, g.rng(n2,.42,.56), photo(g,'forest_leaves_02',2.2), photo(g,'forrest_ground_01',2.)); fl = over(g, g.rng(n,.50,.66), fl, photo(g,'leafy_grass',2.)); rk = photo(g,'mossy_rock',3.,True)
+    bedl = over(g, g.rng(n,.40,.60), photo(g,'ganges_river_pebbles',1.5), photo(g,'river_small_rocks',2.4)); fl = over(g, g.rng(n2,.42,.56), photo(g,'forest_leaves_02',2.2), photo(g,'forrest_ground_01',2.)); fl = over(g, g.rng(n,.36,.56), fl, photo(g,'leafy_grass',2.)); vd = g.n('CameraData').outputs['View Distance']; fl = [g.mix(g.rng(vd,4,70,.35,.92), fl[0], g.mix(1,fl[0],'#5d6f45','MULTIPLY'))]+list(fl[1:]); rk = photo(g,'mossy_rock',3.,True)
     k = g.rng(A(rv,M(S(n,.5),4.5)),1.3,2.3); c,r,h = over(g,k,bedl,fl); st = g.rng(A(up,M(S(n,.5),.3)),.72,.60); c,r,h = over(g,M(st,g.rng(rv,2.,5.)),(c,r,h),rk)
     wet = g.rng(A(dp,M(S(n,.5),.10)),-.16,-.03); c = g.mix(wet,c,g.mix(1,c,'#8d8378','MULTIPLY')); r = g.mix(wet,r,.22); deep = g.rng(dp,.0,.95); c = g.mix(deep,c,g.mix(1,c,'#5f8c78','MULTIPLY')); c = g.mix(g.math('MULTIPLY',deep,.55),c,'#16302a')
     fan(H, g.done(c,r,h,.9,.035,dirt=None), .5, 5200, 1500, 1250, math.radians(52), at)
