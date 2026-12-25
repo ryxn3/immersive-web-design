@@ -71,6 +71,7 @@ Each of these is a default that appears when nobody made a decision. Any one can
 | Cinematic | Camera moves through one scene while the light changes | `fly-through.html` |
 | Playful | A pile of things to grab and throw | `physics-playground.html` |
 | Musical | The page moves with the sound | `music-visualiser.html` |
+| Technical | A blueprint over the real product, wiped away by the cursor | `blueprint-reveal.html` |
 | Photographic | Pictures that burn, shatter or dissolve into each other | `image-effects.html` |
 | Curious | The cursor uncovers something | Spotlight in `cursor-effects.html` |
 | Technical, surprising | A device whose screen really works | `html-in-3d.html` |

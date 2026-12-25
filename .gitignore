@@ -1,0 +1,6 @@
+render/scene/web/
+render/scene/ev/out/
+render/scene/ev/final/
+render/scene/ev/logs/
+render/test-*.png
+__pycache__/

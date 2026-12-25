@@ -18,7 +18,8 @@ Each belongs to an invented business and has one thing you can only do there: fl
 
 | | How many | What it is |
 |---|---|---|
-| [3D models](assets/models/library) | 76 | Detailed objects made in Blender, 40 of them animated, small enough for a website |
+| [3D models](assets/models/library) | 147 | 89 real scanned or hand-made objects by professional artists, 58 made for this skill, 31 of them animated. Small enough for a website |
+| [Photo textures](assets/textures.js) | 102 | Photographed wood, stone, brick, cloth, leather and metal, for pages and for 3D |
 | [Places with depth](assets/environments) | 56 | Canyon, fjord, jungle, coral reef, city at night. Near things move more than far things |
 | [Surfaces](assets/surfaces.js) | 157 | Paper, concrete, wood, stone, metal, fabric and skies, sharp at any size, pure code |
 | [Icons](assets/icons.js) | 471 | Every one moves in its own way. 41 change between two states, 19 are loading animations |
@@ -41,7 +42,7 @@ Most of them work with one line and no installation:
 ```
 
 ### 3D models
-![72 detailed 3D objects, from a typewriter to a space helmet](previews/models.webp)
+![Detailed 3D objects, from a typewriter to a space helmet](previews/models.webp)
 
 ### Surfaces, calculated and not photographed
 ![132 squares of paper, concrete, wood, stone, metal, cloth and sky](previews/surfaces.webp)
@@ -78,6 +79,7 @@ An observatory invites people to see Saturn. The text never changes, the idea do
 | **Fly-through world.** Scroll up a river valley from dawn to night.<br>![A river valley changing from morning to night](previews/fly-through.webp) | **Photoreal landscapes.** Places you can step into.<br>![Dunes, a mountain lake, a snowy cabin and a coast](previews/landscapes.webp) |
 | **Image effects.** Water, breaking glass, fire, wet paint.<br>![Landscapes changing through waves, glass and fire](previews/image-effects.webp) | **Particles.** 60,000 points that become shapes, words or a model.<br>![Particles changing from a galaxy to a word](previews/particle-hero.webp) |
 | **3D model viewer.** Any `.glb` file, with animations and clickable points.<br>![A yellow robot dancing](previews/model-viewer.webp) | **Scroll story.** A product that comes apart as you scroll.<br>![A camera lens separating into seven parts](previews/scroll-story.webp) |
+| **Blueprint reveal.** Twelve ways to wipe a drawing off the real thing.<br>![A bicycle blueprint washed, burned and shattered away by the cursor](previews/blueprint-reveal.webp) | **147 3D models.** Real scans and hand-made ones.<br>![Many 3D models on a shelf](previews/models.webp) |
 | **Physics playground.** Letters and toys to grab and throw.<br>![Wooden letter blocks being thrown](previews/physics-playground.webp) | **Endless gallery.** Cards that bend like cloth.<br>![Project cards bending while they are dragged](previews/drag-gallery.webp) |
 | **A real page inside 3D.** Type on a 3D laptop.<br>![A task being typed on the screen of a 3D laptop](previews/html-in-3d.webp) | **Music visualiser.** Moves with your song.<br>![Rings of bars moving with music](previews/music-visualiser.webp) |
 | **18 text effects.** Split-flap, glitch, liquid and more.<br>![Several headline animations](previews/text-effects.webp) | **Cursor effects.** Ink, spotlight, tilting cards.<br>![A cursor drawing ink](previews/cursor-effects.webp) |
@@ -163,16 +165,19 @@ All pages are in [assets/templates](assets/templates) and [assets/sites](assets/
 | Finding a design | [Example sites and how to find an idea](references/example-sites.md), [design process](references/design-process.md), [direction](references/design-direction.md), [techniques](references/design-techniques.md), [layout and type](references/layout-and-type.md), [font pairings](references/font-pairings.md), [palettes](references/color-palettes.md) |
 | Building pages | [Page recipes](references/page-recipes.md), [interface parts](references/ui-components.md), [interface rules](references/ux-principles.md), [writing](references/copywriting.md), [icons](references/icons.md) |
 | 3D | [Models](references/3d-models.md), [materials and light](references/materials-and-lighting.md), [places](references/environments.md), [landscapes](references/landscapes.md), [3D scans](references/gaussian-splats.md), [WebGPU](references/webgpu.md) |
-| Movement and look | [Particles and shaders](references/particles-and-shaders.md), [scrolling and motion](references/scroll-and-motion.md), [text animation](references/text-animations.md), [transitions](references/transitions.md), [surfaces](references/surfaces.md), [patterns](references/patterns.md), [sound](references/sound.md) |
+| Movement and look | [Particles and shaders](references/particles-and-shaders.md), [scrolling and motion](references/scroll-and-motion.md), [text animation](references/text-animations.md), [transitions](references/transitions.md), [surfaces](references/surfaces.md), [photo textures](references/textures.md), [patterns](references/patterns.md), [sound](references/sound.md) |
 | Getting it online | [Speed and accessibility](references/performance-accessibility.md), [search engines and sharing](references/seo-and-sharing.md), [publishing](references/publishing.md) |
 | Tools | [Libraries](references/libraries.md), [toolbox](references/toolbox.md) |
 
 ## Credits
 
 - The topics, the text effects, the UX rules and many of the links come from the resources page at [kenisbuilding.com](https://kenisbuilding.com/resources). The guides are written in new words and the code is original.
-- All models except the robot below, all places, textures and landscapes were made for this repo in [Blender](https://www.blender.org), without outside photos or models. They have the same licence as the code.
+- 89 of the 3D models are by artists from [Poly Haven](https://polyhaven.com) (public domain, CC0) and from the [Khronos glTF sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (CC0 or CC BY 4.0). Every maker is named in [the model credits](assets/models/library/CREDITS.md). If you use one marked CC BY, name its maker on your page.
+- The 102 photo textures are from [Poly Haven](https://polyhaven.com) (CC0), listed in [the texture credits](assets/textures/CREDITS.md).
+- The other 58 models, the places and the landscapes were made for this repo in [Blender](https://www.blender.org) and have the same licence as the code.
 - The robot is "RobotExpressive" by Tomás Laulhé (CC0), loaded from the three.js examples.
 - The sounds are calculated with a script in [scripts/make_sounds](scripts/make_sounds), not recorded. The businesses in the example websites are invented.
+- The Blender scenes behind the places are in [render](render): double-click `start.bat` on a computer with a strong graphics card to render them again.
 - Built with [three.js](https://threejs.org), [GSAP](https://gsap.com), [Lenis](https://lenis.darkroom.engineering), [Rapier](https://rapier.rs) and [three-html-render](https://github.com/repalash/three-html-render).
 
 ## Licence

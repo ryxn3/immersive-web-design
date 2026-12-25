@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint reveal</title>
+<meta name="description" content="A blueprint that washes away like wet ink under the cursor and shows the real thing behind it.">
+<!--
+  TEMPLATE: a technical drawing over the real thing. The cursor makes it go away in one of twelve ways (effect: liquid, burn, tiles, shatter, watercolour, dust, or simple: fade, circle, ripple, pixels, stripes, dots) and it comes back after a moment.
+  Everything is in ../blueprint-reveal.js. The lines, the shadow on the wall and the measurements are made from the 3D model, so any GLB works: add it to THINGS.
+  Without 3D, one line does the same for a picture: <figure data-blueprint><img src="house.webp" alt="…"></figure>
+  Needs a server (node scripts/serve.mjs) because it loads JS modules.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0 } html,body { height:100% } body { display:grid; grid-template:minmax(0,1fr) auto / minmax(0,1fr); height:100svh; background:#153c7d; color:#e4efff; font:400 .95rem/1.4 "B612",system-ui,sans-serif }
+  #sheet { position:relative; min-height:0; cursor:crosshair } #sheet img { width:100%; height:100%; object-fit:contain }
+  h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  nav { display:flex; flex-wrap:wrap; align-items:center; gap:.2rem 1.1rem; padding:.55rem clamp(1rem,2.5vw,2rem); background:#0f2c5e } nav > div { display:flex; gap:.1rem; overflow-x:auto; scrollbar-width:none } #all { margin-left:auto } #effects { width:100% }
+  button { font:inherit; color:inherit; background:none; border:0; min-height:44px; padding:0 .6rem; cursor:pointer; white-space:nowrap; border-radius:3px } button:hover { background:#1b4c9c } [aria-pressed=true] { background:#e4efff; color:#0f2c5e; font-weight:700 } [aria-pressed=true]:hover { background:#fff } :focus-visible { outline:2px solid #fff; outline-offset:-3px }
+  @media (max-width:700px) { nav { gap:.1rem } nav > div { width:100% } #all { margin-left:0 } button { padding:0 .6rem } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }
+</script>
+<script src="../blueprint-reveal.js"></script>
+</head>
+<body>
+<main id="sheet"><h1>Blueprint reveal</h1></main>
+<nav aria-label="Drawing"><div id="things" role="group" aria-label="Object"></div><div id="views" role="group" aria-label="View"></div><button id="all" aria-pressed="false">Show the real thing</button><div id="effects" role="group" aria-label="How the drawing goes away"></div></nav>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { studio } from '../materials.js';
+
+// height = real height in millimetres, angle = which way it faces, behind = the wall you see when the ink is gone
+const THINGS = {
+  Bicycle: { file: 'bicycle', height: 1010, angle: 0, behind: 'damaged_plaster', scale: '1:10' },
+  Locomotive: { file: 'locomotive', height: 4100, angle: 0, behind: 'red_brick', scale: '1:50' },
+  Camera: { file: 'camera', height: 96, angle: 0, behind: 'walnut_veneer', scale: '1:1' },
+  Ship: { file: 'sailing_ship', height: 52000, angle: 0, behind: 'blue_painted_planks', scale: '1:300' },
+};
+const VIEWS = { Side: [0, .04], 'Three-quarter': [.62, .22], Front: [Math.PI / 2, .04] };
+const $ = s => document.querySelector(s), loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = {}, at = p => new URL(p, import.meta.url).href;
+const get = f => cache[f] ??= loader.loadAsync(at(`../models/library/${f}.glb`)).then(g => { g.scene.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); return g.scene; });
+const setup = (name, view) => { const t = THINGS[name]; return { height: t.height, angle: t.angle + VIEWS[view][0], tilt: VIEWS[view][1], behind: at(`../textures/${t.behind}.webp`), title: name, scale: t.scale, by: 'Move over the drawing' }; };
+let name = 'Bicycle', view = 'Side', effect = 'liquid', bp;
+const nice = s => s[0].toUpperCase() + s.slice(1), press = () => { for (const [id, v] of [['things', name], ['views', view], ['effects', nice(effect)]]) for (const b of $('#' + id).children) b.setAttribute('aria-pressed', b.textContent === v); };
+const buttons = (id, list, f) => list.forEach(t => $('#' + id).append(Object.assign(document.createElement('button'), { textContent: t, onclick: () => f(t) })));
+buttons('things', Object.keys(THINGS), async n => { name = n; press(); const o = await get(THINGS[n].file); if (name === n) bp?.swap(o, setup(n, view)); });
+buttons('views', Object.keys(VIEWS), v => { view = v; press(); bp?.turn(THINGS[name].angle + VIEWS[v][0], { up: VIEWS[v][1] }); });
+buttons('effects', BlueprintReveal.effects.map(nice), e => { effect = e.toLowerCase(); press(); bp?.set({ effect }); });
+$('#all').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); bp?.show(on); };
+press();
+bp = BlueprintReveal.model(THREE, $('#sheet'), await get(THINGS[name].file), { ...setup(name, view), light: (r, s) => studio(r, s, 'softbox', { background: false }) });
+if (!bp.canvas) $('#sheet').append(Object.assign(new Image(), { src: at(`../models/library/thumbs/${THINGS[name].file}.webp`), alt: name }));
+window.bp = bp;
+</script>
+</body>
+</html>

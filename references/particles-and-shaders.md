@@ -126,3 +126,18 @@ For ripples, replace the noise with distance from the click and offset the UVs b
 - Points look tiny on phones: multiply size by the pixel ratio.
 - Slow only when zoomed in: overlapping transparent points. Cut the size before cutting the count.
 - Dull colours: add `#include <colorspace_fragment>` at the end of the fragment shader.
+
+## Blueprint reveal
+
+`assets/blueprint-reveal.js` lays a technical drawing over the real thing. The cursor makes the drawing go away and after a moment it comes back. The drawing is made from the picture or model by itself, so both always match.
+
+```html
+<figure data-blueprint data-effect="liquid" style="aspect-ratio: 3/2"><img src="house.webp" alt="The finished house"></figure>
+<script src="blueprint-reveal.js"></script>
+```
+
+- Effects with a lot of character: `liquid` (a real fluid simulation), `burn`, `tiles`, `shatter`, `watercolour`, `dust`. Simple ones: `fade`, `circle`, `ripple`, `pixels`, `stripes`, `dots`. Pick one per site and let the subject decide: burn for a forge or a kitchen, tiles for architecture, circle or fade when the page is already busy.
+- Cut-out pictures and 3D models look best. Choose what stands behind them with `data-behind` (a colour or one of the photo textures).
+- `BlueprintReveal.model(THREE, element, object, { light, height })` uses a GLB and writes real measurements on the sheet. `bp.turn(angle)` turns the drawing and the model together.
+- Always offer a button that calls `bp.show(true)`: a cursor effect alone hides the real thing from people who use a keyboard.
+- People who asked for less motion get a soft reveal without swirling. When nothing moves, nothing is drawn, so it does not heat up a laptop.

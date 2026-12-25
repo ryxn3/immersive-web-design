@@ -102,6 +102,9 @@
   :root[data-look=surfaces] { --paper:#d3d7d5; --ink:#1b1d1c; --accent:#a8230f; --soft:#525554 }
   :root[data-look=surfaces][data-dark] { --paper:#232625; --ink:#e6e8e5; --accent:#ff8f76; --soft:#a4a6a4 }
   :root[data-look=surfaces] { --show:"Archivo" }
+  :root[data-look=textures] { --paper:#c9a77c; --ink:#20150b; --accent:#7a1f0a; --soft:#553f26 }
+  :root[data-look=textures][data-dark] { --paper:#20150b; --ink:#ecd9bd; --accent:#f0924e; --soft:#ab9472 }
+  :root[data-look=textures] { --show:"Archivo Black" }
   :root[data-look=patterns] { --paper:#ffbdd6; --ink:#1b1a8f; --accent:#b80f2c; --soft:#5644a1 }
   :root[data-look=patterns][data-dark] { --paper:#1b1a8f; --ink:#ffbdd6; --accent:#ffe14d; --soft:#bf8fc2 }
   :root[data-look=patterns] { --show:"Dela Gothic One" }
@@ -148,6 +151,7 @@
 
   [data-in=places] :is(.top h1, h2) { font-weight:700 !important; letter-spacing:-.01em } [data-in=places] .it { position:relative; aspect-ratio:8/5; border-radius:4px; overflow:hidden } [data-in=places] .pic { height:100%; aspect-ratio:auto; border-radius:0 } body:not(.on) [data-in=places] .it > span:last-child { position:absolute; left:.5rem; bottom:.5rem; max-width:calc(100% - 1rem); padding:.15rem .55rem .2rem; border-radius:3px; background:var(--paper); color:var(--ink); font:700 1.125rem/1.2 var(--show), sans-serif }
   [data-in=surfaces] :is(.top h1, h2) { font-weight:800 !important; font-stretch:125%; letter-spacing:-.045em } [data-in=surfaces] .top h1 { font-size:clamp(2.2rem,6.4vw,6rem) } [data-in=surfaces] .it { position:relative; border-radius:0 } [data-in=surfaces] .pic { aspect-ratio:1; border-radius:0 } body:not(.on) [data-in=surfaces] .grid { gap:0 } body:not(.on) [data-in=surfaces] .it > span:last-child { position:absolute; left:0; bottom:0; max-width:92%; padding:.3rem .6rem; background:var(--paper); color:var(--ink) }
+  [data-in=textures] .pic { aspect-ratio:1; border-radius:0 } [data-in=textures] .it { border-radius:0 } [data-in=textures] .top h1 { font-size:clamp(2.4rem,7.4vw,7rem); letter-spacing:-.03em } body:not(.on) [data-in=textures] .grid { gap:0 0 }
   [data-in=patterns] .pic { aspect-ratio:1; border-radius:50% } body:not(.on) [data-in=patterns] .it > span:last-child { text-align:center; padding-top:.6rem; white-space:normal } [data-in=patterns] .top h1 { font-size:clamp(2.4rem,7vw,6.5rem) }
   [data-in=moving] .pic { aspect-ratio:1/2; border-radius:99rem } [data-in=moving] .pic canvas { border-radius:99rem } [data-in=moving] .it { border-radius:99rem } body:not(.on) [data-in=moving] .it > span:last-child { text-align:center; padding-top:.7rem } [data-in=moving] .top h1 { font-size:clamp(1.9rem,5.4vw,5rem); line-height:1 }
   [data-in=pictures] .top h1 { font-size:clamp(4.5rem,13vw,12rem); line-height:.82; text-transform:lowercase } [data-in=pictures] h2 { font-size:clamp(2rem,3.4vw,3rem) } body:not(.on) [data-in=pictures] .grid { gap:1.75rem 0 } [data-in=pictures] .it { border-radius:0 } [data-in=pictures] .pic { box-sizing:content-box; border-radius:0; position:relative; background-clip:content-box; background-origin:content-box; padding:0 .3rem; border-block:1.5rem solid #000 } body:not(.on) [data-in=pictures] .it { position:relative; background:#000 } body:not(.on) [data-in=pictures] .it::before, body:not(.on) [data-in=pictures] .it::after { content:""; position:absolute; inset:.45rem 0 auto; height:.6rem; z-index:1; background:repeating-linear-gradient(90deg, transparent 0 .45rem, #f4f2ea .45rem 1.1rem, transparent 1.1rem 1.55rem) } body:not(.on) [data-in=pictures] .it::after { inset:auto 0 2.45rem } body:not(.on) [data-in=pictures] .it > span:last-child { height:2rem; background:var(--paper); color:var(--ink); padding:.35rem .3rem 0 }
@@ -169,7 +173,7 @@
 
   @media (min-width:47.01rem) {
     body:not(.on) [data-in=places] .grid { grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr)); gap:.6rem; grid-auto-flow:dense } body:not(.on) [data-in=places] .it:first-child { grid-area:span 2/span 2; aspect-ratio:auto } body:not(.on) [data-in=places] .it:first-child > span:last-child { font-size:1.75rem }
-    body:not(.on) [data-in=surfaces] .grid { grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr)) } body:not(.on) [data-in=patterns] .grid { grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr)); gap:1.75rem 1.25rem } body:not(.on) [data-in=moving] .grid { grid-template-columns:repeat(auto-fill,minmax(8.25rem,1fr)); gap:2rem 1.1rem }
+    body:not(.on) [data-in=surfaces] .grid { grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr)) } body:not(.on) [data-in=textures] .grid { grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)) } body:not(.on) [data-in=patterns] .grid { grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr)); gap:1.75rem 1.25rem } body:not(.on) [data-in=moving] .grid { grid-template-columns:repeat(auto-fill,minmax(8.25rem,1fr)); gap:2rem 1.1rem }
     body:not(.on) [data-in=pictures] .grid { grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)) } body:not(.on) [data-in=particles] .grid { grid-template-columns:repeat(auto-fill,minmax(16rem,1fr)); gap:1rem } body:not(.on) [data-in=materials] .grid { grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr)); gap:1.75rem 1.25rem }
     body:not(.on) [data-in=palettes] .grid { grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr)); gap:1.25rem } body:not(.on) [data-in=sounds] .grid { grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:0 2.5rem } body:not(.on) [data-in=sites] .grid { grid-template-columns:1fr 1fr; gap:2.5rem 1.75rem } body:not(.on) [data-in=pages] .grid { grid-template-columns:repeat(auto-fill,minmax(18rem,1fr)); gap:2rem 1.25rem }
   }
@@ -200,7 +204,7 @@
 </section>
 
 <div id="say" role="status" hidden></div>
-<script src="../backgrounds.js"></script><script src="../particles.js"></script><script src="../patterns.js"></script><script src="../surfaces.js"></script><script src="../transitions.js"></script><script src="../text-effects.js"></script><script src="../icons.js"></script><script src="../palettes.js"></script><script src="../sounds.js"></script>
+<script src="../backgrounds.js"></script><script src="../particles.js"></script><script src="../patterns.js"></script><script src="../surfaces.js"></script><script src="../textures.js"></script><script src="../transitions.js"></script><script src="../text-effects.js"></script><script src="../icons.js"></script><script src="../palettes.js"></script><script src="../sounds.js"></script>
 <script type="module">
 import { place, PLACES } from '../environments.js';
 const $ = s => document.querySelector(s), A = new URL('../', location.href).href, CDN = 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/';
@@ -208,7 +212,7 @@ const get = f => fetch(A + f).then(r => r.ok ? r.json() : Promise.reject(Error(f
 const [models, sounds, fonts, sheets] = await Promise.all(['models/library/index.json', 'sounds/index.json', 'font-pairings.json', 'thumbs/index.json'].map(get)).then(r => r.map((x, i) => x ?? (i === 3 ? {} : [])));
 const nice = s => (s = s.replace(/[-_]/g, ' '))[0].toUpperCase() + s.slice(1), pickOne = a => a[Math.floor(Math.random() * a.length)], el = (t, o = {}) => Object.assign(document.createElement(t), o), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SITES = ['bicycle', 'detective-novel', 'mountain-railway', 'record-shop', 'repair-shop', 'tile-workshop'];
-const PAGES = ['components', 'sections', 'design-techniques', 'ten-directions', 'poster-heroes', 'image-effects', 'cursor-effects', 'drag-gallery', 'scroll-story', 'fly-through', 'landscapes', 'html-in-3d', 'particle-hero', 'physics-playground', 'music-visualiser', 'webgpu-particles', 'model-viewer', 'material-studio'];
+const PAGES = ['components', 'sections', 'design-techniques', 'ten-directions', 'poster-heroes', 'image-effects', 'blueprint-reveal', 'cursor-effects', 'drag-gallery', 'scroll-story', 'fly-through', 'landscapes', 'html-in-3d', 'particle-hero', 'physics-playground', 'music-visualiser', 'webgpu-particles', 'model-viewer', 'material-studio'];
 const MAT = await fetch(A + 'materials.js').then(r => r.text()).then(t => [...t.matchAll(/(?:^  |, )(\w+): \['([^']+)', '([^']+)'/gm)].map(m => ({ id: m[1], title: m[2], group: m[3] })).filter(m => !/^(find|paint|bump)$/.test(m.id))).catch(() => []);
 
 // ---------- everything there is
@@ -217,6 +221,7 @@ const from = (info, f = x => x) => Object.entries(info).map(([id, i]) => f({ id,
 const PARTS = {
   places: { title: 'Places', layer: 'ground', all: from(PLACES), pic: i => img(`environments/${i.id}-thumb.webp`) },
   surfaces: { title: 'Surfaces', layer: 'ground', all: from(Surfaces.info), pic: i => img(`surfaces/${i.id}.webp`) },
+  textures: { title: 'Photo textures', layer: 'ground', all: from(Textures.info), pic: i => img(`textures/thumbs/${i.id}.webp`) },
   patterns: { title: 'Patterns', layer: 'ground', all: from(Patterns.info), pic: i => { const d = el('span', { className: 'pic' }); d.style.background = Patterns.css(i.id, { size: Patterns.info[i.id].size * .6 }); return d; } },
   moving: { title: 'Moving colour', layer: 'ground', all: Backgrounds.names.map(id => ({ id, title: nice(id), group: '' })), pic: i => sheet('moving', i.id) },
   pictures: { title: 'Transitions', layer: 'ground', all: from(Transitions.info), pic: i => sheet('pictures', i.id) },
@@ -258,6 +263,7 @@ const DRAW = {
     try {
       if (kind === 'places') api = await place(d, id, { apart: 1 });
       else if (kind === 'surfaces') Surfaces.put(d, id, { tint: p ? p[0] : undefined, scale: opt('scale', 1), calm: opt('calm', .15), light: opt('follow', false) ? 'follow' : undefined, cast: opt('cast', '') || undefined });
+      else if (kind === 'textures') Textures.put(d, id, { tint: p ? p[0] : undefined, size: 900 * opt('tsize', 1), calm: opt('tcalm', 0) });
       else if (kind === 'patterns') { if (opt('drift', false)) d.dataset.move = '24 12'; Patterns.put(d, id, { colors: p ? [p[0], p[2] ?? p[1], p[3] ?? p[1], p[4] ?? p[2] ?? p[1]] : undefined, size: Patterns.info[id].size * opt('size', 1), angle: opt('angle', 0) }); }
       else if (kind === 'moving') api = Backgrounds.play(d, id, { colors: p ? four(p) : undefined, speed: opt('bspeed', 1), scale: opt('bscale', 1) });
       else if (kind === 'pictures') { const pool = Object.keys(PLACES).filter((_, i) => i % 7 === 2).slice(0, 6); d.dataset.time = opt('time', 1.2); d.innerHTML = pool.map(n => `<img src="${A}environments/${n}-small.webp" alt="${PLACES[n].title}" style="width:100%;height:100%;object-fit:cover">`).join(''); api = Transitions.put(d, id); if (!reduced) setTimeout(() => mine === turn && api?.next?.(), 700); }
@@ -281,9 +287,9 @@ const DRAW = {
     if (f) { link(f.head, f.headWeight); link(f.text, f.textWeight); w.style.setProperty('--head', `"${f.head}"`); w.style.setProperty('--hw', f.headWeight); w.style.setProperty('--tr', f.tracking + 'em'); w.style.setProperty('--body', `"${f.text}"`); }
     fresh.textContent = S.head; h.replaceWith(fresh); $('.words p').textContent = S.line; w.hidden = !S.head && !S.line && !S.icon; if (!$('#stage').clientWidth) return;
     const longest = Math.max(4, ...S.head.split(' ').map(x => x.length)); w.style.setProperty('--fs', `min(${Math.min(9, (S.model ? 78 : 125) / longest, 150 / Math.sqrt(S.head.length * 12))}cqw, 19cqh)`); w.style.setProperty('--big', opt('big', 1));
-    const main = k === 'surfaces' ? (p?.[0] ?? Surfaces.info[S.ground[1]].colors[0]) : k === 'patterns' ? (p?.[0] ?? Patterns.info[S.ground[1]].colors[0]) : k === 'moving' ? (p ? four(p)[1] : Backgrounds.colors[S.ground[1]]?.[1] ?? '#223344') : k ? '#22282e' : p?.[0] ?? S.plain ?? '#e9ebed';
+    const main = k === 'surfaces' ? (p?.[0] ?? Surfaces.info[S.ground[1]].colors[0]) : k === 'textures' ? (p?.[0] ?? Textures.info[S.ground[1]].tone) : k === 'patterns' ? (p?.[0] ?? Patterns.info[S.ground[1]].colors[0]) : k === 'moving' ? (p ? four(p)[1] : Backgrounds.colors[S.ground[1]]?.[1] ?? '#223344') : k ? '#22282e' : p?.[0] ?? S.plain ?? '#e9ebed';
     const auto = p && ['patterns', undefined].includes(k) ? p[1] : lum(main) > .2 ? '#17181a' : '#ffffff', flip = opt('flip', false), c = flip ? (lum(auto) > .4 ? '#17181a' : '#ffffff') : auto;
-    w.style.setProperty('--c', c); w.style.setProperty('--card', flip ? (lum(c) > .4 ? '#17181a' : '#ffffff') : main); w.classList.toggle('card', k === 'patterns'); w.classList.toggle('shade', lum(c) > .4 && ['places', 'pictures', 'moving', 'surfaces'].includes(k)); w.classList.toggle('half', !!S.model);
+    w.style.setProperty('--c', c); w.style.setProperty('--card', flip ? (lum(c) > .4 ? '#17181a' : '#ffffff') : main); w.classList.toggle('card', k === 'patterns'); w.classList.toggle('shade', lum(c) > .4 && ['places', 'pictures', 'moving', 'surfaces', 'textures'].includes(k)); w.classList.toggle('half', !!S.model);
     if (S.text && S.head) { if (S.text === 'strike-replace') fresh.dataset.to = 'Better'; if (S.text === 'rotating-word') fresh.dataset.words = 'faster|stranger|kinder'; document.fonts.load(`${f?.headWeight ?? 700} 40px "${f?.head}"`).catch(() => {}).finally(() => { if (fresh.isConnected) try { TextFX.play(fresh, S.text); fit(); } catch (e) { console.error(e); } }); }
     icon(); fit(); setTimeout(fit, 400);
   },
@@ -314,6 +320,7 @@ function settings() {
   if (open === 'ground') out.push(...({
     places: () => [el('span', { textContent: 'Move over the picture to look around.' })],
     surfaces: () => [slide('Size', 'scale', .4, 3, 1, ['ground']), slide('Quieter', 'calm', 0, .9, .15, ['ground']), choose('Shadow', 'cast', [['', 'None'], ['window', 'Window'], ['leaves', 'Leaves'], ['blinds', 'Blinds'], ['palm', 'Palm']], ['ground']), tick('Light follows the mouse', 'follow', ['ground'])],
+    textures: () => [slide('Size', 'tsize', .4, 2, 1, ['ground']), slide('Quieter', 'tcalm', 0, .9, 0, ['ground'])],
     patterns: () => [slide('Size', 'size', .4, 3, 1, ['ground']), slide('Turn', 'angle', 0, 90, 0, ['ground'], 5), tick('Drift', 'drift', ['ground'])],
     moving: () => [slide('Speed', 'bspeed', 0, 3, 1, ['ground']), slide('Size', 'bscale', .4, 3, 1, ['ground'])],
     pictures: () => [press('Next picture', () => live.ground?.api?.next?.()), slide('Seconds', 'time', .4, 3, 1.2, ['ground'], .1), el('span', { textContent: 'Or click on the picture.' })],
@@ -339,6 +346,7 @@ async function draw(which = ['ground', 'fx', 'model', 'words'], quiet = false) {
 const LOOKS = {
   places: { dark: true, name: 'places', font: 'Barlow+Condensed:wght@700', say: 'Stand in one and look around. The arrow keys walk you to the next.' },
   surfaces: { dark: false, name: 'surfaces', font: 'Archivo:wdth,wght@125,800', say: 'Paper, stone, wood and cloth. All of it is code, so it stays sharp at any size.' },
+  textures: { dark: true, name: 'photo textures', font: 'Archivo+Black', say: 'Real wood, stone and cloth, photographed. For pages and for 3D.' },
   patterns: { dark: false, name: 'patterns', font: 'Dela+Gothic+One', say: 'They repeat without a seam. Click one to change its size and angle.' },
   moving: { dark: true, name: 'moving colours', font: 'Krona+One', say: 'Slow colour for behind your words. Rest the mouse on one to wake it.' },
   pictures: { dark: true, name: 'transitions', font: 'League+Gothic', say: 'Ways to get from one picture to the next.' },
@@ -430,7 +438,7 @@ $('#stage').addEventListener('click', e => { if (!S.fx || !Particles.info[S.fx[1
 // ---------- the four buttons
 const HEADS = [['Open until the last guest', 'The kitchen closes when you do.'], ['Slow boats, fast rivers', 'Eleven days, one paddle, no signal.'], ['Bring your own chair', 'An outdoor cinema in the old gravel pit.'], ['We fix what others bin', 'Radios, toasters, the odd accordion.'], ['Night swim', 'Every Thursday from the first of June.'], ['Bread with a birthday', 'Our starter turned forty this spring.']];
 $('#mix').onclick = () => {
-  if (!$('#page').hidden) closePage(); const g = pickOne(['places', 'places', 'surfaces', 'surfaces', 'patterns', 'moving']), r = Math.random; S.o = {}; S.ground = [g, pickOne(PARTS[g].all).id]; S.fx = r() < .55 ? ['particles', pickOne(PARTS.particles.all).id] : null; S.model = r() < .5 && models.length ? ['models', pickOne(PARTS.models.all).id] : null;
+  if (!$('#page').hidden) closePage(); const g = pickOne(['places', 'places', 'surfaces', 'textures', 'textures', 'patterns', 'moving']), r = Math.random; S.o = {}; S.ground = [g, pickOne(PARTS[g].all).id]; S.fx = r() < .55 ? ['particles', pickOne(PARTS.particles.all).id] : null; S.model = r() < .5 && models.length ? ['models', pickOne(PARTS.models.all).id] : null;
   S.palette = g === 'patterns' || g === 'moving' || (g === 'surfaces' && r() < .3) ? pickOne(PALETTES).name : null; S.text = pickOne(['mask-rise', 'word-stagger', 'typewriter', 'scramble', 'variable-weight', 'split-flap', 'marker', 'extrude'].filter(n => TextFX.names.includes(n))); S.font = pickOne(fonts)?.name ?? null; S.icon = null; if (g === 'surfaces' && r() < .5) S.o.cast = pickOne(['window', 'leaves', 'blinds', 'palm']); if (!own) [S.head, S.line] = pickOne(HEADS); open = 'ground'; draw();
 };
 $('#clear').onclick = () => { if (!$('#page').hidden) closePage(); S = { ...structuredClone(FIRST), fx: null, text: null, ground: null }; own = false; open = null; live.loop?.stop(); live.loop = null; draw(); };
@@ -440,6 +448,7 @@ $('#copy').onclick = async () => say(await clip(code()) ? 'The code is in your c
 function code() {
   const [k, id] = S.ground ?? [], p = pal(), f = fonts.find(x => x.name === S.font), js = new Set(), a = [], esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), w = $('.words').style; let module = '';
   if (k === 'surfaces') { js.add('surfaces'); a.push(`data-surface="${id}"`); if (p) a.push(`data-tint="${p[0]}"`); if (S.o.scale) a.push(`data-scale="${S.o.scale}"`); a.push(`data-calm="${opt('calm', .15)}"`); if (S.o.cast) a.push(`data-cast="${S.o.cast}"`); if (S.o.follow) a.push('data-light="follow"'); }
+  if (k === 'textures') { js.add('textures'); a.push(`data-texture="${id}"`); if (p) a.push(`data-tint="${p[0]}"`); if (S.o.tsize) a.push(`data-size="${Math.round(900 * S.o.tsize)}"`); if (S.o.tcalm) a.push(`data-calm="${S.o.tcalm}"`); }
   if (k === 'patterns') { js.add('patterns'); a.push(`data-pattern="${id}"`); if (p) a.push(`data-colors="${[p[0], p[2] ?? p[1], p[3] ?? p[1], p[4] ?? p[1]]}"`); if (S.o.size) a.push(`data-size="${Math.round(Patterns.info[id].size * S.o.size)}"`); if (S.o.angle) a.push(`data-angle="${S.o.angle}"`); if (S.o.drift) a.push('data-move="24 12"'); }
   if (k === 'moving') { js.add('backgrounds'); a.push(`data-bg="${id}"`); if (p) a.push(`data-colors="${four(p)}"`); if (S.o.bspeed != null) a.push(`data-speed="${S.o.bspeed}"`); if (S.o.bscale) a.push(`data-scale="${S.o.bscale}"`); }
   if (k === 'places') { a.push(`data-place="${id}"`); module += `<script type="module" src="${CDN}environments.js"><\/script>\n`; }

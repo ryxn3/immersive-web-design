@@ -1,6 +1,6 @@
 ---
 name: immersive-web-design
-description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 76 3D models, 56 places with depth, 50 materials, 49 particle effects, 157 photo-like surfaces, 75 patterns, 471 moving icons, 41 picture transitions, 548 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also use it to fix 3D or animation that is broken, black, slow or janky.
+description: Design and build striking websites, from normal business pages to 3D models (GLB), three.js and React Three Fiber scenes, particles, shaders, scroll stories, galleries, physics, animated text, sound, SEO and publishing. Brings its own library: 147 3D models, 56 places with depth, 50 materials, 49 particle effects, 157 photo-like surfaces, 102 photographed textures, 75 patterns, 471 moving icons, 41 picture transitions, 548 sounds, 80 palettes, 50 font pairings, 50 components, 26 page sections and a design checker. Use this whenever someone wants to make, redesign, review or polish a website, landing page, portfolio, shop, product page, hero, form or menu, or mentions 3D on the web, three.js, WebGL, particles, a model viewer, scroll animation, parallax, GSAP, text effects, fonts, colour palettes, sound effects, "make it look cool", "Awwwards style", or says a site looks boring, generic or AI-made, even if they don't name a library. Also fixes 3D or animation that is broken, black or slow.
 ---
 
 # Immersive web design
@@ -24,12 +24,13 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | A strong first screen: one object in front of its own name | 10 poster openings with 3D models | `assets/templates/poster-heroes.html` |
 | Several looks to choose from | The same words in 10 directions | `assets/templates/ten-directions.html` |
 | Forms, menus, windows, tables, calendars, messages | 50 parts, no library | `assets/templates/components.html` |
-| A ready 3D object | 76 GLB models, 40 animations | `assets/models/library/`, seen in `assets/templates/model-library.html` |
+| A ready 3D object | 147 GLB models, most of them realistic scans; makers to credit are in `CREDITS.md` there | `assets/models/library/`, seen in `assets/templates/model-library.html` |
 | One 3D model breaking into pieces that build the next one | `assets/fall-apart.js` | `references/materials-and-lighting.md`, arrow keys in `assets/templates/playground.html` |
 | Realistic surfaces, studio light, X-ray, exploded view | `assets/materials.js` | `assets/templates/material-studio.html` |
 | Particles without writing a shader | `assets/particles.js`, `data-particles="snow"` | `assets/templates/particle-effects.html` |
 | A moving background | `assets/backgrounds.js`, `data-bg="aurora"` | `assets/templates/backgrounds.html` |
 | Paper, concrete, wood, stone, fabric or a sky that looks like a 4K photo, without image files | `assets/surfaces.js`, `data-surface="oak"` | `assets/templates/surfaces.html`, `references/surfaces.md` |
+| Real photographed wood, brick, denim, moss or metal, for a page or a 3D object | `assets/textures.js`, `data-texture="red_brick"` | `references/textures.md`, Photo textures in `assets/templates/playground.html` |
 | Colours that match | 80 checked palettes | `assets/palettes.json`, `assets/templates/color-palettes.html` |
 | Typefaces that match | 50 pairings, each with a palette and sizes | `assets/font-pairings.json`, `assets/templates/font-pairings.html` |
 | A repeating pattern: tiles, cloth, stripes, little pictures | `assets/patterns.js`, `data-pattern="azulejo"` | `assets/templates/patterns.html`, `references/patterns.md` |
@@ -49,6 +50,7 @@ Build sites that look designed for one particular subject, with 3D and motion th
 | 3D in React or Next.js | React Three Fiber + drei | `assets/react/ModelStage.jsx`, `ParticleField.jsx` |
 | Things that fall, stack and can be thrown | three.js + Rapier physics | `assets/templates/physics-playground.html` |
 | Visuals that follow a song or the microphone | Web Audio analyser + instanced bars | `assets/templates/music-visualiser.html` |
+| A blueprint that goes away under the cursor and shows the real thing | `assets/blueprint-reveal.js`, 12 effects, from a picture or a 3D model | `assets/templates/blueprint-reveal.html` |
 | Photos that change like water, breaking glass, fire, paint, dust, a page, a dive or ink | Shaders, simulated waves, real shards | `assets/templates/image-effects.html` |
 | One of 56 places with depth: fjord, jungle, reef, Mars, city, studio | `assets/environments.js`, `data-place="fjord"` | `assets/templates/environments.html`, `references/environments.md` |
 | A photoreal place as a hero: dunes, forest, winter, coast | Blender picture + depth map in a shader | `assets/templates/landscapes.html` |
@@ -74,6 +76,7 @@ Read only what the task needs.
 - `references/design-techniques.md`: 36 CSS techniques, what lasts from the 2026 trends, and a browser support table.
 - `references/color-palettes.md`: choosing and using the 80 palettes, and why colours match.
 - `references/font-pairings.md`: the 50 pairings by subject, how to pair and how to load fonts quickly.
+- `references/textures.md`: the 102 photographed textures, on pages and in three.js, and when to use them instead of surfaces.
 - `references/patterns.md`: the 75 patterns, colours, size, where they belong.
 - `references/example-sites.md`: the example websites and a way to find an idea that only fits this one business. Read it before starting a whole site.
 - `references/icons.md`: the 471 icons, two-state buttons, loading animations, two-tone look, when an icon helps.

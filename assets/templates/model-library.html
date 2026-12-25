@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>76 models on a shelf</title>
-<meta name="description" content="76 detailed 3D models, turn them, play their animations and copy the code.">
+<title>147 models on a shelf</title>
+<meta name="description" content="147 detailed 3D models, turn them, play their animations and copy the code.">
 <!--
-  TEMPLATE: browse the 76 ready-made models in ../models/library (all made for this skill, free to use).
+  TEMPLATE: browse the 147 ready-made models in ../models/library (makers in CREDITS.md there).
   Pick one to spin it, play its clips and copy the code that loads it. Link to one with #treasure_chest.
   Reuse: the same page works as a shop catalogue or configurator. Point LIB at your own folder with an index.json.
   Models are Meshopt-compressed, so the loader needs MeshoptDecoder. references/3d-models.md has the details.
@@ -61,7 +61,7 @@ import { clearGlass } from '../materials.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const CDN = 'https://cdn.jsdelivr.net/gh/ryxn3/immersive-web-design@main/assets/models/library/', LIB = location.protocol === 'file:' ? CDN : new URL('../models/library/', location.href).href;
-const WALLS = { food: '#dccfb8', tech: '#cfd4d6', home: '#d9d4c7', fashion: '#e0cfc8', travel: '#c8d3d2', adventure: '#cfc9b4', sport: '#d3d3c4', space: '#b9bdcb' }; // one wall colour per category
+const WALLS = { food: '#dccfb8', tech: '#cfd4d6', home: '#d9d4c7', fashion: '#e0cfc8', travel: '#c8d3d2', adventure: '#cfc9b4', sport: '#d3d3c4', space: '#b9bdcb', music: '#d6c9c4', art: '#d2d0cb' }; // one wall colour per category
 const START = 'treasure_chest', reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s), stage = $('.stage'), list = $('ul'), tools = $('.tools'), h1 = $('h1'), info = $('.label p');
 const models = await (await fetch(LIB + 'index.json')).json(); let current, category = 'all', view = null;

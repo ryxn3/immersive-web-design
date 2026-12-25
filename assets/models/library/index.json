@@ -18,29 +18,56 @@
 "name": "alarm_clock",
 "title": "Alarm clock",
 "category": "home",
-"kb": 718,
-"tris": 37684,
-"parts": [
-"Hammer",
-"Hour_Hand",
-"Minute_Hand",
-"Second_Hand"
-],
-"clips": [
-"Ring",
-"Tick"
-],
-"textures": 3
+"kb": 375,
+"tris": 8985,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "amber",
+"title": "Mosquito in amber",
+"category": "art",
+"kb": 1412,
+"tris": 14349,
+"parts": [],
+"clips": [],
+"textures": 5,
+"scan": true
+},
+{
+"name": "american_football",
+"title": "American football",
+"category": "sport",
+"kb": 1157,
+"tris": 4480,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "apple",
+"title": "Apple",
+"category": "food",
+"kb": 322,
+"tris": 7012,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "armchair",
-"title": "Armchair",
+"title": "Lounge chair",
 "category": "home",
-"kb": 1111,
-"tris": 46000,
+"kb": 561,
+"tris": 6148,
 "parts": [],
 "clips": [],
-"textures": 3
+"textures": 3,
+"scan": true
 },
 {
 "name": "astronaut_helmet",
@@ -51,6 +78,17 @@
 "parts": [],
 "clips": [],
 "textures": 3
+},
+{
+"name": "avocado",
+"title": "Avocado",
+"category": "food",
+"kb": 472,
+"tris": 7743,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "balloon",
@@ -65,14 +103,48 @@
 "textures": 5
 },
 {
-"name": "barrel",
-"title": "Barrel",
-"category": "adventure",
-"kb": 1091,
-"tris": 28796,
+"name": "bananas",
+"title": "Bananas",
+"category": "food",
+"kb": 530,
+"tris": 46868,
 "parts": [],
 "clips": [],
-"textures": 3
+"textures": 3,
+"scan": true
+},
+{
+"name": "barber_chair",
+"title": "Barber chair",
+"category": "home",
+"kb": 667,
+"tris": 4280,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "barrel",
+"title": "Wine barrel",
+"category": "adventure",
+"kb": 577,
+"tris": 10820,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "baseball",
+"title": "Baseball",
+"category": "sport",
+"kb": 1090,
+"tris": 10848,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "basketball",
@@ -105,14 +177,37 @@
 "textures": 3
 },
 {
-"name": "books",
-"title": "Books",
-"category": "home",
-"kb": 420,
-"tris": 11252,
+"name": "binoculars",
+"title": "Binoculars",
+"category": "travel",
+"kb": 800,
+"tris": 19362,
 "parts": [],
 "clips": [],
-"textures": 3
+"textures": 3,
+"scan": true
+},
+{
+"name": "books",
+"title": "Encyclopedias",
+"category": "home",
+"kb": 934,
+"tris": 67306,
+"parts": [],
+"clips": [],
+"textures": 5,
+"scan": true
+},
+{
+"name": "boombox",
+"title": "Boombox",
+"category": "music",
+"kb": 771,
+"tris": 10168,
+"parts": [],
+"clips": [],
+"textures": 5,
+"scan": true
 },
 {
 "name": "burger",
@@ -138,14 +233,12 @@
 "name": "camera",
 "title": "Camera",
 "category": "tech",
-"kb": 1213,
-"tris": 45918,
-"parts": [
-"Lens",
-"Screen"
-],
+"kb": 1582,
+"tris": 26987,
+"parts": [],
 "clips": [],
-"textures": 4
+"textures": 9,
+"scan": true
 },
 {
 "name": "campfire",
@@ -163,42 +256,80 @@
 },
 {
 "name": "candle",
-"title": "Candle",
+"title": "Brass candleholders",
 "category": "home",
-"kb": 576,
-"tris": 16452,
-"parts": [
-"Flame"
-],
-"clips": [
-"Flicker"
-],
-"textures": 5
+"kb": 3567,
+"tris": 41936,
+"parts": [],
+"clips": [],
+"textures": 13,
+"scan": true
+},
+{
+"name": "cannon",
+"title": "Cannon",
+"category": "adventure",
+"kb": 1060,
+"tris": 41444,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "carrot_cake",
+"title": "Carrot cake",
+"category": "food",
+"kb": 1390,
+"tris": 13790,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "cash_register",
+"title": "Cash register",
+"category": "home",
+"kb": 549,
+"tris": 9927,
+"parts": [],
+"clips": [],
+"textures": 5,
+"scan": true
 },
 {
 "name": "cassette",
-"title": "Cassette",
+"title": "Cassette player",
 "category": "tech",
-"kb": 392,
-"tris": 13368,
-"parts": [
-"Reel_L",
-"Reel_R"
-],
-"clips": [
-"Play"
-],
-"textures": 3
+"kb": 728,
+"tris": 13307,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "cat_statue",
+"title": "Stone cat",
+"category": "art",
+"kb": 1431,
+"tris": 11950,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "chess",
-"title": "Chess",
+"title": "Chess set",
 "category": "home",
-"kb": 1082,
-"tris": 40860,
+"kb": 1521,
+"tris": 39812,
 "parts": [],
 "clips": [],
-"textures": 3
+"textures": 9,
+"scan": true
 },
 {
 "name": "coffee",
@@ -211,19 +342,59 @@
 "textures": 3
 },
 {
+"name": "coffee_cart",
+"title": "Coffee cart",
+"category": "food",
+"kb": 918,
+"tris": 27659,
+"parts": [],
+"clips": [],
+"textures": 6,
+"scan": true
+},
+{
 "name": "compass",
 "title": "Compass",
 "category": "travel",
-"kb": 1057,
-"tris": 46213,
-"parts": [
-"Lid",
-"Needle"
-],
-"clips": [
-"Seek"
-],
-"textures": 3
+"kb": 864,
+"tris": 11645,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "console_table",
+"title": "Carved table",
+"category": "home",
+"kb": 596,
+"tris": 7566,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "corset",
+"title": "Corset",
+"category": "fashion",
+"kb": 596,
+"tris": 18324,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "croissant",
+"title": "Croissant",
+"category": "food",
+"kb": 638,
+"tris": 1990,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "crystals",
@@ -246,18 +417,26 @@
 "textures": 3
 },
 {
+"name": "dartboard",
+"title": "Dartboard",
+"category": "sport",
+"kb": 1335,
+"tris": 6800,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "desk_lamp",
 "title": "Desk lamp",
 "category": "home",
-"kb": 661,
-"tris": 23972,
-"parts": [
-"Head"
-],
-"clips": [
-"Head_Nod"
-],
-"textures": 3
+"kb": 841,
+"tris": 24102,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "dice",
@@ -312,6 +491,72 @@
 "textures": 3
 },
 {
+"name": "film_camera",
+"title": "Film camera",
+"category": "tech",
+"kb": 691,
+"tris": 18682,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "fire_extinguisher",
+"title": "Fire extinguisher",
+"category": "home",
+"kb": 1476,
+"tris": 9913,
+"parts": [],
+"clips": [],
+"textures": 9,
+"scan": true
+},
+{
+"name": "fire_hydrant",
+"title": "Fire hydrant",
+"category": "travel",
+"kb": 1223,
+"tris": 86316,
+"parts": [],
+"clips": [],
+"textures": 6,
+"scan": true
+},
+{
+"name": "fish",
+"title": "Barramundi",
+"category": "art",
+"kb": 526,
+"tris": 3864,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "flight_helmet",
+"title": "Pilot helmet",
+"category": "adventure",
+"kb": 3038,
+"tris": 94722,
+"parts": [],
+"clips": [],
+"textures": 15,
+"scan": true
+},
+{
+"name": "flower_vase",
+"title": "Flowers in a glass vase",
+"category": "home",
+"kb": 196,
+"tris": 10218,
+"parts": [],
+"clips": [],
+"textures": 4,
+"scan": true
+},
+{
 "name": "football",
 "title": "Football",
 "category": "sport",
@@ -322,20 +567,39 @@
 "textures": 3
 },
 {
+"name": "fridge",
+"title": "Drinks fridge",
+"category": "food",
+"kb": 2293,
+"tris": 208679,
+"parts": [],
+"clips": [
+"Move"
+],
+"textures": 10,
+"scan": true
+},
+{
 "name": "gamepad",
 "title": "Gamepad",
 "category": "tech",
-"kb": 786,
-"tris": 37522,
-"parts": [
-"Buttons",
-"Stick_L",
-"Stick_R"
-],
-"clips": [
-"Buttons_Press"
-],
-"textures": 3
+"kb": 265,
+"tris": 9546,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "garden_gnome",
+"title": "Garden gnome",
+"category": "art",
+"kb": 570,
+"tris": 28858,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "gears",
@@ -368,6 +632,19 @@
 "textures": 3
 },
 {
+"name": "glass_plant",
+"title": "Plant with lit leaves",
+"category": "home",
+"kb": 1273,
+"tris": 68409,
+"parts": [],
+"clips": [
+"Move"
+],
+"textures": 7,
+"scan": true
+},
+{
 "name": "globe",
 "title": "Globe",
 "category": "home",
@@ -380,6 +657,28 @@
 "Sphere_Spin"
 ],
 "textures": 3
+},
+{
+"name": "goblets",
+"title": "Brass goblets",
+"category": "food",
+"kb": 1225,
+"tris": 9600,
+"parts": [],
+"clips": [],
+"textures": 9,
+"scan": true
+},
+{
+"name": "grandfather_clock",
+"title": "Grandfather clock",
+"category": "home",
+"kb": 582,
+"tris": 8582,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "guitar",
@@ -403,6 +702,17 @@
 ],
 "clips": [],
 "textures": 3
+},
+{
+"name": "horse_statue",
+"title": "Horse statue",
+"category": "art",
+"kb": 552,
+"tris": 22388,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "hourglass",
@@ -429,6 +739,17 @@
 "textures": 3
 },
 {
+"name": "katana",
+"title": "Katana",
+"category": "adventure",
+"kb": 435,
+"tris": 6670,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "keyboard",
 "title": "Keyboard",
 "category": "tech",
@@ -442,15 +763,56 @@
 "name": "lantern",
 "title": "Lantern",
 "category": "travel",
-"kb": 665,
-"tris": 21612,
-"parts": [
-"Handle"
-],
-"clips": [
-"Sway"
-],
-"textures": 5
+"kb": 864,
+"tris": 33902,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "leather_sofa",
+"title": "Leather sofa",
+"category": "home",
+"kb": 1307,
+"tris": 46492,
+"parts": [],
+"clips": [],
+"textures": 13,
+"scan": true
+},
+{
+"name": "lemon",
+"title": "Lemon",
+"category": "food",
+"kb": 477,
+"tris": 4012,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "lifebuoy",
+"title": "Lifebuoy",
+"category": "travel",
+"kb": 986,
+"tris": 10728,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "light_bulb",
+"title": "Light bulb",
+"category": "tech",
+"kb": 220,
+"tris": 4372,
+"parts": [],
+"clips": [],
+"textures": 4,
+"scan": true
 },
 {
 "name": "lighthouse",
@@ -514,6 +876,28 @@
 "textures": 3
 },
 {
+"name": "marble_bust",
+"title": "Marble bust",
+"category": "art",
+"kb": 571,
+"tris": 17456,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "megaphone",
+"title": "Megaphone",
+"category": "tech",
+"kb": 366,
+"tris": 15814,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "microphone",
 "title": "Microphone",
 "category": "tech",
@@ -522,6 +906,39 @@
 "parts": [],
 "clips": [],
 "textures": 3
+},
+{
+"name": "microscope",
+"title": "Microscope",
+"category": "tech",
+"kb": 547,
+"tris": 20631,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "mirror",
+"title": "Ornate mirror",
+"category": "home",
+"kb": 341,
+"tris": 14246,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "modern_armchair",
+"title": "Modern armchair",
+"category": "home",
+"kb": 581,
+"tris": 8916,
+"parts": [],
+"clips": [],
+"textures": 6,
+"scan": true
 },
 {
 "name": "moka",
@@ -558,6 +975,30 @@
 "textures": 3
 },
 {
+"name": "oil_lamp",
+"title": "Oil lamp",
+"category": "home",
+"kb": 473,
+"tris": 7208,
+"parts": [],
+"clips": [],
+"textures": 7,
+"scan": true
+},
+{
+"name": "olives",
+"title": "Olives in a glass dish",
+"category": "food",
+"kb": 756,
+"tris": 24448,
+"parts": [],
+"clips": [
+"glassCover rotation"
+],
+"textures": 11,
+"scan": true
+},
+{
 "name": "ornament",
 "title": "Ornament",
 "category": "home",
@@ -580,6 +1021,17 @@
 "Unlock"
 ],
 "textures": 3
+},
+{
+"name": "pearl_lamp",
+"title": "Shimmering lamp",
+"category": "home",
+"kb": 320,
+"tris": 18866,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "perfume",
@@ -633,6 +1085,28 @@
 "textures": 3
 },
 {
+"name": "pocket_watch",
+"title": "Pocket watch",
+"category": "fashion",
+"kb": 478,
+"tris": 16098,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "pomegranate",
+"title": "Pomegranate",
+"category": "food",
+"kb": 489,
+"tris": 8142,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "potion",
 "title": "Potion",
 "category": "adventure",
@@ -643,6 +1117,17 @@
 "textures": 3
 },
 {
+"name": "potted_plant",
+"title": "Aloe in a pot",
+"category": "home",
+"kb": 691,
+"tris": 8929,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "pumpkin",
 "title": "Pumpkin",
 "category": "adventure",
@@ -651,6 +1136,17 @@
 "parts": [],
 "clips": [],
 "textures": 3
+},
+{
+"name": "radio",
+"title": "Field radio",
+"category": "tech",
+"kb": 1934,
+"tris": 42350,
+"parts": [],
+"clips": [],
+"textures": 6,
+"scan": true
 },
 {
 "name": "record_player",
@@ -671,15 +1167,14 @@
 },
 {
 "name": "retro_computer",
-"title": "Retro computer",
+"title": "Old laptop",
 "category": "tech",
-"kb": 561,
-"tris": 13540,
-"parts": [
-"Screen"
-],
+"kb": 497,
+"tris": 14450,
+"parts": [],
 "clips": [],
-"textures": 4
+"textures": 3,
+"scan": true
 },
 {
 "name": "ring",
@@ -711,6 +1206,17 @@
 "textures": 3
 },
 {
+"name": "rubber_duck",
+"title": "Rubber duck",
+"category": "home",
+"kb": 135,
+"tris": 4288,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "sailboat",
 "title": "Sailboat",
 "category": "travel",
@@ -719,6 +1225,17 @@
 "parts": [],
 "clips": [],
 "textures": 3
+},
+{
+"name": "sailing_ship",
+"title": "Sailing ship",
+"category": "travel",
+"kb": 3407,
+"tris": 110616,
+"parts": [],
+"clips": [],
+"textures": 9,
+"scan": true
 },
 {
 "name": "satellite",
@@ -736,14 +1253,26 @@
 "textures": 3
 },
 {
+"name": "seashell",
+"title": "Seashell",
+"category": "art",
+"kb": 603,
+"tris": 12498,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "shield",
 "title": "Shield",
 "category": "adventure",
-"kb": 704,
-"tris": 26722,
+"kb": 1613,
+"tris": 10306,
 "parts": [],
 "clips": [],
-"textures": 3
+"textures": 6,
+"scan": true
 },
 {
 "name": "skateboard",
@@ -775,6 +1304,28 @@
 "textures": 3
 },
 {
+"name": "skull",
+"title": "Skull",
+"category": "art",
+"kb": 1070,
+"tris": 188871,
+"parts": [],
+"clips": [],
+"textures": 1,
+"scan": true
+},
+{
+"name": "sneaker",
+"title": "Sneaker",
+"category": "fashion",
+"kb": 986,
+"tris": 22700,
+"parts": [],
+"clips": [],
+"textures": 5,
+"scan": true
+},
+{
 "name": "snow_globe",
 "title": "Snow globe",
 "category": "home",
@@ -804,14 +1355,59 @@
 "textures": 3
 },
 {
+"name": "spray_cans",
+"title": "Spray paint",
+"category": "home",
+"kb": 449,
+"tris": 5040,
+"parts": [],
+"clips": [],
+"textures": 6,
+"scan": true
+},
+{
+"name": "stained_glass_lamp",
+"title": "Stained glass lamp",
+"category": "home",
+"kb": 2816,
+"tris": 35132,
+"parts": [],
+"clips": [],
+"textures": 19,
+"scan": true
+},
+{
+"name": "strawberry_cake",
+"title": "Strawberry chocolate cake",
+"category": "food",
+"kb": 1159,
+"tris": 27054,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "street_lamp",
 "title": "Street lamp",
 "category": "travel",
-"kb": 698,
-"tris": 31676,
+"kb": 500,
+"tris": 30610,
 "parts": [],
 "clips": [],
-"textures": 3
+"textures": 3,
+"scan": true
+},
+{
+"name": "suitcase",
+"title": "Old suitcase",
+"category": "travel",
+"kb": 1063,
+"tris": 16474,
+"parts": [],
+"clips": [],
+"textures": 6,
+"scan": true
 },
 {
 "name": "sunglasses",
@@ -842,11 +1438,45 @@
 "name": "sword",
 "title": "Sword",
 "category": "adventure",
-"kb": 715,
-"tris": 28050,
+"kb": 779,
+"tris": 8246,
 "parts": [],
 "clips": [],
-"textures": 3
+"textures": 3,
+"scan": true
+},
+{
+"name": "tea_set",
+"title": "Tea set",
+"category": "food",
+"kb": 499,
+"tris": 40296,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "teacup",
+"title": "Porcelain teacup",
+"category": "food",
+"kb": 407,
+"tris": 28184,
+"parts": [],
+"clips": [],
+"textures": 6,
+"scan": true
+},
+{
+"name": "telephone",
+"title": "Telephone clock",
+"category": "tech",
+"kb": 815,
+"tris": 15864,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "telescope",
@@ -873,18 +1503,26 @@
 "textures": 3
 },
 {
+"name": "toy_car",
+"title": "Toy car",
+"category": "travel",
+"kb": 993,
+"tris": 108936,
+"parts": [],
+"clips": [],
+"textures": 8,
+"scan": true
+},
+{
 "name": "treasure_chest",
 "title": "Treasure chest",
 "category": "adventure",
-"kb": 745,
-"tris": 29998,
-"parts": [
-"Lid"
-],
-"clips": [
-"Lid_Open"
-],
-"textures": 3
+"kb": 1665,
+"tris": 103330,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "trophy",
@@ -897,6 +1535,17 @@
 "textures": 3
 },
 {
+"name": "tv",
+"title": "Old television",
+"category": "tech",
+"kb": 396,
+"tris": 1918,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "typewriter",
 "title": "Typewriter",
 "category": "home",
@@ -907,6 +1556,17 @@
 ],
 "clips": [],
 "textures": 3
+},
+{
+"name": "ukulele",
+"title": "Ukulele",
+"category": "music",
+"kb": 555,
+"tris": 8912,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 },
 {
 "name": "umbrella",
@@ -936,6 +1596,72 @@
 "textures": 3
 },
 {
+"name": "velvet_sofa",
+"title": "Velvet sofa",
+"category": "home",
+"kb": 417,
+"tris": 4196,
+"parts": [],
+"clips": [],
+"textures": 2,
+"scan": true
+},
+{
+"name": "wall_lantern",
+"title": "Lantern on a post",
+"category": "travel",
+"kb": 549,
+"tris": 5394,
+"parts": [],
+"clips": [],
+"textures": 4,
+"scan": true
+},
+{
+"name": "war_hammer",
+"title": "War hammer",
+"category": "adventure",
+"kb": 595,
+"tris": 5192,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "water_bottle",
+"title": "Water bottle",
+"category": "sport",
+"kb": 149,
+"tris": 4510,
+"parts": [],
+"clips": [],
+"textures": 4,
+"scan": true
+},
+{
+"name": "watering_can",
+"title": "Watering can",
+"category": "home",
+"kb": 912,
+"tris": 11837,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "whale_statue",
+"title": "Bronze whale",
+"category": "art",
+"kb": 691,
+"tris": 3816,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
 "name": "windmill",
 "title": "Windmill",
 "category": "travel",
@@ -951,12 +1677,46 @@
 },
 {
 "name": "wine",
-"title": "Wine",
+"title": "Wine bottles",
 "category": "food",
-"kb": 168,
-"tris": 11620,
+"kb": 1377,
+"tris": 28848,
 "parts": [],
 "clips": [],
-"textures": 3
+"textures": 12,
+"scan": true
+},
+{
+"name": "wood_chair",
+"title": "Chair with cushion",
+"category": "home",
+"kb": 759,
+"tris": 39936,
+"parts": [],
+"clips": [],
+"textures": 7,
+"scan": true
+},
+{
+"name": "wooden_crate",
+"title": "Wooden crate",
+"category": "adventure",
+"kb": 599,
+"tris": 6576,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
+},
+{
+"name": "wrist_watch",
+"title": "Digital watch",
+"category": "fashion",
+"kb": 524,
+"tris": 10390,
+"parts": [],
+"clips": [],
+"textures": 3,
+"scan": true
 }
 ]
